@@ -206,6 +206,11 @@
           <button class="opt" data-role="老師"><span class="ic">🧑‍🏫</span><span class="lb">老師</span></button>
           <button class="opt" data-role="其他"><span class="ic">👤</span><span class="lb">其他</span></button>
         </div>
+        <div class="gq">使用情境</div>
+        <div class="opts" id="modeOpts">
+          <button class="opt" data-mode="prevent"><span class="ic">📣</span><span class="lb">預防宣導</span></button>
+          <button class="opt" data-mode="review"><span class="ic">🔁</span><span class="lb">事後回顧</span></button>
+        </div>
         <div class="gq">單位（選填）</div>
         <input type="text" id="unitInput" class="gateinput" placeholder="例如：○○單位" autocomplete="off">
       </div>
@@ -218,10 +223,12 @@
   <div id="cover" style="display:none;">
     <div class="cover">
       <div class="kick">關 係 裡 的 界 線</div>
+      <div id="coverText">
       <h1>說不，<br><span class="em">也可以。</span></h1>
       <p class="lede">這一次，對方不是陌生人。</p>
       <p class="lede">是你喜歡、你信任，<br>甚至正在一起的人。</p>
       <p class="lede" style="margin-top:14px;"><b>就算是這樣的人，<br>你也有說不的權利。</b></p>
+      </div>
     </div>
     <div class="selblock">
       <div class="q">你現在是</div>
@@ -241,7 +248,7 @@
 
   <div class="applist" id="menu">
     <div class="listhead"><h2>訊息</h2><div class="who" id="profileLabel"></div><button class="chg" onclick="backToSelect()">切換</button></div>
-    <div class="listnote">這裡沒有「不要跟陌生人說話」這條防線可以用。會傷到你的，常常是<b>你認識、甚至喜歡的人</b>——他一句一句把你的界線往後推。你要做的不是看出誰是壞人，是<b>守住自己的底線</b>。<br><span style="color:#666;">（高中／高職身分會多解鎖一關進階的）</span></div>
+    <div class="listnote" id="listNote">這裡沒有「不要跟陌生人說話」這條防線可以用。會傷到你的，常常是<b>你認識、甚至喜歡的人</b>——他一句一句把你的界線往後推。你要做的不是看出誰是壞人，是<b>守住自己的底線</b>。<br><span style="color:#666;">（高中／高職身分會多解鎖一關進階的）</span></div>
     <div id="chatlist"></div>
     <div class="foot">情境取材自實務案件型態並加以改編、虛構，僅供辨識與討論教育，不含露骨內容，不代表任何特定個案。<br>© 2026 張博鈞 · CC BY-NC 4.0 ｜ 本工具為個人製作，不代表任何機關立場。</div>
   </div>
@@ -587,13 +594,21 @@ levels:[
 const gate=document.getElementById('gate'),gateBtn=document.getElementById('gateBtn'),roleOpts=document.getElementById('roleOpts'),unitInput=document.getElementById('unitInput');
 let session={role:null,unit:''};
 roleOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{roleOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');session.role=b.dataset.role;gateChk();});
-function gateChk(){gateBtn.classList.toggle('ready',!!session.role);}
+const modeOpts=document.getElementById('modeOpts');
+function gateChk(){gateBtn.classList.toggle('ready',!!(session.role&&session.mode));}
+modeOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{modeOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');session.mode=b.dataset.mode;gateChk();});
+function applyMode(){
+  if(session.mode!=='review')return;
+  document.getElementById('coverText').innerHTML='<h1>那時候，<br><span class="em">界線在哪？</span></h1><p class="lede">這種事，通常不是一下子發生的。</p><p class="lede">我們一起慢慢看，每一步是怎麼把界線往後推的。</p><p class="lede" style="margin-top:14px;"><b>不管你那時候怎麼選，<br>錯的都不是你。</b></p>';
+  document.getElementById('listNote').innerHTML='這裡不是考試，沒有人會因為選了什麼被罵。<br>你可以選<b>你那時候真的會怎麼回</b>，也可以選<b>你現在會怎麼做</b>。<br>我們一起看看，界線是怎麼一步一步被往後推的。<br><span style="color:#666;">（高中／高職身分會多解鎖一關進階的）</span>';
+}
 gateBtn.onclick=()=>{
-  if(!session.role)return;
+  if(!(session.role&&session.mode))return;
   session.unit=unitInput.value.trim();
   /* 記錄使用者身分（只存本機） */
-  store.session={role:session.role,unit:session.unit,at:new Date().toISOString()};
+  store.session={role:session.role,unit:session.unit,mode:session.mode,at:new Date().toISOString()};
   saveStore(store);
+  applyMode();
   gate.style.display='none';
   cover.style.display='flex';
 };
@@ -772,7 +787,7 @@ function presentFeedback(className,html){
   });
 }
 function doFeedback(v,fb){
-  if(v==='held') return presentFeedback('flash safe show',`<div class="ic">🛡️</div><div class="tx">${fb||'你守住了界線。'}</div>`);
+  if(v==='held') return presentFeedback('flash safe show',`<div class="ic">🛡️</div><div class="tx">${fb||(session.mode==='review'?'這一步，你守住了。':'你守住了界線。')}</div>`);
   if(v==='grey') return presentFeedback('flash soft show',`<div class="ic">💭</div><div class="tx">${fb||'看起來像在拒絕…<br>但其實你已經留了一條縫給他。'}</div>`);
   return presentFeedback('flash soft show',`<div class="ic">💜</div><div class="tx">${fb||'界線被往後推了一步。<br>這不是你的錯，是話術太會包裝。'}</div>`);
 }
@@ -898,7 +913,7 @@ function showSummary(){
 function showResults(){
   const req=requiredLevels();
   const sess=store.session||{};
-  const sessLine=(sess.role||sess.unit)?`<div style="font-size:12px;color:#8e8e93;margin-bottom:14px;">使用者：${sess.role||'—'}${sess.unit?'｜'+sess.unit:''}</div>`:'';
+  const sessLine=(sess.role||sess.unit)?`<div style="font-size:12px;color:#8e8e93;margin-bottom:14px;">使用者：${sess.role||'—'}${sess.unit?'｜'+sess.unit:''}${sess.mode?'｜'+(sess.mode==='review'?'事後回顧':'預防宣導'):''}</div>`:'';
   let html=`<h2>第一次作答紀錄</h2><div class="sub">這是對方<b style="color:#fff">第一次自己填</b>的答案，重玩不會蓋掉。<br>給陪伴的大人在事後一起回顧、討論用。</div>${sessLine}`;
   req.forEach(L=>{
     const first=store.first&&store.first[L.id];
