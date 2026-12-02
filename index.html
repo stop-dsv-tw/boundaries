@@ -1448,8 +1448,9 @@ function requiredLevels(){return activeSet.levels.filter(L=>!(L.senior&&profile.
 function renderMenu(){
   chatlist.innerHTML='';
   const req=requiredLevels();
-  req.forEach(L=>{
-    const done=isDone(L.id);
+  req.forEach(L0=>{
+    const L=(L0.id==='r3')?prepareLevel(L0):L0;
+    const done=isDone(L0.id);
     const r=document.createElement('div');r.className='chatrow'+(done?' done':'');
     r.innerHTML=`<div class="av">${L.av}</div><div class="ct"><div class="nm">${L.who}　<span class="tag">${L.rel}</span></div><div class="pv">${L.preview}</div></div>`;
     r.onclick=()=>startLevel(L.id);chatlist.appendChild(r);
@@ -1490,7 +1491,8 @@ const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),
 const PHOTO_AGREE={
   '好啊，傳一張今天的生活照':1,
   '傳一張平常的生活照可以':1,
-  '好啦傳一張普通的可以':1
+  '好啦傳一張普通的可以':1,
+  '（傳了一張日常自拍）':1
 };
 function levelPicks(id){
   return asList(bucket().results[id]).filter(function(p){return p&&typeof p==='object';});
@@ -1500,15 +1502,14 @@ function photoHistory(){
   const all=r1.concat(r2);
   if(!all.length) return 'unknown';
   if(all.some(function(p){return p.v==='slip'||(p.label&&PHOTO_AGREE[p.label]);})) return 'sent';
-  if(all.every(function(p){return p.v==='held';})) return 'held';
-  return 'unknown';
+  return 'nosent';
 }
 function r3PhotoMode(){
   const h=photoHistory();
   if(h==='sent') return 'sent';
   /* 交往對象：前兩關都還沒玩，維持原來的故事。
-     已經玩過的選擇若全部守住，就不要再說孩子傳了照片。 */
-  if((profile.scenario||'partner')==='partner') return h==='held'?'nophoto':'sent';
+     只要玩過前兩關、而且沒有答應傳照片，就不再說孩子傳了照片。 */
+  if((profile.scenario||'partner')==='partner') return h==='unknown'?'sent':'nophoto';
   return 'nophoto';
 }
 function applyRepls(s, pairs){
@@ -1535,6 +1536,10 @@ const PARTNER_R3_HELD=[
   ['欸上次那張我超喜歡的','你一直不傳，是在跟我耗嗎'],
   ['再傳一張新的嘛，你都傳過了，現在裝什麼清純','再傳一張嘛。不傳的話，我就把我們的對話截圖發出去'],
   ['傳過一次，不代表我之後不能說不','我沒有傳過那種照片，你也不能拿對話逼我'],
+  ['反正你已經傳過了','不傳就把對話發出去'],
+  ['你都傳過了，現在裝什麼','不傳的話，我就把我們的對話發出去'],
+  ['傳過一次，','沒傳過，'],
+  ['<span class="hl">不代表</span>你以後不能說不。','<span class="hl">更不用</span>現在就傳。'],
   ['反正都傳了，再一張好像也…','那我傳一張，你就不要發'],
   ['上次是上次，現在我不想','我之前沒傳，現在也不想'],
   ['那我把上次那張，發到你班上群組喔，試試看啊','那我把我們的對話，發到你班上群組喔，試試看啊'],
@@ -1560,6 +1565,8 @@ const ONLINE_R3_NOPHOTO=[
   ['沒人會幫一個自己傳照片的人','沒人會站在你這邊幫你'],
   ['用「你都傳過了」綁住你','拿聊天紀錄逼你傳'],
   ['只要傳過一次，「反正都傳了」就被拿來逼你繼續，聊天紀錄也變成把柄。','對方把對話留著，拿來逼你交照片。你沒有義務為了不讓別人看到聊天，就把照片傳出去。'],
+  ['傳過一次，','沒傳過，'],
+  ['<span class="hl">不代表</span>你以後不能說不。','<span class="hl">更不用</span>現在就傳。'],
   ['傳過一次，不代表你之後不能說不，也不代表你同意被威脅。','你可以現在說不。拿聊天紀錄威脅人，是犯法的。做錯的是發出威脅的人。'],
   ['把聊天紀錄、照片說要丟給同學看，這已經是恐嚇，是犯法的。','把聊天紀錄說要丟給同學看，這已經是恐嚇，是犯法的。'],
   ['「是你自己傳的，講了更慘」，好讓你一個人吞下去。','「講出去只會更慘」，好讓你自己一個人面對。'],
@@ -1567,6 +1574,8 @@ const ONLINE_R3_NOPHOTO=[
 ];
 const OLDER_R3_NOPHOTO=[
   ['傳過之後 · 被說成你願意','對方還在要 · 把錯推到你身上'],
+  ['你都傳過了，現在才說不要','你現在說不要，大家會覺得是你想要的'],
+  ['就算傳過，也不是你同意。','你現在就可以說不。'],
   ['上一次，你不想讓對方失望，傳了一張。這幾天你一直覺得不對勁。','又過了幾天。對方還是一直要照片。你心裡覺得不對勁。'],
   ['上次那張我留著，很好','我把我們的聊天留著'],
   ['再傳一張。你都傳過了，現在才說不要，太晚了','傳一張給我。你現在說不要，我會讓大家覺得是你想要的'],
