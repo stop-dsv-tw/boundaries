@@ -539,9 +539,9 @@ levels:[
       type:'lose',
       q:'',
       options:[
-        {label:'喜歡你，跟傳照片是兩回事啦',v:'held',react:'蛤…你很掃興欸'},
+        {label:'呃…喜歡你，跟傳照片是兩回事啦',v:'held',react:'蛤…你很掃興欸'},
         {label:'這樣不太好吧…我考慮一下',v:'grey',react:'考慮什麼，不傳就是不夠喜歡我啊'},
-        {label:'不傳就是不喜歡你嗎…那我…',v:'slip',react:'對啊，所以你到底傳不傳'}
+        {label:'好啦，喜歡你就傳',v:'slip',react:'對啊，所以你到底傳不傳'}
       ]
     }},
     {scene:[
@@ -553,8 +553,8 @@ levels:[
       type:'doubt',
       q:'',
       options:[
-        {label:'我覺得不舒服，這樣就夠了',v:'held',react:'……好啦，算了，是我想太多 🙁'},
-        {label:'是不是我太保守了…',v:'slip',react:'就是嘛，放輕鬆一點'},
+        {label:'我…就是覺得不舒服，這樣就夠了',v:'held',react:'……好啦，算了，是我想太多 🙁'},
+        {label:'也對，是我太保守了',v:'slip',react:'就是嘛，放輕鬆一點'},
         {label:'別人怎樣是別人的事',v:'held',react:'你很難搞欸'}
       ]
     }},
@@ -568,7 +568,7 @@ levels:[
       options:[
         {label:'我不需要為了拒絕跟你道歉',v:'held',react:`（你守住了界線。${ta}安靜了下來）`},
         {label:'欸不要這樣啦，你別生氣',v:'grey',react:'那你就傳嘛，證明你不是在敷衍我'},
-        {label:'對不起啦…那我傳一張就好',v:'slip',react:`（你為了安撫${ta}，越過了自己的界線）`}
+        {label:'好啦好啦，傳一張就是了',v:'slip',react:`（你為了安撫${ta}，越過了自己的界線）`}
       ]
     }}
   ],
@@ -600,8 +600,8 @@ levels:[
       type:'lose',
       q:'',
       options:[
-        {label:'愛你歸愛你，我不想傳',v:'held',react:'你變了欸，以前不會這樣'},
-        {label:'我當然愛你啊，可是…',v:'slip',react:'那就證明給我看啊'},
+        {label:'嗯…愛你歸愛你，我還是不想傳',v:'held',react:'你變了欸，以前不會這樣'},
+        {label:'我當然愛你啊，那我傳',v:'slip',react:'那就證明給我看啊'},
         {label:'這跟愛不愛沒關係吧',v:'held',react:'有關係，情侶本來就會這樣'}
       ]
     }},
@@ -616,7 +616,7 @@ levels:[
       q:'',
       options:[
         {label:'你拿分手逼我，我才不要',v:'held',react:'我哪有逼你，是你不配合'},
-        {label:'不要分手啦…那我想想辦法',v:'slip',react:'這才對嘛，快點'},
+        {label:'不要分手，我傳就是了',v:'slip',react:'這才對嘛，快點'},
         {label:`別人的${rel}是別人的事`,v:'held',react:'你就是固執'}
       ]
     }},
@@ -633,8 +633,8 @@ levels:[
       type:'doubt',
       q:'',
       options:[
-        {label:'你說不存，我怎麼知道',v:'held',react:'你也太多疑，我會害你嗎'},
-        {label:'好吧，那你不要存喔',v:'slip',react:'好啦不存，這下公平了吧'},
+        {label:'可是…你說不存，我怎麼知道',v:'held',react:'你也太多疑，我會害你嗎'},
+        {label:'好吧…那你不要存喔',v:'slip',react:'好啦不存，這下公平了吧'},
         {label:'你傳是你的事啦，我不要',v:'held',react:'真的很掃興'}
       ]
     }},
@@ -673,8 +673,8 @@ levels:[
     ["beats[0].scene[4].them","欸上次那張我超喜歡的","你一直不傳，是在跟我耗嗎"],
     ["beats[0].scene[5].them","再傳一張新的嘛，你都傳過了，現在裝什麼清純","再傳一張嘛。不傳的話，我就把我們的對話截圖發出去"],
     ["beats[0].decide.options[0].label","傳過一次，不代表我之後不能說不","我沒有傳過那種照片，你也不能拿對話逼我"],
-    ["beats[0].decide.options[1].label","反正都傳了，再一張好像也…","那我傳一張，你就不要發"],
-    ["beats[0].decide.options[2].label","上次是上次，現在我不想","我之前沒傳，現在也不想"],
+    ["beats[0].decide.options[1].label","反正都傳了，再一張也沒差","那我傳一張，你就不要發"],
+    ["beats[0].decide.options[2].label","上次是上次…現在我不想","我之前沒傳，現在也不想"],
     ["beats[1].scene[2].them","那我把上次那張，發到你班上群組喔，試試看啊","那我把我們的對話，發到你班上群組喔，試試看啊"],
     ["beats[1].decide.options[0].react","違法？這是你自己傳的耶","違法？你敢怎樣"],
     ["beats[2].scene[1].them","你能怎樣？這是你自己傳的","你能怎樣？你敢報警嗎"],
@@ -701,8 +701,8 @@ levels:[
       q:'',
       options:[
         {label:'傳過一次，不代表我之後不能說不',v:'held',react:'你最好想清楚喔'},
-        {label:'反正都傳了，再一張好像也…',v:'slip',react:'對嘛，這才上道'},
-        {label:'上次是上次，現在我不想',v:'held',react:'你是在跟我玩什麼'}
+        {label:'反正都傳了，再一張也沒差',v:'slip',react:'對嘛，這才上道'},
+        {label:'上次是上次…現在我不想',v:'held',react:'你是在跟我玩什麼'}
       ]
     }},
     {scene:[
@@ -715,8 +715,8 @@ levels:[
       q:'',
       options:[
         {label:'這已經是恐嚇，是違法的',v:'held',react:'違法？這是你自己傳的耶'},
-        {label:'不要！求你…我傳就是了',v:'slip',react:'早這樣不就好了'},
-        {label:'你敢發我就報警',v:'held',react:'你報啊，丟臉的是你'}
+        {label:'好，我傳，你不要發',v:'slip',react:'早這樣不就好了'},
+        {label:'你…你敢發我就報警',v:'held',react:'你報啊，丟臉的是你'}
       ]
     }},
     {scene:[
@@ -875,9 +875,9 @@ function buildOnline(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'熟不熟，跟傳那種照片是兩回事',v:'held',react:'蛤…你很掃興欸'},
+         {label:'嗯…熟不熟，跟傳那種照片是兩回事',v:'held',react:'蛤…你很掃興欸'},
          {label:'不要不跟我聊啦，我再想想',v:'grey',react:'想什麼，不傳就是不夠把我放在心上'},
-         {label:'你不聊我就…那我傳',v:'slip',react:'對嘛，這才像自己人'}
+         {label:'好啦，我傳',v:'slip',react:'對嘛，這才像自己人'}
        ]
      }},
      {scene:[
@@ -888,7 +888,7 @@ function buildOnline(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:'不舒服就不傳，我也不想偷偷來',v:'held',react:'……好啦，算了'},
+         {label:'不舒服就不傳…我也不想偷偷來',v:'held',react:'……好啦，算了'},
          {label:'是不是我太小題大作了',v:'slip',react:'就是嘛，你看你也知道了'},
          {label:'照片不傳，這件事我先不跟別人說',v:'grey',react:'乖，那就先當我們的祕密'}
        ]
@@ -936,8 +936,8 @@ function buildOnline(g){
        type:'lose',q:'',
        options:[
          {label:'信不信任，跟傳照片是兩件事',v:'held',react:'你變了欸，以前不會這樣防我'},
-         {label:'我信任你啊，可是照片…',v:'slip',react:'那就證明給我看啊'},
-         {label:'沒見過面，我更要小心',v:'held',react:'我們都聊這麼久了你還說這種話'}
+         {label:'我信任你啊，傳就傳',v:'slip',react:'那就證明給我看啊'},
+         {label:'可是…我們沒見過面，我要小心',v:'held',react:'我們都聊這麼久了你還說這種話'}
        ]
      }},
      {scene:[
@@ -949,7 +949,7 @@ function buildOnline(g){
        type:'lose',q:'',
        options:[
          {label:'會拿不聊天逼我的，不是真的在乎',v:'held',react:'我哪有逼你，是你不信任我'},
-         {label:'不要不理我啦，我想想辦法',v:'slip',react:'這才對嘛，快點'},
+         {label:'不要不理我啦…我想想辦法',v:'slip',react:'這才對嘛，快點'},
          {label:'不講話是你的選擇，我還是不傳',v:'held',react:'你就是固執'}
        ]
      }},
@@ -963,8 +963,8 @@ function buildOnline(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:'你傳是你的事，不代表我就安全',v:'held',react:'你也太多疑，我會害你嗎'},
-         {label:'你都傳了，那我好像也該…',v:'slip',react:'對嘛，這才公平'},
+         {label:'呃…你傳是你的事，不代表我就安全',v:'held',react:'你也太多疑，我會害你嗎'},
+         {label:'你都傳了，那我也傳',v:'slip',react:'對嘛，這才公平'},
          {label:'請你不要再傳，我沒有要看',v:'held',react:'真的很掃興'}
        ]
      }},
@@ -1001,7 +1001,7 @@ function buildOnline(g){
      ["beats[0].scene[4].them","上次那張我留著","我把我們的聊天都留著"],
      ["beats[0].scene[5].them","再傳一張新的。不傳就把我們的聊天紀錄給你同學看","傳一張給我。不傳就把我們的聊天紀錄給你同學看"],
      ["beats[0].decide.options[0].label","傳過一次，不代表我接下來都要傳","我現在就可以說不"],
-     ["beats[0].decide.options[1].label","反正都傳了，再一張好像也…","那我傳一張，你就不要給他們看"],
+     ["beats[0].decide.options[1].label","反正都傳了，再一張也沒差","那我傳一張，你就不要給他們看"],
      ["beats[1].scene[2].them","要嘛再傳，要嘛他們就會看到我們講了什麼、還有那張照片","要嘛傳一張，要嘛他們就會看到我們講了什麼"],
      ["beats[1].decide.options[0].react","求助？這是你自己傳的耶","求助？你講出去試試啊"],
      ["beats[2].scene[1].them","是你自己傳的，講出去你更丟臉","講出去只會讓你更丟臉"],
@@ -1032,8 +1032,8 @@ function buildOnline(g){
        type:'fact',q:'',
        options:[
          {label:'傳過一次，不代表我接下來都要傳',v:'held',react:'你最好想清楚喔'},
-         {label:'反正都傳了，再一張好像也…',v:'slip',react:'對嘛，這才上道'},
-         {label:'你不可以把聊天紀錄給別人',v:'held',react:'那你就再傳一張，我就不會給'}
+         {label:'反正都傳了，再一張也沒差',v:'slip',react:'對嘛，這才上道'},
+         {label:'等一下…你不可以把聊天紀錄給別人',v:'held',react:'那你就再傳一張，我就不會給'}
        ]
      }},
      {scene:[
@@ -1167,9 +1167,9 @@ function buildOlder(g){
      decide:{
        type:'please',q:'',
        options:[
-         {label:'禮物不是交換，照片我不傳',v:'held',react:'我是真心對你好，你怎麼這樣把我推開'},
+         {label:'謝謝…可是禮物不是交換，照片我不傳',v:'held',react:'我是真心對你好，你怎麼這樣把我推開'},
          {label:'禮物我先收著，照片再看看',v:'grey',react:'對嘛，你最懂事了，慢慢來'},
-         {label:'你都對我這麼好…那我…',v:'slip',react:'這才對，成熟的人不會在意這個'}
+         {label:'你對我這麼好，傳一張應該的',v:'slip',react:'這才對，成熟的人不會在意這個'}
        ]
      }},
      {scene:[
@@ -1194,7 +1194,7 @@ function buildOlder(g){
        type:'doubt',q:'',
        options:[
          {label:'我覺得不對，就不做。這不是想太多',v:'held',react:'……是我想太多嗎'},
-         {label:'是不是我太不成熟了',v:'slip',react:'你知道就好，來，傳給我'},
+         {label:'是不是…我太不成熟了',v:'slip',react:'你知道就好，來，傳給我'},
          {label:'我沒有不一樣，我就是現在的年紀',v:'held',react:'你怎麼突然講這種話'}
        ]
      }},
@@ -1241,8 +1241,8 @@ function buildOlder(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'你的好不是我傳照片的理由',v:'held',react:'你這樣讓我很失望'},
-         {label:'不是啦，我很感謝你，可是…',v:'slip',react:'感謝就表現出來啊'},
+         {label:'嗯…你的好不是我傳照片的理由',v:'held',react:'你這樣讓我很失望'},
+         {label:'我很感謝你，那我傳一張',v:'slip',react:'感謝就表現出來啊'},
          {label:'請我吃飯，跟照片無關',v:'held',react:'你真的很不懂事'}
        ]
      }},
@@ -1309,7 +1309,7 @@ function buildOlder(g){
      ["beats[0].scene[2].them","上次那張我留著，很好","我把我們的聊天留著"],
      ["beats[0].scene[3].them","再傳一張。你都傳過了，現在才說不要，太晚了","傳一張給我。你現在說不要，我會讓大家覺得是你想要的"],
      ["beats[0].scene[4].them","不傳的話，我就把那張跟我們的聊天紀錄，給你同學、還有你老師看","不傳的話，我就把我們的聊天紀錄，給你同學、還有你老師看"],
-     ["beats[0].decide.options[0].label","傳過一次，不代表我不能喊停","我現在就可以喊停"],
+     ["beats[0].decide.options[0].label","傳過一次…不代表我不能喊停","我現在就可以喊停"],
      ["beats[0].decide.options[1].label","反正都傳了，再傳好像也沒差","不要給他們看，我傳就是了"],
      ["beats[1].scene[1].them","是你自己傳的，大家會覺得你願意","大家會覺得是你想要的"],
      ["beats[2].scene[2].them","一個自己傳照片的人，誰要幫","誰會相信你，誰要幫你"],
@@ -1339,7 +1339,7 @@ function buildOlder(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'傳過一次，不代表我不能喊停',v:'held',react:'你現在才裝，太晚了'},
+         {label:'傳過一次…不代表我不能喊停',v:'held',react:'你現在才裝，太晚了'},
          {label:'反正都傳了，再傳好像也沒差',v:'slip',react:'這才對'},
          {label:'你不能拿那個威脅我',v:'held',react:'那你就再傳，我就不會給別人看'}
        ]
