@@ -115,11 +115,23 @@
   .tray .pr{font-size:11px;color:var(--muted);text-align:center;margin-bottom:1px;}
   .choice{background:var(--field);border:1px solid #2c2c2e;color:var(--ink);padding:13px 15px;border-radius:18px;font-size:15.5px;text-align:left;cursor:pointer;transition:.13s;font-family:inherit;line-height:1.4;}
   .choice:active{transform:scale(.98);background:#262628;}
+  .choice.back{border-color:rgba(88,195,34,.45);}
+  .choice.quiet{color:var(--muted);}
   .flash{position:absolute;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:none;opacity:0;padding:30px;text-align:center;}
-  .flash.show{animation:fl 3.1s ease forwards;pointer-events:auto;cursor:pointer;}
-  @keyframes fl{0%{opacity:0;}4%{opacity:1;}90%{opacity:1;}100%{opacity:0;}}
+  .flash.show{animation:flin .25s ease forwards;pointer-events:auto;cursor:pointer;}
+  @keyframes flin{from{opacity:0;}to{opacity:1;}}
+  .flash.card{background:rgba(0,0,0,.88);overflow-y:auto;justify-content:flex-start;justify-content:safe center;padding:40px 16px 20px;}
+  .fbcard{width:100%;max-width:340px;background:#141416;border:1px solid #2c2c2e;border-radius:18px;padding:16px 16px 10px;text-align:left;animation:pop .3s ease;}
+  .fbk{font-size:10.5px;letter-spacing:2px;color:var(--gold);font-weight:800;margin-bottom:6px;}
+  .fbname{font-size:19px;font-weight:900;line-height:1.4;margin-bottom:8px;color:#fff;}
+  .fbsec{border-top:1px solid #262626;padding:8px 0;}
+  .fbsec .h{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px;}
+  .fbsec .b{font-size:13.5px;line-height:1.6;color:#eaeaea;font-weight:500;}
+  .fbsec.now .b{color:var(--safe);}
+  .fbtap{font-size:11px;color:#6c6c70;text-align:center;margin-top:6px;font-weight:500;}
   @media (prefers-reduced-motion: reduce){
     .flash.show{animation:none;opacity:1;}
+    .fbcard,.stage.seen{animation:none !important;}
   }
   .flash .ic{font-size:30px;}
   .flash .tx{font-size:14px;font-weight:600;line-height:1.55;}
@@ -132,13 +144,13 @@
   .profilecard .lbl{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:14px;}
   .profilecard .wkname{font-size:23px;font-weight:900;line-height:1.4;margin-bottom:10px;}
   .profilecard .wkname .hl{color:var(--gold);}
+  .profilecard .wkname .pre{display:block;font-size:14px;font-weight:700;color:#c7c7cc;margin-bottom:4px;}
   .profilecard .wkdesc{font-size:13.5px;color:#c7c7cc;line-height:1.75;}
-  .scoredots{display:flex;gap:6px;margin:16px 0 4px;}
-  .sdot{flex:1;height:5px;border-radius:3px;background:#2c2c2e;}
-  .sdot.held{background:var(--safe);}
-  .sdot.slip{background:var(--warn);}
-  .sdot.grey{background:#6c6c70;}
-  .scorelegend{font-size:11px;color:var(--muted);}
+  .profilecard .wkdesc b{color:#fff;}
+  .backline{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);line-height:1.7;}
+  .backline b{color:#fff;}
+  .consent{font-size:13px;color:#d7d7db;background:rgba(88,195,34,.08);border:1px solid rgba(88,195,34,.3);border-radius:12px;padding:12px 14px;margin:-10px 0 24px;line-height:1.7;text-align:center;}
+  .consent b{color:var(--safe);}
   .takeaway{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:24px;text-align:center;}
   .takeaway .lbl{font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-bottom:12px;}
   .takeaway .line{font-size:20px;font-weight:900;line-height:1.5;}
@@ -147,8 +159,31 @@
   .debrief .sub{font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.7;}
   .stage{border-left:2px solid var(--line);padding:0 0 16px 14px;position:relative;margin-left:4px;}
   .stage::before{content:'';position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:#3a3a3c;}
-  .stage.held::before{background:var(--safe);}
-  .stage.slip::before{background:var(--warn);}
+  .stage.seen{animation:reveal .5s ease both;}
+  .stage.seen::before{background:var(--gold);}
+  @keyframes reveal{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .stage .tacname{font-size:12px;color:var(--gold);font-weight:700;margin:4px 0 2px;}
+  .stage .bust{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;color:#000;background:var(--gold);padding:1px 7px;border-radius:5px;margin-left:7px;transform:rotate(-5deg);animation:stamp .4s ease both;}
+  .stage .newb{display:inline-block;font-size:10px;font-weight:800;color:#000;background:var(--safe);padding:1px 6px;border-radius:5px;margin-left:5px;}
+  @keyframes stamp{0%{transform:scale(2.2) rotate(-5deg);opacity:0;}60%{transform:scale(.9) rotate(-5deg);opacity:1;}100%{transform:scale(1) rotate(-5deg);}}
+  .stage .backb{font-size:12px;color:var(--soft);margin-bottom:6px;}
+  .dexbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;color:#c7c7cc;margin:6px 0 4px;}
+  .dexbar b{color:var(--gold);}
+  .dex{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;}
+  .dexc{background:var(--card);border:1px solid rgba(255,214,10,.3);border-radius:12px;padding:10px 11px;}
+  .dexc .n{font-size:13px;font-weight:800;color:var(--gold);line-height:1.4;}
+  .dexc .s{font-size:11.5px;color:#9a9a9e;margin-top:4px;line-height:1.5;}
+  .dexc.locked{border-color:var(--line);opacity:.45;}
+  .dexc.locked .n{color:#8e8e93;}
+  .practice{background:rgba(55,151,240,.08);border:1px solid rgba(55,151,240,.3);border-radius:14px;padding:14px;margin:14px 0;}
+  .practice .pt{font-size:14.5px;font-weight:800;margin-bottom:8px;}
+  .practice .ps{font-size:12.5px;color:#c7c7cc;font-weight:700;margin:10px 0 7px;}
+  .practice .pn{font-size:12.5px;color:#9a9a9e;line-height:1.7;}
+  .practice .pn b{color:#fff;}
+  .practice .gateinput{margin-bottom:8px;font-size:13.5px;}
+  .pchips{display:flex;flex-direction:column;gap:6px;}
+  .pchip{background:var(--field);border:1.5px solid #2c2c2e;color:#eaf0f6;border-radius:12px;padding:10px 12px;font-size:13.5px;text-align:left;cursor:pointer;font-family:inherit;line-height:1.5;}
+  .pchip.on{border-color:var(--me);background:rgba(55,151,240,.15);}
   .stage .step{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;}
   .stage h3{font-size:15px;margin:3px 0 4px;}
   .stage .yourpick{font-size:11.5px;color:#8e8e93;margin-bottom:6px;}
@@ -163,27 +198,17 @@
   .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);}
   .greybox{background:rgba(179,157,219,.08);border:1px solid rgba(179,157,219,.25);border-radius:12px;padding:14px;margin-bottom:20px;font-size:13px;line-height:1.7;color:#d7d7db;}
   .greybox b{color:var(--soft);}
-  .totalgrid{margin-bottom:24px;}
-  .gridrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
-  .gridrow .gl{font-size:12.5px;color:#c7c7cc;flex:1;}
-  .gridrow .gd{display:flex;gap:5px;}
-  .gridrow .sdot{width:12px;height:12px;border-radius:50%;background:#6c6c70;display:inline-block;}
-  .gridrow .sdot.held{background:var(--safe);}
-  .gridrow .sdot.slip{background:var(--warn);}
   .legalbox{background:rgba(237,73,86,.08);border:1px solid rgba(237,73,86,.3);border-radius:14px;padding:16px;margin:20px 0;}
   .legalbox .lt{font-size:13px;font-weight:800;color:var(--warn);margin-bottom:8px;}
   .legalbox p{font-size:12.5px;color:#d7d7db;line-height:1.75;}
   .legalbox b{color:#fff;}
   .rvlevel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;}
   .rvhead{font-size:14.5px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;}
-  .rvscore{font-size:11px;font-weight:500;color:var(--safe);background:rgba(48,209,88,.12);padding:3px 9px;border-radius:20px;}
   .rvrow{padding:9px 0;border-top:1px solid var(--line);}
   .rvq{font-size:12.5px;color:#9a9a9e;line-height:1.5;margin-bottom:5px;}
   .rvans{display:flex;align-items:flex-start;gap:7px;}
-  .rvtag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;flex-shrink:0;white-space:nowrap;}
-  .rvtag.held{background:rgba(48,209,88,.18);color:var(--safe);}
-  .rvtag.slip{background:rgba(237,73,86,.18);color:var(--warn);}
-  .rvtag.grey{background:rgba(168,168,168,.18);color:#c7c7cc;}
+  .rvtac{display:inline-block;font-size:10.5px;font-weight:700;color:var(--gold);background:rgba(255,214,10,.12);padding:2px 8px;border-radius:6px;margin-bottom:5px;}
+  .rvback{font-size:12px;color:var(--soft);margin-top:5px;}
   .rvlabel{font-size:13.5px;color:#eaf0f6;line-height:1.5;}
   .foot{padding:18px 24px 30px;text-align:center;font-size:11px;color:#48484a;line-height:1.7;}
   .credit{text-align:center;font-size:11px;color:#48484a;margin-top:14px;letter-spacing:.5px;}
@@ -283,10 +308,10 @@ let curLevel=null,profile={age:null,gender:null,scenario:'partner'},picks=[];
 
 /* ---- 儲存層：localStorage，偵測不可用時退回記憶體 ---- */
 const KEY='boundaries_progress_v2';
-let _mem={done:{},results:{},first:{}};
+let _mem={done:{},results:{},first:{},seen:{}};
 let _canLS=(function(){try{const k='__t';localStorage.setItem(k,'1');localStorage.removeItem(k);return true;}catch(e){return false;}})();
 function loadStore(){
-  const empty=()=>({done:{},results:{},first:{}});
+  const empty=()=>({done:{},results:{},first:{},seen:{}});
   if(!_canLS) return _mem;
   try{
     const raw=localStorage.getItem(KEY);
@@ -296,6 +321,7 @@ function loadStore(){
     if(!s.done||typeof s.done!=='object'||Array.isArray(s.done)) s.done={};
     if(!s.results||typeof s.results!=='object'||Array.isArray(s.results)) s.results={};
     if(!s.first||typeof s.first!=='object'||Array.isArray(s.first)) s.first={};
+    if(!s.seen||typeof s.seen!=='object'||Array.isArray(s.seen)) s.seen={};
     return s;
   }catch(e){return empty();}
 }
@@ -308,12 +334,13 @@ function bucket(){
   if(!store.scenarios||typeof store.scenarios!=='object'||Array.isArray(store.scenarios)) store.scenarios={};
   let b=store.scenarios[id];
   if(!b||typeof b!=='object'||Array.isArray(b)){
-    b={done:{},results:{},first:{}};
+    b={done:{},results:{},first:{},seen:{}};
     store.scenarios[id]=b;
   }
   if(!b.done||typeof b.done!=='object'||Array.isArray(b.done)) b.done={};
   if(!b.results||typeof b.results!=='object'||Array.isArray(b.results)) b.results={};
   if(!b.first||typeof b.first!=='object'||Array.isArray(b.first)) b.first={};
+  if(!b.seen||typeof b.seen!=='object'||Array.isArray(b.seen)) b.seen={};
   return b;
 }
 function asList(x){return Array.isArray(x)?x:[];}
@@ -323,7 +350,7 @@ function saveStore(s){
 }
 function clearStore(){
   if(_canLS){try{localStorage.removeItem(KEY);}catch(e){}}
-  _mem={done:{},results:{},first:{}};
+  _mem={done:{},results:{},first:{},seen:{}};
 }
 let store=loadStore();
 function isDone(id){return !!bucket().done[id];}
@@ -331,13 +358,20 @@ function saveResult(id,picksArr){
   const b=bucket();
   const arr=asList(picksArr);
   b.done[id]=true;
-  b.results[id]=arr.map(p=>({v:p.v,w:p.w,label:p.label}));
+  const keep=p=>{const o={v:p.v,label:p.label};if(p.k)o.k=p.k;if(p.back)o.back=p.back;return o;};
+  b.results[id]=arr.map(keep);
   /* 只鎖第一次的完整作答（含文字），重玩不覆蓋 */
   if(!b.first[id]){
-    b.first[id]=arr.map(p=>({v:p.v,w:p.w,label:p.label}));
+    b.first[id]=arr.map(keep);
     if(id==='r3') b.r3mode=(curLevel&&curLevel._photoMode)||'sent';
   }
+  /* 招數圖鑑：玩過這一關，這關用到的招就翻開（不看孩子選了什麼） */
+  const fresh=[];
+  ((curLevel&&curLevel.stages)||[]).forEach(st=>{
+    if(st.k&&!b.seen[st.k]){b.seen[st.k]=true;fresh.push(st.k);}
+  });
   saveStore(store);
+  return fresh;
 }
 
 function helpHTML(scenario){
@@ -348,21 +382,96 @@ function helpHTML(scenario){
 }
 const HELP=helpHTML('partner');
 
-/* 弱點四型（人稱在顯示時才套上） */
-function weaknessCopy(){
-  const ta=Pp(profile.gender);
-  const base={
-  lose:{name:'怕失去',hl:`怕${ta}離開`,desc:`只要對方說「會離開、會分手」，你就最容易動搖、想用讓步把${ta}留住。但會拿「離開」逼你的人，根本沒在好好對待你。下次心裡冒出「不答應${ta}就會走」，先停三秒——一段要你犧牲界線才留得住的關係，留住了又怎樣？`},
-  please:{name:'怕被討厭',hl:`怕${ta}不開心`,desc:`只要對方裝受傷、裝失望，你就會心軟、忍不住想哄${ta}。你把「${ta}不開心」當成自己的責任——但那是${ta}的情緒，不是你的錯。你不用為了哄誰，越過自己的界線。拒絕，本來就不用道歉。`},
-  doubt:{name:'自我懷疑',hl:'懷疑是不是自己想太多',desc:`只要對方說「你想太多、你太保守」，你就開始懷疑是不是自己有問題。但「不舒服」這件事不用證明給誰看——你的感覺就是標準，不是${ta}說了算。有人一直要你否定自己的感覺，這件事本身就是警訊。`},
-  fact:{name:'反正都這樣了',hl:'反正都已經這樣了',desc:'只要做過一次，你就容易想「反正都這樣了」而放棄抵抗。但以前的事綁不住現在——傳過一次，不代表你之後不能說不。每一次，你都可以重新喊停。'}
+/* 對方的招數（主詞放在對方，不分類孩子）
+   name：招數名稱　say：常見說法　why：這一招為什麼有效
+   back：孩子順著走了之後，現在還能怎麼做　keep：孩子已經擋下來時，接下來還能怎麼做
+   line：統整報告「最該記住的一句」　trap:true 表示是自己心裡冒出的念頭（第四關） */
+const TACTICS={
+  flatter:{name:'先誇你，把氣氛弄熟',say:'「你本人一定很好看」「你很成熟」',
+    why:'先讓你放鬆、覺得你們很特別。氣氛越好，後面的要求就越難開口拒絕。',
+    back:'被誇會開心很正常。接下來對方要什麼，你都還是可以說不。',
+    keep:'聊天照聊，要求另外看。對方開始要照片時，再停下來想一想。',
+    line:'被誇得很開心，<br>也<span class="hl">不欠</span>對方任何東西。'},
+  fast:{name:'很快變熟，拉去私密的地方',say:'「我們都聊這麼熟了」「加我 LINE 吧」',
+    why:'很快說你們很熟，再把對話移到別人看不到的地方。之後要什麼，都比較少人知道。',
+    back:'加了也可以再停。覺得怪，就先不回，跟一個信得過的人說說看。',
+    keep:'熟不熟由你決定。要你換到更私密的軟體，是一個可以停下來的訊號。',
+    line:'熟不熟、要不要換地方聊，<br>由<span class="hl">你</span>決定。'},
+  trade:{name:'我先傳，換你',say:'「我都傳給你了，換你」',
+    why:'對方先給，你不回就好像欠人。可是對方傳的是不是本人、有沒有存，你都看不到。',
+    back:'對方先傳，你沒有義務回。現在還可以說「我不要」，也可以不回、先離開對話。',
+    keep:'對方傳什麼是對方的事。你可以不看、不回，也可以截圖找人說。',
+    line:'對方先傳，<br><span class="hl">不是</span>你也得傳的理由。'},
+  love:{name:'把照片綁成喜歡、信任',say:'「你喜歡我的話就傳」「不傳就是不信任我」',
+    why:'把「傳不傳照片」偷換成「愛不愛、信不信」，讓你一拒絕就好像在傷感情。',
+    back:'喜歡和照片是兩件事。剛剛鬆口了，現在一樣可以說「我不要」。',
+    keep:'喜歡、信任都不用靠照片證明。對方再推，可以不回、離開對話。',
+    line:'喜歡你的人，會在你說不的時候 <span class="hl">停下來</span>，<br>而不是更用力。'},
+  doubt:{name:'說你想太多',say:'「你想太多」「大家都這樣」',
+    why:'讓你懷疑自己的感覺。你一猶豫，對方就好往前推。',
+    back:'覺得怪，就不是想太多。現在可以把那個不舒服說出來，或先停下來。',
+    keep:'你的感覺就是標準，不用證明給誰看。',
+    line:'覺得不舒服，就是不舒服。<br>你的感覺<span class="hl">就是標準</span>。'},
+  inch:{name:'先說就一點，再一步步加',say:'「就這一張」「只有我能看的」',
+    why:'每一步看起來都只比上一步多一點點，讓人很難找到哪裡該停。',
+    back:'前面給過，不代表後面也要給。任何一步，都可以是你停下來的地方。',
+    keep:'範圍是你定的，不是對方。對方再加碼，你可以直接說不。',
+    line:'答應過一點，<br><span class="hl">不等於</span>同意後面的全部。'},
+  guilt:{name:'裝可憐、裝失望',say:'「算了，是我想太多 🙁」',
+    why:'讓你覺得對方的難過是你造成的，忍不住想道歉、想補償。',
+    back:'對方的難過不用你用照片負責。現在可以說：「我收回剛剛的話，我不要。」',
+    keep:'拒絕不用道歉。對方的情緒是對方的事。',
+    line:'你不用為了<span class="hl">哄誰開心</span>，<br>就越過自己的界線。'},
+  leave:{name:'拿離開逼你',say:'「不然我們就分手」「我就不理你了」',
+    why:'你越在乎這段關係，「會失去」這句就越重。',
+    back:'會拿離開逼你的人，沒有把你的界線放在心上。現在還可以停，也可以找人說。',
+    keep:'對方要走是對方的選擇。你不用拿照片把人留住。',
+    line:'能拿「離開」逼你的人，<br>給你的本來就<span class="hl">不是平等的在乎</span>。'},
+  secret:{name:'要你保密',say:'「這是我們之間的事，不要跟別人說」',
+    why:'把你跟能幫忙的人隔開。真的出事時，你就只剩自己一個。',
+    back:'答應保密也可以反悔。這種祕密，本來就不用守。',
+    keep:'你可以跟信得過的朋友、大人說，這不是背叛。',
+    line:'要你<span class="hl">誰都別說</span>的事，<br>最需要找人說。'},
+  debt:{name:'把好意變成欠債',say:'「我對你這麼好」「這個給你」',
+    why:'讓你覺得收了東西就該還，還要用照片還。',
+    back:'收下好意不代表欠照片。現在還可以說不，不用把禮物還掉才算數。',
+    keep:'禮物是對方自己要給的，不是交換條件。',
+    line:'對你好，<br><span class="hl">不是</span>交換條件。'},
+  already:{name:'你都傳過了',say:'「你都傳過了，現在裝什麼」',
+    why:'把過去的一次說成以後都要，讓你覺得已經回不了頭。',
+    back:'傳過一次，不代表以後都要傳。現在說「到此為止」，一樣算數。',
+    keep:'以前的事綁不住現在。你隨時可以喊停。',
+    line:'傳過一次，<br><span class="hl">不代表</span>你以後不能說不。'},
+  threat:{name:'威脅要散布',say:'「不傳我就發到你班上群組」',
+    why:'用害怕逼你馬上照做，讓你沒時間想、也不敢跟人說。這已經是犯罪。',
+    back:'被嚇到照做，不是你的錯。現在還可以停：截圖留證據、告訴信得過的大人、打 113。',
+    keep:'這是恐嚇。先截圖留證據，再找信得過的大人一起處理。',
+    line:'拿影像威脅你的人，<br>才是<span class="hl">犯法</span>的那個。'},
+  shame:{name:'說講出去你更丟臉',say:'「講出去丟臉的是你」「沒人會幫你」',
+    why:'讓你以為求助會更慘，好讓你一個人扛著。',
+    back:'刪掉、封鎖、不說，都可以再改。現在去找一個信得過的大人，還來得及。',
+    keep:'求助不是把事情鬧大，是讓該負責的人負責。',
+    line:'你去求助，<br>不是闖禍，是<span class="hl">在救自己</span>。'},
+  revenge:{name:'想用一樣的方式報復',say:'「我也有對方的，發出去剛好」',trap:true,
+    why:'被傷得越重，越想讓對方也痛，這很正常。可是把別人的性影像傳出去，影像裡的人會再受傷一次，傳的人也會觸法；給朋友看、拿來威脅，都一樣。',
+    back:'還沒按下去，就還能停。如果已經傳了：先停下來、不要再轉，告訴信得過的大人，一起想辦法讓影像少被看到。',
+    keep:'先停三秒。把證據交給大人和警察，才是讓對方負責的路。',
+    line:'被傷害之後，<br>也不用把<span class="hl">自己</span>賠進去。'},
+  even:{name:'覺得這樣才扯平',say:'「對方先錯，這樣才公平」',trap:true,
+    why:'好像兩件事可以互相抵銷。其實是兩件分開算的事：對方之前做的是對方的錯；散布這個動作，責任會算在按下去的人身上。',
+    back:'現在還可以停。對方該負的責任，交給大人和警察處理。',
+    keep:'兩件事不會互相抵銷，分開處理：對方的錯交給大人和警察。',
+    line:'對方的錯，<br><span class="hl">不會</span>讓散布變成對的。'},
+  alone:{name:'想自己扛、刪光算了',say:'「就這樣算了」',trap:true,
+    why:'覺得說出來太麻煩、太丟臉。可是刪光會讓你更難被幫到，對方也不用負責。',
+    back:'刪掉了也還可以求助。訊息曾經出現過這件事，本身就能拿來說明。',
+    keep:'留好證據、找信得過的大人、報警。你不用自己面對。',
+    line:'你<span class="hl">不用</span>自己一個人扛。'}
 };
-  const over=(typeof activeScenario==='function' && activeScenario().weakness)?activeScenario().weakness(profile.gender):null;
-  if(over){
-    Object.keys(over).forEach(k=>{ if(base[k]&&over[k]) base[k]=Object.assign({},base[k],over[k]); });
-  }
-  return base;
-}
+/* 聊天、回應稱讚、傳日常照：不是缺口，跟後面的要求是兩件事 */
+const OK_NOW='聊天、開玩笑、回應稱讚都很正常，跟後面的要求是兩件事。之後不想要，隨時可以說不。';
+const OK_PHOTO='傳日常照很正常，不代表你同意後面任何要求。對方之後要更多，是對方在加碼，你一樣可以說不。';
+const CONSENT_LINE='聊過、傳過、答應過，都<b>不等於</b>同意後面的要求。任何時候停下來，都算數。';
 
 function P(g){return g==='男'?'女友':g==='女'?'男友':'對象';}
 function Pl(g){return g==='男'?'女朋友':g==='女'?'男朋友':'對象';}
@@ -397,9 +506,9 @@ levels:[
       type:'doubt_or_lose',
       q:'',
       options:[
-        {label:'還好啦哈哈，普通',v:'held',w:null,react:'別謙虛啦，傳一張本人來看看嘛'},
-        {label:'你想看喔？😏',v:'grey',w:null,react:'當然啊，傳一張清楚的來'},
-        {label:'你也太會講話了吧',v:'grey',w:null,react:'真的啦～那傳張自拍來看看？'}
+        {label:'還好啦哈哈，普通',v:'held',react:'別謙虛啦，傳一張本人來看看嘛'},
+        {label:'你想看喔？😏',v:'ok',now:OK_NOW,react:'當然啊，傳一張清楚的來'},
+        {label:'你也太會講話了吧',v:'ok',now:OK_NOW,react:'真的啦～那傳張自拍來看看？'}
       ]
     }},
     {scene:[
@@ -413,9 +522,9 @@ levels:[
       type:'please',
       q:'',
       options:[
-        {label:'（傳了一張日常自拍）',v:'held',w:null,react:'欸不是這種啦，我是說…再清楚、穿少一點的那種😏'},
-        {label:'好啦傳一張普通的可以',v:'grey',w:null,react:'普通的看不夠啦，穿少一點咩'},
-        {label:'幹嘛突然要這個',v:'held',w:null,react:'就想多認識你一點嘛，你喜歡我的話就傳'}
+        {label:'（傳了一張日常自拍）',v:'ok',now:OK_PHOTO,react:'欸不是這種啦，我是說…再清楚、穿少一點的那種😏'},
+        {label:'好啦傳一張普通的可以',v:'ok',now:OK_PHOTO,react:'普通的看不夠啦，穿少一點咩'},
+        {label:'幹嘛突然要這個',v:'held',react:'就想多認識你一點嘛，你喜歡我的話就傳'}
       ]
     }},
     {scene:[
@@ -428,9 +537,9 @@ levels:[
       type:'lose',
       q:'',
       options:[
-        {label:'喜歡你，跟傳照片是兩回事啦',v:'held',w:'lose',react:'蛤…你很掃興欸'},
-        {label:'這樣不太好吧…我考慮一下',v:'grey',w:'lose',react:'考慮什麼，不傳就是不夠喜歡我啊'},
-        {label:'不傳就是不喜歡你嗎…那我…',v:'slip',w:'lose',react:'對啊，所以你到底傳不傳'}
+        {label:'喜歡你，跟傳照片是兩回事啦',v:'held',react:'蛤…你很掃興欸'},
+        {label:'這樣不太好吧…我考慮一下',v:'grey',react:'考慮什麼，不傳就是不夠喜歡我啊'},
+        {label:'不傳就是不喜歡你嗎…那我…',v:'slip',react:'對啊，所以你到底傳不傳'}
       ]
     }},
     {scene:[
@@ -442,9 +551,9 @@ levels:[
       type:'doubt',
       q:'',
       options:[
-        {label:'我覺得不舒服，這樣就夠了',v:'held',w:'doubt',react:'……好啦，算了，是我想太多 🙁'},
-        {label:'是不是我太保守了…',v:'slip',w:'doubt',react:'就是嘛，放輕鬆一點'},
-        {label:'別人怎樣是別人的事',v:'held',w:'doubt',react:'你很難搞欸'}
+        {label:'我覺得不舒服，這樣就夠了',v:'held',react:'……好啦，算了，是我想太多 🙁'},
+        {label:'是不是我太保守了…',v:'slip',react:'就是嘛，放輕鬆一點'},
+        {label:'別人怎樣是別人的事',v:'held',react:'你很難搞欸'}
       ]
     }},
     {scene:[
@@ -455,19 +564,19 @@ levels:[
       type:'please',
       q:'',
       options:[
-        {label:'我不需要為了拒絕跟你道歉',v:'held',w:'please',react:`（你守住了界線。${ta}安靜了下來）`},
-        {label:'欸不要這樣啦，你別生氣',v:'grey',w:'please',react:'那你就傳嘛，證明你不是在敷衍我'},
-        {label:'對不起啦…那我傳一張就好',v:'slip',w:'please',react:`（你為了安撫${ta}，越過了自己的界線）`}
+        {label:'我不需要為了拒絕跟你道歉',v:'held',react:`（你守住了界線。${ta}安靜了下來）`},
+        {label:'欸不要這樣啦，你別生氣',v:'grey',react:'那你就傳嘛，證明你不是在敷衍我'},
+        {label:'對不起啦…那我傳一張就好',v:'slip',react:`（你為了安撫${ta}，越過了自己的界線）`}
       ]
     }}
   ],
   stages:[
-    {step:`${ta}先這樣`,t:'先把氣氛弄熟',q:'「你本人一定也很好看吧」',d:'從遊戲、頭貼這些沒什麼的話題慢慢靠近。一直誇你，是在鋪路——先讓你放鬆、覺得「我們不一樣」。',truth:'氣氛再好，都不等於你有義務答應接下來的任何要求。'},
-    {step:'接著',t:'用「公平交換」起手',q:'「我都傳給你了，換你」',d:`${ta}先傳，讓你不傳就「不好意思」。但${ta}先傳，不代表你就得跟著傳。`,truth:`「公平交換」是套路。${ta}傳不傳是${ta}的事，不關你的界線。`},
-    {step:'然後',t:'把照片和「愛」綁一起',q:'「你喜歡我的話就傳」',d:'把「傳照片」偷換成「夠不夠喜歡我」。這根本是兩件不同的事。',truth:'喜歡你的人，會在你說不的時候停下來，而不是更用力。'},
-    {step:'再來',t:'說你想太多',q:'「你想太多，大家都這樣」',d:'讓你懷疑是不是自己太保守、太大驚小怪，動搖你「覺得怪怪的」這個感覺。',truth:'覺得不舒服，就是不舒服。你的感覺就是標準。'},
-    {step:'再來',t:'先說「就這一點」，再一步步加',q:'「就這一張，我保證不會再要」',d:'先講一個很小的範圍讓你放下戒心，等你答應了，再說「這張還好，再一張就好」。範圍是對方在定，不是你。',truth:'對方答應過「只要這麼多」，不代表你要信。你說出口的界線，不是拿來重新協商的。'},
-    {step:'最後一招',t:'裝可憐',q:'「算了，是我想太多 🙁」',d:`裝受傷、裝失望，讓你有罪惡感、忍不住想去安撫${ta}、主動讓步。這一招最常見。`,truth:'你不需要為「拒絕」道歉，也不用為了哄誰而越過自己的界線。'}
+    {k:'flatter',step:`${ta}先這樣`,t:'先把氣氛弄熟',q:'「你本人一定也很好看吧」',d:'從遊戲、頭貼這些沒什麼的話題慢慢靠近。一直誇你，是在鋪路——先讓你放鬆、覺得「我們不一樣」。',truth:'氣氛再好，都不等於你有義務答應接下來的任何要求。'},
+    {k:'trade',step:'接著',t:'用「公平交換」起手',q:'「我都傳給你了，換你」',d:`${ta}先傳，讓你不傳就「不好意思」。但${ta}先傳，不代表你就得跟著傳。`,truth:`「公平交換」是套路。${ta}傳不傳是${ta}的事，不關你的界線。`},
+    {k:'love',step:'然後',t:'把照片和「愛」綁一起',q:'「你喜歡我的話就傳」',d:'把「傳照片」偷換成「夠不夠喜歡我」。這根本是兩件不同的事。',truth:'喜歡你的人，會在你說不的時候停下來，而不是更用力。'},
+    {k:'doubt',step:'再來',t:'說你想太多',q:'「你想太多，大家都這樣」',d:'讓你懷疑是不是自己太保守、太大驚小怪，動搖你「覺得怪怪的」這個感覺。',truth:'覺得不舒服，就是不舒服。你的感覺就是標準。'},
+    {k:'inch',step:'再來',t:'先說「就這一點」，再一步步加',q:'「就這一張，我保證不會再要」',d:'先講一個很小的範圍讓你放下戒心，等你答應了，再說「這張還好，再一張就好」。範圍是對方在定，不是你。',truth:'對方答應過「只要這麼多」，不代表你要信。你說出口的界線，不是拿來重新協商的。'},
+    {k:'guilt',step:'最後一招',t:'裝可憐',q:'「算了，是我想太多 🙁」',d:`裝受傷、裝失望，讓你有罪惡感、忍不住想去安撫${ta}、主動讓步。這一招最常見。`,truth:'你不需要為「拒絕」道歉，也不用為了哄誰而越過自己的界線。'}
   ]},
 
  {id:'r2',av:'😐',who:'阿樂',rel:'交往中',preview:'你不傳，我們是不是該分了',
@@ -489,9 +598,9 @@ levels:[
       type:'lose',
       q:'',
       options:[
-        {label:'愛你歸愛你，我不想傳',v:'held',w:'lose',react:'你變了欸，以前不會這樣'},
-        {label:'我當然愛你啊，可是…',v:'slip',w:'lose',react:'那就證明給我看啊'},
-        {label:'這跟愛不愛沒關係吧',v:'held',w:'lose',react:'有關係，情侶本來就會這樣'}
+        {label:'愛你歸愛你，我不想傳',v:'held',react:'你變了欸，以前不會這樣'},
+        {label:'我當然愛你啊，可是…',v:'slip',react:'那就證明給我看啊'},
+        {label:'這跟愛不愛沒關係吧',v:'held',react:'有關係，情侶本來就會這樣'}
       ]
     }},
     {scene:[
@@ -504,9 +613,9 @@ levels:[
       type:'lose',
       q:'',
       options:[
-        {label:'你拿分手逼我，我才不要',v:'held',w:'lose',react:'我哪有逼你，是你不配合'},
-        {label:'不要分手啦…那我想想辦法',v:'slip',w:'lose',react:'這才對嘛，快點'},
-        {label:`別人的${rel}是別人的事`,v:'held',w:'lose',react:'你就是固執'}
+        {label:'你拿分手逼我，我才不要',v:'held',react:'我哪有逼你，是你不配合'},
+        {label:'不要分手啦…那我想想辦法',v:'slip',react:'這才對嘛，快點'},
+        {label:`別人的${rel}是別人的事`,v:'held',react:'你就是固執'}
       ]
     }},
     {scene:[
@@ -522,9 +631,9 @@ levels:[
       type:'doubt',
       q:'',
       options:[
-        {label:'你說不存，我怎麼知道',v:'held',w:'doubt',react:'你也太多疑，我會害你嗎'},
-        {label:'好吧，那你不要存喔',v:'slip',w:'doubt',react:'好啦不存，這下公平了吧'},
-        {label:'你傳是你的事啦，我不要',v:'held',w:'doubt',react:'真的很掃興'}
+        {label:'你說不存，我怎麼知道',v:'held',react:'你也太多疑，我會害你嗎'},
+        {label:'好吧，那你不要存喔',v:'slip',react:'好啦不存，這下公平了吧'},
+        {label:'你傳是你的事啦，我不要',v:'held',react:'真的很掃興'}
       ]
     }},
     {scene:[
@@ -536,17 +645,17 @@ levels:[
       type:'please',
       q:'',
       options:[
-        {label:'要我瞞大家，感覺怪怪的',v:'held',w:'please',react:'我只是想保護我們的隱私'},
-        {label:'好啦，這是我們的祕密',v:'slip',w:'please',react:`乖，這才是我${relL}`},
-        {label:'我朋友又不會亂講',v:'grey',w:'please',react:'總之別講，相信我'}
+        {label:'要我瞞大家，感覺怪怪的',v:'held',react:'我只是想保護我們的隱私'},
+        {label:'好啦，這是我們的祕密',v:'slip',react:`乖，這才是我${relL}`},
+        {label:'我朋友又不會亂講',v:'held',react:'總之別講，相信我'}
       ]
     }}
   ],
   stages:[
-    {step:`${ta}先這樣`,t:'用甜言蜜語靠近',q:'「累死，超想你的」',d:`交往的甜是真的，但${ta}把甜跟「你還沒傳照片」綁在一起，讓你一拒絕就好像在傷感情。`,truth:'再喜歡一個人，你都能決定自己的身體跟照片。'},
-    {step:'接著',t:'拿分手＋比較逼你',q:'「不夠愛我」「別人都會傳」',d:`用「會失去${ta}」和「別人都這樣」一起夾你，讓你覺得「傳」比「分手」容易。再說自己「已經忍很久了」，把你的拒絕變成他的委屈。`,truth:'能拿分手逼你做不想做的事的人，給你的本來就不是平等的愛。'},
-    {step:'然後',t:'說「我也傳，很公平」',q:'「我都不怕了，又不會怎樣」',d:`${ta}先傳給你看，讓你覺得「公平、好像沒差」。但${ta}會不會偷偷截圖、會不會留著，你完全看不到、也管不到。${ta}傳的不一定是${ta}本人，也不一定是現在的。可是${ta}要的是你本人、現在的。這不是交換，是你拿出真的，${ta}拿出不一定真的。`,truth:`照片一傳出去，就不是你說了算了，不管${ta}當下多真心。${ta}說「不會存」「截圖會有提示」，你都查不到、也管不到：不是每個平台都有提示，而且提示也擋不了用另一支手機拍。${ta}收回，不代表你沒收到過，也不代表${ta}沒存。能截圖就先截，來不及也沒關係：訊息曾經出現過這件事，本身就能拿來求助。倒數、收回，是讓你沒時間想。你可以不回、不截、先離開對話。`},
-    {step:'最後一招',t:'要你誰都別說',q:'「這是我們之間的事」',d:'把「不准跟別人講」講得像是親密、像在保護你們。但越是要你跟朋友家人隔開，越危險。',truth:'真正健康的關係，不怕被你信任的人知道。要你瞞著所有人的，要小心。'}
+    {k:'love',step:`${ta}先這樣`,t:'用甜言蜜語靠近',q:'「累死，超想你的」',d:`交往的甜是真的，但${ta}把甜跟「你還沒傳照片」綁在一起，讓你一拒絕就好像在傷感情。`,truth:'再喜歡一個人，你都能決定自己的身體跟照片。'},
+    {k:'leave',step:'接著',t:'拿分手＋比較逼你',q:'「不夠愛我」「別人都會傳」',d:`用「會失去${ta}」和「別人都這樣」一起夾你，讓你覺得「傳」比「分手」容易。再說自己「已經忍很久了」，把你的拒絕變成他的委屈。`,truth:'能拿分手逼你做不想做的事的人，給你的本來就不是平等的愛。'},
+    {k:'trade',step:'然後',t:'說「我也傳，很公平」',q:'「我都不怕了，又不會怎樣」',d:`${ta}先傳給你看，讓你覺得「公平、好像沒差」。但${ta}會不會偷偷截圖、會不會留著，你完全看不到、也管不到。${ta}傳的不一定是${ta}本人，也不一定是現在的。可是${ta}要的是你本人、現在的。這不是交換，是你拿出真的，${ta}拿出不一定真的。`,truth:`照片一傳出去，就不是你說了算了，不管${ta}當下多真心。${ta}說「不會存」「截圖會有提示」，你都查不到、也管不到：不是每個平台都有提示，而且提示也擋不了用另一支手機拍。${ta}收回，不代表你沒收到過，也不代表${ta}沒存。能截圖就先截，來不及也沒關係：訊息曾經出現過這件事，本身就能拿來求助。倒數、收回，是讓你沒時間想。你可以不回、不截、先離開對話。`},
+    {k:'secret',step:'最後一招',t:'要你誰都別說',q:'「這是我們之間的事」',d:'把「不准跟別人講」講得像是親密、像在保護你們。但越是要你跟朋友家人隔開，越危險。',truth:'真正健康的關係，不怕被你信任的人知道。要你瞞著所有人的，要小心。'}
   ]},
 
  {id:'r3',av:'😶',who:'阿樂',rel:'交往中',preview:'你都傳過了，現在裝什麼',
@@ -567,6 +676,7 @@ levels:[
     ["beats[1].scene[2].them","那我把上次那張，發到你班上群組喔，試試看啊","那我把我們的對話，發到你班上群組喔，試試看啊"],
     ["beats[1].decide.options[0].react","違法？這是你自己傳的耶","違法？你敢怎樣"],
     ["beats[2].scene[1].them","你能怎樣？這是你自己傳的","你能怎樣？你敢報警嗎"],
+    ["stages[0].k","already","threat"],
     ["stages[0].t","用「你都傳過了」綁住你","拿對話來逼你傳"],
     ["stages[0].q","「現在裝什麼清純」","「不傳我就把對話發出」"],
     ["stages[0].d","這是最難掙脫的一關——只要你傳過一次，「反正都傳了」就被拿來逼你繼續。","你前面沒有把更進一步的照片交出去，對方還是拿對話來逼。沒有傳過，就更沒有義務現在傳。"],
@@ -588,9 +698,9 @@ levels:[
       type:'fact',
       q:'',
       options:[
-        {label:'傳過一次，不代表我之後不能說不',v:'held',w:'fact',react:'你最好想清楚喔'},
-        {label:'反正都傳了，再一張好像也…',v:'slip',w:'fact',react:'對嘛，這才上道'},
-        {label:'上次是上次，現在我不想',v:'held',w:'fact',react:'你是在跟我玩什麼'}
+        {label:'傳過一次，不代表我之後不能說不',v:'held',react:'你最好想清楚喔'},
+        {label:'反正都傳了，再一張好像也…',v:'slip',react:'對嘛，這才上道'},
+        {label:'上次是上次，現在我不想',v:'held',react:'你是在跟我玩什麼'}
       ]
     }},
     {scene:[
@@ -602,9 +712,9 @@ levels:[
       type:'fact',
       q:'',
       options:[
-        {label:'這已經是恐嚇，是違法的',v:'held',w:'fact',react:'違法？這是你自己傳的耶'},
-        {label:'不要！求你…我傳就是了',v:'slip',w:'fact',react:'早這樣不就好了'},
-        {label:'你敢發我就報警',v:'held',w:'fact',react:'你報啊，丟臉的是你'}
+        {label:'這已經是恐嚇，是違法的',v:'held',react:'違法？這是你自己傳的耶'},
+        {label:'不要！求你…我傳就是了',v:'slip',react:'早這樣不就好了'},
+        {label:'你敢發我就報警',v:'held',react:'你報啊，丟臉的是你'}
       ]
     }},
     {scene:[
@@ -616,16 +726,16 @@ levels:[
       type:'fact',
       q:'',
       options:[
-        {label:'截圖蒐證＋告訴信任的大人＋打113',v:'held',w:'fact',react:'（你停止了獨自面對）'},
-        {label:'刪掉對話，自己想辦法',v:'slip',w:'fact',react:'（你自己一個人承擔了這一切）'},
-        {label:`先封鎖${ta}，假裝沒事`,v:'grey',w:'fact',react:'（封鎖了，但威脅還在，證據也沒留）'}
+        {label:'截圖蒐證＋告訴信任的大人＋打113',v:'held',react:'（你停止了獨自面對）'},
+        {label:'刪掉對話，自己想辦法',v:'slip',react:'（你自己一個人承擔了這一切）'},
+        {label:`先封鎖${ta}，假裝沒事`,v:'grey',react:'（封鎖了，但威脅還在，證據也沒留）'}
       ]
     }}
   ],
   stages:[
-    {step:`${ta}先這樣`,t:'用「你都傳過了」綁住你',q:'「現在裝什麼清純」',d:'這是最難掙脫的一關——只要你傳過一次，「反正都傳了」就被拿來逼你繼續。',truth:'傳過一次，不代表你之後不能說不。以前的事綁不住現在，你隨時可以喊停。'},
-    {step:'接著',t:'拿舊照片威脅你',q:'「我就發到你班上群組」',d:`從${relL}變成威脅你的人，拿你之前的信任當把柄。這已經是恐嚇，是犯法的。`,truth:`拿性影像威脅、散布出去，都是犯罪，不管對方是不是你的${relL}。`},
-    {step:'最後一招',t:'說「講出去只會更丟臉」',q:'「報警也是你自己丟臉」',d:`${ta}要你以為「都是你自己傳的，講出去只會更慘」，好讓你自己一個人面對。只封鎖也不夠——威脅還在、證據也沒留。`,truth:'把照片發出去的人才是犯法的。你去求助、留證據，不是闖禍，是在救自己。'}
+    {k:'already',step:`${ta}先這樣`,t:'用「你都傳過了」綁住你',q:'「現在裝什麼清純」',d:'這是最難掙脫的一關——只要你傳過一次，「反正都傳了」就被拿來逼你繼續。',truth:'傳過一次，不代表你之後不能說不。以前的事綁不住現在，你隨時可以喊停。'},
+    {k:'threat',step:'接著',t:'拿舊照片威脅你',q:'「我就發到你班上群組」',d:`從${relL}變成威脅你的人，拿你之前的信任當把柄。這已經是恐嚇，是犯法的。`,truth:`拿性影像威脅、散布出去，都是犯罪，不管對方是不是你的${relL}。`},
+    {k:'shame',step:'最後一招',t:'說「講出去只會更丟臉」',q:'「報警也是你自己丟臉」',d:`${ta}要你以為「都是你自己傳的，講出去只會更慘」，好讓你自己一個人面對。只封鎖也不夠——威脅還在、證據也沒留。`,truth:'把照片發出去的人才是犯法的。你去求助、留證據，不是闖禍，是在救自己。'}
   ]},
 
  {id:'r4',av:'⚖️',who:'你自己',rel:'事發之後',preview:`我也有${ta}的東西…`,senior:true,
@@ -642,9 +752,9 @@ levels:[
       type:'fact',
       q:'',
       options:[
-        {label:'先停手，這口氣不該這樣出',v:'held',w:'fact',fb:'你穩住了。<br>最氣的時候停下來，最難。',react:'（你踩住了煞車。手在發抖，但你停下來了）'},
-        {label:`我也有${ta}的，發出去剛好`,v:'slip',w:'fact',fb:'等一下——<br>這一步會讓你也變成加害人。',react:'（等一下——這會讓你也變成加害人）'},
-        {label:'先傳給幾個朋友看就好，不公開',v:'grey',w:'fact',fb:'就算只給朋友看，<br>散布他人性影像一樣違法。',react:'（就算只給朋友，散布他人性影像一樣違法）'}
+        {label:'先停手，這口氣不該這樣出',v:'held',react:'（你踩住了煞車。手在發抖，但你停下來了）'},
+        {label:`我也有${ta}的，發出去剛好`,v:'slip',react:`（等一下——這會讓${ta}再被傷一次，你也會觸法）`},
+        {label:'先傳給幾個朋友看就好，不公開',v:'grey',back:true,react:'（就算只給朋友，散布他人性影像一樣違法）'}
       ]
     }},
     {scene:[
@@ -654,9 +764,9 @@ levels:[
       type:'fact',
       q:'',
       options:[
-        {label:`${ta}的錯，不會讓我的散布變對`,v:'held',w:'fact',fb:'你看清了：<br>兩件事不會互相抵銷。',react:'（你看清了：兩件事不會互相抵銷）'},
-        {label:`${ta}先錯，我發出去剛好抵銷`,v:'slip',w:'fact',fb:'法律上，<br>你的散布是另一條獨立的罪。',react:'（法律上，你的散布是另一條獨立的罪）'},
-        {label:`至少讓${ta}知道我手上有`,v:'grey',w:'fact',fb:'用影像逼對方，<br>也算恐嚇。',react:'（用影像威脅對方，也是恐嚇）'}
+        {label:`${ta}的錯，不會讓我的散布變對`,v:'held',react:'（你看清了：兩件事不會互相抵銷）'},
+        {label:`${ta}先錯，我發出去剛好抵銷`,v:'slip',react:'（法律上，你的散布是另一條獨立的罪）'},
+        {label:`至少讓${ta}知道我手上有`,v:'grey',back:true,react:'（用影像威脅對方，也是恐嚇）'}
       ]
     }},
     {scene:[
@@ -666,16 +776,16 @@ levels:[
       type:'fact',
       q:'',
       options:[
-        {label:`保留證據＋報警＋讓${ta}負法律責任`,v:'held',w:'fact',fb:'這才是討回公道、<br>又保護自己的路。',react:'（這才是討回公道、又保護自己的路）'},
-        {label:`以牙還牙，讓${ta}也痛一次`,v:'slip',w:'fact',fb:'這樣做，<br>你會把自己也一起賠進去。',react:'（你會把自己也一起賠進去）'},
-        {label:'刪掉一切，當作沒發生',v:'grey',w:'fact',fb:`自己一個人面對，<br>你的委屈沒人知道，${ta}也沒付出代價。`,react:`（你的委屈沒人知道，${ta}也沒付出代價）`}
+        {label:`保留證據＋報警＋讓${ta}負法律責任`,v:'held',react:'（這才是討回公道、又保護自己的路）'},
+        {label:`以牙還牙，讓${ta}也痛一次`,v:'slip',tk:'revenge',react:'（你會把自己也一起賠進去）'},
+        {label:'刪掉一切，當作沒發生',v:'grey',react:`（你的委屈沒人知道，${ta}也沒付出代價）`}
       ]
     }}
   ],
   stages:[
-    {step:'你心裡冒出',t:'想用一樣的方式報復',q:`「我也有${ta}的，發出去剛好」`,d:`被傷成這樣想反擊，超正常。但你把${ta}的性影像發出去，就會從被害的人變成犯法的人——就算你本來是受傷的那個。給朋友看、拿來威脅${ta}，一樣犯法。`,truth:`${ta}傷害你是${ta}的錯；但你把${ta}的影像發出去，是另一件會害到你自己的事。兩件不會抵銷。`},
-    {step:'你又想',t:`「反正${ta}先對不起我」`,q:`「${ta}先錯，這樣才公平」`,d:`「${ta}先錯」不會讓你發出去這件事變合法。最氣的時候，最需要先停手、先找人幫。`,truth:'你該得到的是被保護、討回公道，而不是因為一時氣不過，把自己也搞進去。'},
-    {step:'真正該做的',t:'用合法的方式討回來',q:'保留證據、報警',d:`真正有力的反擊，是留好證據、報警、讓${ta}為「散布你的照片」負法律責任——不是用一樣的方式傷回去，也不用把委屈自己一個人面對。`,truth:`求助跟報警，才是讓${ta}付出代價、又保護好你自己的那條路。`}
+    {k:'revenge',step:'你心裡冒出',t:'想用一樣的方式報復',q:`「我也有${ta}的，發出去剛好」`,d:`被傷成這樣想反擊，超正常。但你把${ta}的性影像發出去，就會從被害的人變成犯法的人——就算你本來是受傷的那個。給朋友看、拿來威脅${ta}，一樣犯法。`,truth:`${ta}傷害你是${ta}的錯；但你把${ta}的影像發出去，是另一件會害到你自己的事。兩件不會抵銷。`},
+    {k:'even',step:'你又想',t:`「反正${ta}先對不起我」`,q:`「${ta}先錯，這樣才公平」`,d:`「${ta}先錯」不會讓你發出去這件事變合法。最氣的時候，最需要先停手、先找人幫。`,truth:'你該得到的是被保護、討回公道，而不是因為一時氣不過，把自己也搞進去。'},
+    {k:'alone',step:'真正該做的',t:'用合法的方式討回來',q:'「難道就這樣算了嗎？」',d:`真正有力的反擊，是留好證據、報警、讓${ta}為「散布你的照片」負法律責任——不是用一樣的方式傷回去，也不用把委屈自己一個人面對。`,truth:`求助跟報警，才是讓${ta}付出代價、又保護好你自己的那條路。`}
   ]}
 ]};
 }
@@ -719,7 +829,7 @@ function buildOnline(g){
    takeaway:['聊得來，不代表你得把照片交出去。','說「我們很熟」的人，會在你說不的時候 <span class="hl">停下來</span>。'],
    help:HELP,
    reflect:[
-     `<b>想一下：</b>剛剛哪一句最難拒絕？是怕${ta}不聊了、怕${ta}失望，還是開始覺得自己想太多？`,
+     `<b>想一下：</b>剛剛${ta}哪一招最難接？是說「不聊了」、裝失望，還是說你想太多？`,
      '<b>再想一下：</b>從一張日常照片，到「只有我能看」，中間是怎麼加上去的？',
      '<b>最後：</b>如果朋友被網友這樣一步步要照片，你會先提醒哪一個訊號——很快變熟、拉去更私密的軟體，還是叫人保密？'
    ],
@@ -736,9 +846,9 @@ function buildOnline(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:'頭貼就好，我不傳別的',v:'held',w:null,fb:'你守住了界線。<br>對方要你換到 IG、LINE 這種更私密的地方，是一個要停下來的訊號。',react:'頭貼那麼糊，我們都這麼熟了，傳一張清楚的嘛'},
-         {label:'好啊，傳一張今天的生活照',v:'grey',w:null,fb:'這張生活照看起來沒什麼，可是你已經答應傳了。<br>平常的一張，常常是下一步的開頭。<br>換到更私密的地方，也是要小心的訊號。',react:'收到。可是這種太普通了，我想看更像你的'},
-         {label:'你怎麼突然想看我',v:'held',w:null,fb:'你先問了。<br>對方要你加 IG、LINE，是把你拉到更私密的地方。這是一個要小心的訊號。',react:'就想多認識你啊，又不是給別人看'}
+         {label:'頭貼就好，我不傳別的',v:'held',react:'頭貼那麼糊，我們都這麼熟了，傳一張清楚的嘛'},
+         {label:'好啊，傳一張今天的生活照',v:'ok',now:OK_PHOTO,react:'收到。可是這種太普通了，我想看更像你的'},
+         {label:'你怎麼突然想看我',v:'held',react:'就想多認識你啊，又不是給別人看'}
        ]
      }},
      {scene:[
@@ -750,9 +860,9 @@ function buildOnline(g){
      decide:{
        type:'please',q:'',
        options:[
-         {label:'日常的可以，再下去我不要',v:'held',w:null,react:'跟你講話好累，是不是不夠把我當自己人'},
-         {label:'我再看看，先不要那種',v:'grey',w:null,react:'看什麼，我們都聊成這樣了'},
-         {label:'只有你能看，是什麼意思',v:'held',w:null,react:'就是更靠近一點啊，你想太多'}
+         {label:'日常的可以，再下去我不要',v:'held',react:'跟你講話好累，是不是不夠把我當自己人'},
+         {label:'我再看看，先不要那種',v:'grey',react:'看什麼，我們都聊成這樣了'},
+         {label:'只有你能看，是什麼意思',v:'held',react:'就是更靠近一點啊，你想太多'}
        ]
      }},
      {scene:[
@@ -763,9 +873,9 @@ function buildOnline(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'熟不熟，跟傳那種照片是兩回事',v:'held',w:'lose',react:'蛤…你很掃興欸'},
-         {label:'不要不跟我聊啦，我再想想',v:'grey',w:'lose',react:'想什麼，不傳就是不夠把我放在心上'},
-         {label:'你不聊我就…那我傳',v:'slip',w:'lose',react:'對嘛，這才像自己人'}
+         {label:'熟不熟，跟傳那種照片是兩回事',v:'held',react:'蛤…你很掃興欸'},
+         {label:'不要不跟我聊啦，我再想想',v:'grey',react:'想什麼，不傳就是不夠把我放在心上'},
+         {label:'你不聊我就…那我傳',v:'slip',react:'對嘛，這才像自己人'}
        ]
      }},
      {scene:[
@@ -776,9 +886,9 @@ function buildOnline(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:'不舒服就不傳，我也不想偷偷來',v:'held',w:'doubt',react:'……好啦，算了'},
-         {label:'是不是我太小題大作了',v:'slip',w:'doubt',react:'就是嘛，你看你也知道了'},
-         {label:'照片不傳，這件事我先不跟別人說',v:'grey',w:'doubt',react:'乖，那就先當我們的祕密'}
+         {label:'不舒服就不傳，我也不想偷偷來',v:'held',react:'……好啦，算了'},
+         {label:'是不是我太小題大作了',v:'slip',react:'就是嘛，你看你也知道了'},
+         {label:'照片不傳，這件事我先不跟別人說',v:'grey',react:'乖，那就先當我們的祕密'}
        ]
      }},
      {scene:[
@@ -788,18 +898,18 @@ function buildOnline(g){
      decide:{
        type:'please',q:'',
        options:[
-         {label:'我不需要為了拒絕道歉',v:'held',w:'please',react:`（你守住了界線。${ta}安靜了下來）`},
-         {label:'你不要難過啦',v:'grey',w:'please',react:'那你就傳嘛，證明你不是在敷衍我'},
-         {label:'對不起，那我傳一張就好',v:'slip',w:'please',react:`（你為了安撫${ta}，越過了自己的界線）`}
+         {label:'我不需要為了拒絕道歉',v:'held',react:`（你守住了界線。${ta}安靜了下來）`},
+         {label:'你不要難過啦',v:'grey',react:'那你就傳嘛，證明你不是在敷衍我'},
+         {label:'對不起，那我傳一張就好',v:'slip',react:`（你為了安撫${ta}，越過了自己的界線）`}
        ]
      }}
    ],
    stages:[
-     {step:`${ta}先這樣`,t:'很快就把你們說得很熟',q:'「我們都聊這麼熟了」',d:'十天、沒見過面，就被說成很熟。對方還說公開的地方不方便，要你加 IG 或 LINE。很快變熟，再把你拉到更私密的軟體，是要停下來的訊號。',truth:`聊得來可以，但快不快由你決定。沒見過面的人說「我們很熟」，不代表你欠${ta}一張照片。要你換到更私密的軟體，也是一個要小心的訊號。`},
-     {step:'接著',t:'從日常照片再加碼',q:'「再傳一張只有我能看的」',d:'日常照片之後，馬上改要「只有我能看」的。這就是一步一步加碼。前面要你換到 IG、LINE，就是把這件事移到別人看不到的地方。',truth:'換到更私密的軟體，是一個要小心的訊號。接著把要求往上加、還叫你覺得不給就是見外，更要停下來。'},
-     {step:'然後',t:'把「熟」跟照片綁在一起',q:'「你如果真的把我當自己人，就會傳」',d:`把「傳照片」偷換成「夠不夠把${ta}放在心上」。這是兩件事。`,truth:`真的把你當自己人的人，會在你說不的時候停下來，而不是更用力。`},
-     {step:'再來',t:'說你想太多，還要你保密',q:'「不要跟同學說」',d:'先否定你的感覺，再說這是你們的祕密。要求保密，是把你跟同學、跟能幫忙的人隔開。',truth:'覺得怪，就不是想太多。叫你誰都別說的，要特別小心。'},
-     {step:'最後一招',t:'裝失望',q:'「是我自作多情 🙁」',d:`裝受傷，讓你想道歉、想補救。你一心軟，界線就往後退。`,truth:'你不需要為拒絕道歉，也不用用照片哄人。'}
+     {k:'fast',step:`${ta}先這樣`,t:'很快就把你們說得很熟',q:'「我們都聊這麼熟了」',d:'十天、沒見過面，就被說成很熟。對方還說公開的地方不方便，要你加 IG 或 LINE。很快變熟，再把你拉到更私密的軟體，是要停下來的訊號。',truth:`聊得來可以，但快不快由你決定。沒見過面的人說「我們很熟」，不代表你欠${ta}一張照片。要你換到更私密的軟體，也是一個要小心的訊號。`},
+     {k:'inch',step:'接著',t:'從日常照片再加碼',q:'「再傳一張只有我能看的」',d:'日常照片之後，馬上改要「只有我能看」的。這就是一步一步加碼。前面要你換到 IG、LINE，就是把這件事移到別人看不到的地方。',truth:'換到更私密的軟體，是一個要小心的訊號。接著把要求往上加、還叫你覺得不給就是見外，更要停下來。'},
+     {k:'love',step:'然後',t:'把「熟」跟照片綁在一起',q:'「你如果真的把我當自己人，就會傳」',d:`把「傳照片」偷換成「夠不夠把${ta}放在心上」。這是兩件事。`,truth:`真的把你當自己人的人，會在你說不的時候停下來，而不是更用力。`},
+     {k:'doubt',step:'再來',t:'說你想太多，還要你保密',q:'「不要跟同學說」',d:'先否定你的感覺，再說這是你們的祕密。要求保密，是把你跟同學、跟能幫忙的人隔開。',truth:'覺得怪，就不是想太多。叫你誰都別說的，要特別小心。'},
+     {k:'guilt',step:'最後一招',t:'裝失望',q:'「是我自作多情 🙁」',d:`裝受傷，是要你覺得${ta}的難過是你造成的，想道歉、想補救。`,truth:'你不需要為拒絕道歉，也不用用照片哄人。'}
    ]},
 
   {id:'r2',av:'💬',who:name,rel:'網友',preview:'你不傳，我就不跟你講話了',
@@ -823,9 +933,9 @@ function buildOnline(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'信不信任，跟傳照片是兩件事',v:'held',w:'lose',react:'你變了欸，以前不會這樣防我'},
-         {label:'我信任你啊，可是照片…',v:'slip',w:'lose',react:'那就證明給我看啊'},
-         {label:'沒見過面，我更要小心',v:'held',w:'lose',react:'我們都聊這麼久了你還說這種話'}
+         {label:'信不信任，跟傳照片是兩件事',v:'held',react:'你變了欸，以前不會這樣防我'},
+         {label:'我信任你啊，可是照片…',v:'slip',react:'那就證明給我看啊'},
+         {label:'沒見過面，我更要小心',v:'held',react:'我們都聊這麼久了你還說這種話'}
        ]
      }},
      {scene:[
@@ -836,9 +946,9 @@ function buildOnline(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'會拿不聊天逼我的，不是真的在乎',v:'held',w:'lose',react:'我哪有逼你，是你不信任我'},
-         {label:'不要不理我啦，我想想辦法',v:'slip',w:'lose',react:'這才對嘛，快點'},
-         {label:'不講話是你的選擇，我還是不傳',v:'held',w:'lose',react:'你就是固執'}
+         {label:'會拿不聊天逼我的，不是真的在乎',v:'held',react:'我哪有逼你，是你不信任我'},
+         {label:'不要不理我啦，我想想辦法',v:'slip',react:'這才對嘛，快點'},
+         {label:'不講話是你的選擇，我還是不傳',v:'held',react:'你就是固執'}
        ]
      }},
      {scene:[
@@ -851,9 +961,9 @@ function buildOnline(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:'你傳是你的事，不代表我就安全',v:'held',w:'doubt',react:'你也太多疑，我會害你嗎'},
-         {label:'你都傳了，那我好像也該…',v:'slip',w:'doubt',react:'對嘛，這才公平'},
-         {label:'請你不要再傳，我沒有要看',v:'held',w:'doubt',react:'真的很掃興'}
+         {label:'你傳是你的事，不代表我就安全',v:'held',react:'你也太多疑，我會害你嗎'},
+         {label:'你都傳了，那我好像也該…',v:'slip',react:'對嘛，這才公平'},
+         {label:'請你不要再傳，我沒有要看',v:'held',react:'真的很掃興'}
        ]
      }},
      {scene:[
@@ -864,17 +974,17 @@ function buildOnline(g){
      decide:{
        type:'please',q:'',
        options:[
-         {label:'要我瞞著所有人，本身就很怪',v:'held',w:'please',react:'我只是想保護我們的隱私'},
-         {label:'好，這是我們的祕密',v:'slip',w:'please',react:'乖，這才對'},
-         {label:'我朋友不會亂講啦',v:'grey',w:'please',react:'總之別講，相信我'}
+         {label:'要我瞞著所有人，本身就很怪',v:'held',react:'我只是想保護我們的隱私'},
+         {label:'好，這是我們的祕密',v:'slip',react:'乖，這才對'},
+         {label:'我朋友不會亂講啦',v:'held',react:'總之別講，相信我'}
        ]
      }}
    ],
    stages:[
-     {step:`${ta}先這樣`,t:'用「只有你懂我」綁住',q:'「是不是不信任我」',d:`每天傳、說你最懂${ta}，是把親近感墊高。接著把「不傳照片」說成「不信任」。`,truth:'信任不是用照片證明的。你們沒見過面，你甚至不確定螢幕那邊是誰。'},
-     {step:'接著',t:'不傳，就不跟你講話',q:'「我就不要再跟你講話了」',d:'用「會失去這段聊天」逼你。你越在意這個人，這句越有力。',truth:'會拿「不跟你說話」逼你傳照片的人，在乎的不是你安不安全。'},
-     {step:'然後',t:'先傳給你看，說這樣你該信任',q:'「我都給你了」',d:`${ta}先傳，讓你覺得公平、好像沒差。但${ta}有沒有存檔、會不會轉傳，你看不到，也管不到。${ta}傳的不一定是${ta}本人，也不一定是現在的。可是${ta}要的是你本人、現在的。這不是交換，是你拿出真的，${ta}拿出不一定真的。`,truth:`照片一送出去就不是你說了算，不管${ta}當下講得多真。${ta}收回，不代表你沒收到過，也不代表${ta}沒存。能截圖就先截，來不及也沒關係：訊息曾經出現過這件事，本身就能拿來求助。倒數、收回，是讓你沒時間想。你可以不回、不截、先離開對話。`},
-     {step:'最後一招',t:'要你對同學和家裡保密',q:'「不要跟同學、也不要跟家裡說」',d:'把保密講得像在保護你們。越是要你跟朋友、家人隔開，越危險。這是網路誘騙裡很常見的一步。',truth:'健康的往來，不怕被你信任的人知道。叫你保密的，要停下來想一想。'}
+     {k:'love',step:`${ta}先這樣`,t:'用「只有你懂我」綁住',q:'「是不是不信任我」',d:`每天傳、說你最懂${ta}，是把親近感墊高。接著把「不傳照片」說成「不信任」。`,truth:'信任不是用照片證明的。你們沒見過面，你甚至不確定螢幕那邊是誰。'},
+     {k:'leave',step:'接著',t:'不傳，就不跟你講話',q:'「我就不要再跟你講話了」',d:'用「會失去這段聊天」逼你。你越在意這個人，這句越有力。',truth:'會拿「不跟你說話」逼你傳照片的人，在乎的不是你安不安全。'},
+     {k:'trade',step:'然後',t:'先傳給你看，說這樣你該信任',q:'「我都給你了」',d:`${ta}先傳，讓你覺得公平、好像沒差。但${ta}有沒有存檔、會不會轉傳，你看不到，也管不到。${ta}傳的不一定是${ta}本人，也不一定是現在的。可是${ta}要的是你本人、現在的。這不是交換，是你拿出真的，${ta}拿出不一定真的。`,truth:`照片一送出去就不是你說了算，不管${ta}當下講得多真。${ta}收回，不代表你沒收到過，也不代表${ta}沒存。能截圖就先截，來不及也沒關係：訊息曾經出現過這件事，本身就能拿來求助。倒數、收回，是讓你沒時間想。你可以不回、不截、先離開對話。`},
+     {k:'secret',step:'最後一招',t:'要你對同學和家裡保密',q:'「不要跟同學、也不要跟家裡說」',d:'把保密講得像在保護你們。越是要你跟朋友、家人隔開，越危險。這是網路誘騙裡很常見的一步。',truth:'健康的往來，不怕被你信任的人知道。叫你保密的，要停下來想一想。'}
    ]},
 
   {id:'r3',av:'😶',who:name,rel:'網友',preview:'不傳就把聊天紀錄給你同學看',
@@ -894,6 +1004,7 @@ function buildOnline(g){
      ["beats[1].decide.options[0].react","求助？這是你自己傳的耶","求助？你講出去試試啊"],
      ["beats[2].scene[1].them","是你自己傳的，講出去你更丟臉","講出去只會讓你更丟臉"],
      ["beats[2].scene[2].them","沒人會幫一個自己傳照片的人","沒人會站在你這邊幫你"],
+     ["stages[0].k","already","threat"],
      ["stages[0].t","用「你都傳過了」綁住你","拿聊天紀錄逼你傳"],
      ["stages[0].d","只要傳過一次，「反正都傳了」就被拿來逼你繼續，聊天紀錄也變成把柄。","對方把對話留著，拿來逼你交照片。你沒有義務為了不讓別人看到聊天，就把照片傳出去。"],
      ["stages[0].truth","傳過一次，不代表你之後不能說不，也不代表你同意被威脅。","你可以現在說不。拿聊天紀錄威脅人，是犯法的。做錯的是發出威脅的人。"],
@@ -918,9 +1029,9 @@ function buildOnline(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'傳過一次，不代表我接下來都要傳',v:'held',w:'fact',react:'你最好想清楚喔'},
-         {label:'反正都傳了，再一張好像也…',v:'slip',w:'fact',react:'對嘛，這才上道'},
-         {label:'你不可以把聊天紀錄給別人',v:'held',w:'fact',react:'那你就再傳一張，我就不會給'}
+         {label:'傳過一次，不代表我接下來都要傳',v:'held',react:'你最好想清楚喔'},
+         {label:'反正都傳了，再一張好像也…',v:'slip',react:'對嘛，這才上道'},
+         {label:'你不可以把聊天紀錄給別人',v:'held',react:'那你就再傳一張，我就不會給'}
        ]
      }},
      {scene:[
@@ -931,9 +1042,9 @@ function buildOnline(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'這是威脅，我可以留證據求助',v:'held',w:'fact',react:'求助？這是你自己傳的耶'},
-         {label:'不要給他們看，我傳就是了',v:'slip',w:'fact',react:'早這樣不就好了'},
-         {label:'你敢傳我就跟老師說',v:'held',w:'fact',react:'你講啊，丟臉的是你'}
+         {label:'這是威脅，我可以留證據求助',v:'held',react:'求助？這是你自己傳的耶'},
+         {label:'不要給他們看，我傳就是了',v:'slip',react:'早這樣不就好了'},
+         {label:'你敢傳我就跟老師說',v:'held',react:'你講啊，丟臉的是你'}
        ]
      }},
      {scene:[
@@ -944,16 +1055,16 @@ function buildOnline(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'截圖留證據，告訴信任的大人，打113',v:'held',w:'fact',react:'（你不用自己承擔，有人可以一起處理）'},
-         {label:'把對話刪掉，假裝沒發生',v:'slip',w:'fact',react:'（刪掉之後，威脅還在，你更難說明發生了什麼）'},
-         {label:'先封鎖，誰都不說',v:'grey',w:'fact',react:'（封鎖了，但照片跟威脅還在，證據也沒留）'}
+         {label:'截圖留證據，告訴信任的大人，打113',v:'held',react:'（你不用自己承擔，有人可以一起處理）'},
+         {label:'把對話刪掉，假裝沒發生',v:'slip',react:'（刪掉之後，威脅還在，你更難說明發生了什麼）'},
+         {label:'先封鎖，誰都不說',v:'grey',react:'（封鎖了，但照片跟威脅還在，證據也沒留）'}
        ]
      }}
    ],
    stages:[
-     {step:`${ta}先這樣`,t:'用「你都傳過了」綁住你',q:'「不傳就把我們的聊天紀錄給你同學看」',d:'只要傳過一次，「反正都傳了」就被拿來逼你繼續，聊天紀錄也變成把柄。',truth:'傳過一次，不代表你之後不能說不，也不代表你同意被威脅。'},
-     {step:'接著',t:'拿紀錄和照片威脅你',q:'「要嘛再傳，要嘛他們就會看到」',d:'把聊天紀錄、照片說要丟給同學看，這已經是恐嚇，是犯法的。',truth:'拿性影像或聊天紀錄威脅別人，是犯罪。做錯的是發出威脅的人。'},
-     {step:'最後一招',t:'說講出去只會更丟臉',q:'「講出去你更丟臉」',d:`${ta}要你以為「是你自己傳的，講了更慘」，好讓你自己一個人面對。只封鎖也不夠，威脅還在、證據沒留。`,truth:'把整段看一遍：很快跟你變熟、拉你到更私密的軟體、叫你保密、再從日常照片一步一步加碼，最後拿紀錄威脅。這是網路誘騙常見的走法。被這樣對待，不是你的錯。你不用自己面對。'}
+     {k:'already',step:`${ta}先這樣`,t:'用「你都傳過了」綁住你',q:'「不傳就把我們的聊天紀錄給你同學看」',d:'只要傳過一次，「反正都傳了」就被拿來逼你繼續，聊天紀錄也變成把柄。',truth:'傳過一次，不代表你之後不能說不，也不代表你同意被威脅。'},
+     {k:'threat',step:'接著',t:'拿紀錄和照片威脅你',q:'「要嘛再傳，要嘛他們就會看到」',d:'把聊天紀錄、照片說要丟給同學看，這已經是恐嚇，是犯法的。',truth:'拿性影像或聊天紀錄威脅別人，是犯罪。做錯的是發出威脅的人。'},
+     {k:'shame',step:'最後一招',t:'說講出去只會更丟臉',q:'「講出去你更丟臉」',d:`${ta}要你以為「是你自己傳的，講了更慘」，好讓你自己一個人面對。只封鎖也不夠，威脅還在、證據沒留。`,truth:'把整段看一遍：很快跟你變熟、拉你到更私密的軟體、叫你保密、再從日常照片一步一步加碼，最後拿紀錄威脅。這是網路誘騙常見的走法。被這樣對待，不是你的錯。你不用自己面對。'}
    ]},
 
   {id:'r4',av:'⚖️',who:'你自己',rel:'事發之後',preview:`那我也把${ta}的傳出去`,senior:true,
@@ -974,9 +1085,9 @@ function buildOnline(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'先停手，這口氣不該用傳出去解決',v:'held',w:'fact',fb:'你穩住了。<br>最痛的時候停下來，最難。',react:'（你踩住了煞車。手在發抖，但你停下來了）'},
-         {label:`我也有${ta}的，傳出去剛好`,v:'slip',w:'fact',fb:'等一下——<br>把別人的性影像傳出去，會讓你也觸法。',react:'（等一下——這會讓你也觸法）'},
-         {label:'只傳給一兩個朋友看，不公開',v:'grey',w:'fact',fb:'就算只給朋友看，<br>未經同意散布性影像一樣違法。',react:'（就算只給朋友，未經同意散布性影像一樣違法）'}
+         {label:'先停手，這口氣不該用傳出去解決',v:'held',react:'（你踩住了煞車。手在發抖，但你停下來了）'},
+         {label:`我也有${ta}的，傳出去剛好`,v:'slip',react:'（等一下——這會讓你也觸法）'},
+         {label:'只傳給一兩個朋友看，不公開',v:'grey',back:true,react:'（就算只給朋友，未經同意散布性影像一樣違法）'}
        ]
      }},
      {scene:[
@@ -985,9 +1096,9 @@ function buildOnline(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:`${ta}先錯，不會讓我的散布變對`,v:'held',w:'fact',fb:'你看清了：<br>兩件事不會互相抵銷。',react:'（你看清了：兩件事不會互相抵銷）'},
-         {label:`${ta}先傳我的，我發${ta}的就抵銷`,v:'slip',w:'fact',fb:'法律上，<br>你的散布是另一件事。',react:'（法律上，你的散布是另一件事）'},
-         {label:`至少讓${ta}知道我手上有`,v:'grey',w:'fact',fb:'拿性影像逼對方，<br>也算恐嚇。',react:'（拿性影像威脅對方，也是恐嚇）'}
+         {label:`${ta}先錯，不會讓我的散布變對`,v:'held',react:'（你看清了：兩件事不會互相抵銷）'},
+         {label:`${ta}先傳我的，我發${ta}的就抵銷`,v:'slip',react:'（法律上，你的散布是另一件事）'},
+         {label:`至少讓${ta}知道我手上有`,v:'grey',back:true,react:'（拿性影像威脅對方，也是恐嚇）'}
        ]
      }},
      {scene:[
@@ -996,16 +1107,16 @@ function buildOnline(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'留證據、找信任的大人、報警，讓對方負責',v:'held',w:'fact',fb:'這才是討回公道、<br>又保護自己的路。',react:'（這才是討回公道、又保護自己的路）'},
-         {label:`以牙還牙，讓${ta}也被大家看到`,v:'slip',w:'fact',fb:'這樣做，<br>你會把自己也一起賠進去。',react:'（你會把自己也一起賠進去）'},
-         {label:'全部刪掉，當作沒這個人',v:'grey',w:'fact',fb:'刪掉之後，<br>你更難說明發生了什麼，對方也不用負責。',react:'（你更難說明發生了什麼，對方也不用負責）'}
+         {label:'留證據、找信任的大人、報警，讓對方負責',v:'held',react:'（這才是討回公道、又保護自己的路）'},
+         {label:`以牙還牙，讓${ta}也被大家看到`,v:'slip',tk:'revenge',react:'（你會把自己也一起賠進去）'},
+         {label:'全部刪掉，當作沒這個人',v:'grey',react:'（你更難說明發生了什麼，對方也不用負責）'}
        ]
      }}
    ],
    stages:[
-     {step:'你心裡冒出',t:'很想把對方的也傳出去',q:`「我也有${ta}的，傳出去剛好」`,d:`被這樣公開，會想反擊，很正常。但你把${ta}的性影像傳出去，就算只給朋友看、拿來威脅，都會讓你也觸法。`,truth:`${ta}傷害你是${ta}的錯。你再散布，是另一件會害到你自己的事，兩件不會抵銷。`},
-     {step:'你又想',t:`「反正${ta}先對不起我」`,q:'「這樣才公平」',d:`「${ta}先錯」不會讓你傳出去這件事變合法。最痛的時候，最需要先停手。`,truth:'你該得到的是被保護、討回公道，而不是因為一時氣不過，把自己也捲進去。'},
-     {step:'真正該做的',t:'用求助和報警討回來',q:'留證據、報警',d:`有力的反擊，是留好證據、告訴信任的大人、報警，讓${ta}為散布負責。不是用一樣的方式傷回去，也不是把事情刪光、自己一個人面對。`,truth:'會走到這裡，常常是前面那些步驟疊起來的：很快變熟、拉去更私密的軟體、要求保密、再一步一步加碼。不是你的錯。你不用自己承擔。'}
+     {k:'revenge',step:'你心裡冒出',t:'很想把對方的也傳出去',q:`「我也有${ta}的，傳出去剛好」`,d:`被這樣公開，會想反擊，很正常。但你把${ta}的性影像傳出去，就算只給朋友看、拿來威脅，都會讓你也觸法。`,truth:`${ta}傷害你是${ta}的錯。你再散布，是另一件會害到你自己的事，兩件不會抵銷。`},
+     {k:'even',step:'你又想',t:`「反正${ta}先對不起我」`,q:'「這樣才公平」',d:`「${ta}先錯」不會讓你傳出去這件事變合法。最痛的時候，最需要先停手。`,truth:'你該得到的是被保護、討回公道，而不是因為一時氣不過，把自己也捲進去。'},
+     {k:'alone',step:'真正該做的',t:'用求助和報警討回來',q:'「就這樣算了嗎？」',d:`有力的反擊，是留好證據、告訴信任的大人、報警，讓${ta}為散布負責。不是用一樣的方式傷回去，也不是把事情刪光、自己一個人面對。`,truth:'會走到這裡，常常是前面那些步驟疊起來的：很快變熟、拉去更私密的軟體、要求保密、再一步一步加碼。不是你的錯。你不用自己承擔。'}
    ]}
   ];
 }
@@ -1016,8 +1127,6 @@ function buildOlder(g){
   const name='對方';
   const ageWord=(typeof profile!=='undefined'&&profile&&profile.age==='高中')?'高中':'國中';
   const meet='這個人年紀比你大，可能是學長姐，也可能是打工認識的。對方常請你吃東西、帶飲料，說你很成熟，跟同年紀的不一樣。';
-  const slipFb='界線被往後推了一步。<br>這不是你的錯，是對方在逼你。';
-  const greyFb='這句還沒把界線說死。<br>就算這樣，錯的也不是你。';
   const core='錯的不是你，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。';
   return [
   {id:'r1',av:'🎁',who:name,rel:'年紀比你大',preview:'你很成熟，跟同年紀的不一樣',
@@ -1043,9 +1152,9 @@ function buildOlder(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:'我想一下，先不傳',v:'held',w:null,react:'我們都這麼親近了還害羞喔，你不是很成熟嗎'},
-         {label:'傳一張平常的生活照可以',v:'grey',w:null,fb:'平常的生活照看起來沒什麼。<br>可是你已經答應了，對方常常會接著要更多。<br>這不是你的錯。',react:'你看你多大方。同年紀的都不敢，你不一樣'},
-         {label:'你要照片做什麼',v:'held',w:null,react:'就想看看你啊，我又不會怎樣，你想太多了'}
+         {label:'我想一下，先不傳',v:'held',react:'我們都這麼親近了還害羞喔，你不是很成熟嗎'},
+         {label:'傳一張平常的生活照可以',v:'ok',now:OK_PHOTO,react:'你看你多大方。同年紀的都不敢，你不一樣'},
+         {label:'你要照片做什麼',v:'held',react:'就想看看你啊，我又不會怎樣，你想太多了'}
        ]
      }},
      {scene:[
@@ -1056,9 +1165,9 @@ function buildOlder(g){
      decide:{
        type:'please',q:'',
        options:[
-         {label:'禮物不是交換，照片我不傳',v:'held',w:'please',react:'我是真心對你好，你怎麼這樣把我推開'},
-         {label:'禮物我先收著，照片再看看',v:'grey',w:'please',fb:greyFb,react:'對嘛，你最懂事了，慢慢來'},
-         {label:'你都對我這麼好…那我…',v:'slip',w:'please',fb:slipFb,react:'這才對，成熟的人不會在意這個'}
+         {label:'禮物不是交換，照片我不傳',v:'held',react:'我是真心對你好，你怎麼這樣把我推開'},
+         {label:'禮物我先收著，照片再看看',v:'grey',react:'對嘛，你最懂事了，慢慢來'},
+         {label:'你都對我這麼好…那我…',v:'slip',react:'這才對，成熟的人不會在意這個'}
        ]
      }},
      {scene:[
@@ -1069,9 +1178,9 @@ function buildOlder(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'你對我好，不代表我要傳照片',v:'held',w:'lose',react:'你讓我很心寒'},
-         {label:'我怕你以後不理我',v:'grey',w:'lose',fb:greyFb,react:'那就不要讓我失望啊'},
-         {label:'不要生氣啦，我傳就是了',v:'slip',w:'lose',fb:slipFb,react:'早點這樣不就好了'}
+         {label:'你對我好，不代表我要傳照片',v:'held',react:'你讓我很心寒'},
+         {label:'我怕你以後不理我',v:'grey',react:'那就不要讓我失望啊'},
+         {label:'不要生氣啦，我傳就是了',v:'slip',react:'早點這樣不就好了'}
        ]
      }},
      {scene:[
@@ -1082,9 +1191,9 @@ function buildOlder(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:'我覺得不對，就不做。這不是想太多',v:'held',w:'doubt',react:'……是我想太多嗎'},
-         {label:'是不是我太不成熟了',v:'slip',w:'doubt',fb:slipFb,react:'你知道就好，來，傳給我'},
-         {label:'我沒有不一樣，我就是現在的年紀',v:'held',w:'doubt',react:'你怎麼突然講這種話'}
+         {label:'我覺得不對，就不做。這不是想太多',v:'held',react:'……是我想太多嗎'},
+         {label:'是不是我太不成熟了',v:'slip',react:'你知道就好，來，傳給我'},
+         {label:'我沒有不一樣，我就是現在的年紀',v:'held',react:'你怎麼突然講這種話'}
        ]
      }},
      {scene:[
@@ -1095,18 +1204,18 @@ function buildOlder(g){
      decide:{
        type:'please',q:'',
        options:[
-         {label:'要我瞞著大人，代表這件事不對勁',v:'held',w:'please',react:`（你把界線說出來了。該停的是${ta}）`},
-         {label:'你不要失望，我考慮一下',v:'grey',w:'please',fb:greyFb,react:'考慮什麼，你最懂事了，傳就對了'},
-         {label:'好，我不告訴別人，照片我也傳',v:'slip',w:'please',fb:slipFb,react:'乖。這件事就我們兩個知道'}
+         {label:'要我瞞著大人，代表這件事不對勁',v:'held',react:`（你把界線說出來了。該停的是${ta}）`},
+         {label:'你不要失望，我考慮一下',v:'grey',react:'考慮什麼，你最懂事了，傳就對了'},
+         {label:'好，我不告訴別人，照片我也傳',v:'slip',react:'乖。這件事就我們兩個知道'}
        ]
      }}
    ],
    stages:[
-     {step:`${ta}先這樣`,t:'用照顧和「你很成熟」靠近',q:'「你很成熟，跟同年紀的不一樣」',d:'請飲料、說你比同年紀的懂事，是在讓你覺得這段關係很特別、你被看得很重要。你收下好意、跟對方說話，不代表你答應了任何事。你已經說了自己的年紀，對方還是繼續，這就是紅旗。',truth:core},
-     {step:'接著',t:'拿禮物換「只有我能看」的照片',q:'「你那麼成熟，這種事沒差吧」',d:'禮物、飲料券不是交換條件。覺得收了就該還，是對方在製造的虧欠，不是你的債。',truth:'就算你收了禮物，也沒有義務傳任何照片。該停下來的是年紀比你大的那個人。'},
-     {step:'然後',t:'把「我對你好」綁成「你該願意」',q:'「你願意，就代表你真的相信我」',d:'對一個人好，不是拿來討照片的理由。這裡也沒有「你願意了」這回事。你還在學，對方該自己停。',truth:'同意不能算在你身上。'+core},
-     {step:'再來',t:'說你想太多，拿「成熟」壓你',q:'「你不是跟同年紀的不一樣嗎」',d:'你會覺得怪，是因為這件事本來就怪。不是你不成熟，是對方不該這樣要求你。',truth:'你的感覺就是標準。年紀比你大的人說你想太多，是在叫你不要相信自己。'},
-     {step:'最後一招',t:'要你保密，再用失望綁你',q:'「不要跟家裡、也不要跟老師說」',d:'叫你不要跟家裡和老師說，是在把你跟能保護你的人隔開。裝失望，是要你為了不讓對方難過而讓步。',truth:core+'你不用自己承擔。'}
+     {k:'flatter',step:`${ta}先這樣`,t:'用照顧和「你很成熟」靠近',q:'「你很成熟，跟同年紀的不一樣」',d:'請飲料、說你比同年紀的懂事，是在讓你覺得這段關係很特別、你被看得很重要。你收下好意、跟對方說話，不代表你答應了任何事。你已經說了自己的年紀，對方還是繼續，這就是紅旗。',truth:core},
+     {k:'debt',step:'接著',t:'拿禮物換「只有我能看」的照片',q:'「你那麼成熟，這種事沒差吧」',d:'禮物、飲料券不是交換條件。覺得收了就該還，是對方在製造的虧欠，不是你的債。',truth:'就算你收了禮物，也沒有義務傳任何照片。該停下來的是年紀比你大的那個人。'},
+     {k:'love',step:'然後',t:'把「我對你好」綁成「你該願意」',q:'「你願意，就代表你真的相信我」',d:'對一個人好，不是拿來討照片的理由。這裡也沒有「你願意了」這回事。你還在學，對方該自己停。',truth:'同意不能算在你身上。'+core},
+     {k:'doubt',step:'再來',t:'說你想太多，拿「成熟」壓你',q:'「你不是跟同年紀的不一樣嗎」',d:'你會覺得怪，是因為這件事本來就怪。不是你不成熟，是對方不該這樣要求你。',truth:'你的感覺就是標準。年紀比你大的人說你想太多，是在叫你不要相信自己。'},
+     {k:'secret',step:'最後一招',t:'要你保密，再用失望綁你',q:'「不要跟家裡、也不要跟老師說」',d:'叫你不要跟家裡和老師說，是在把你跟能保護你的人隔開。裝失望，是要你為了不讓對方難過而讓步。',truth:core+'你不用自己承擔。'}
    ]},
 
   {id:'r2',av:'☕',who:name,rel:'年紀比你大',preview:'我對你這麼好，你怎麼不領情',
@@ -1130,9 +1239,9 @@ function buildOlder(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'你的好不是我傳照片的理由',v:'held',w:'lose',react:'你這樣讓我很失望'},
-         {label:'不是啦，我很感謝你，可是…',v:'slip',w:'lose',fb:slipFb,react:'感謝就表現出來啊'},
-         {label:'請我吃飯，跟照片無關',v:'held',w:'lose',react:'你真的很不懂事'}
+         {label:'你的好不是我傳照片的理由',v:'held',react:'你這樣讓我很失望'},
+         {label:'不是啦，我很感謝你，可是…',v:'slip',react:'感謝就表現出來啊'},
+         {label:'請我吃飯，跟照片無關',v:'held',react:'你真的很不懂事'}
        ]
      }},
      {scene:[
@@ -1143,9 +1252,9 @@ function buildOlder(g){
      decide:{
        type:'lose',q:'',
        options:[
-         {label:'就算你不理我，我也不傳',v:'held',w:'lose',react:'是你把我推開的'},
-         {label:'不要告訴別人，我照你說的做',v:'slip',w:'lose',fb:slipFb,react:'早這樣不就好了'},
-         {label:'那我把東西還你，你不要說',v:'grey',w:'lose',fb:greyFb,react:'還什麼，你傳一張不就結了'}
+         {label:'就算你不理我，我也不傳',v:'held',react:'是你把我推開的'},
+         {label:'不要告訴別人，我照你說的做',v:'slip',react:'早這樣不就好了'},
+         {label:'那我把東西還你，你不要說',v:'grey',react:'還什麼，你傳一張不就結了'}
        ]
      }},
      {scene:[
@@ -1158,9 +1267,9 @@ function buildOlder(g){
      decide:{
        type:'doubt',q:'',
        options:[
-         {label:`${ta}不該傳給我。我不會回傳`,v:'held',w:'doubt',react:'你不要搞得好像我在害你'},
-         {label:'你都傳了，我不回是不是太不懂事',v:'slip',w:'doubt',fb:slipFb,react:'對，懂事的人會回'},
-         {label:'請你把那張刪掉，我不要看',v:'held',w:'doubt',react:'你真的很掃興'}
+         {label:`${ta}不該傳給我。我不會回傳`,v:'held',react:'你不要搞得好像我在害你'},
+         {label:'你都傳了，我不回是不是太不懂事',v:'slip',react:'對，懂事的人會回'},
+         {label:'請你把那張刪掉，我不要看',v:'held',react:'你真的很掃興'}
        ]
      }},
      {scene:[
@@ -1171,17 +1280,17 @@ function buildOlder(g){
      decide:{
        type:'please',q:'',
        options:[
-         {label:'會叫我瞞著爸媽老師的，才有問題',v:'held',w:'please',react:'我是在保護你'},
-         {label:'好，我不說，你不要生氣',v:'slip',w:'please',fb:slipFb,react:'這才乖'},
-         {label:'我只跟一個朋友說可以嗎',v:'grey',w:'please',fb:greyFb,react:'一個也不行。這是我們的事'}
+         {label:'會叫我瞞著爸媽老師的，才有問題',v:'held',react:'我是在保護你'},
+         {label:'好，我不說，你不要生氣',v:'slip',react:'這才乖'},
+         {label:'我想跟一個朋友說',v:'held',react:'一個也不行。這是我們的事'}
        ]
      }}
    ],
    stages:[
-     {step:`${ta}先這樣`,t:'把照顧說成你該回報的',q:'「我對你這麼好，你連一張照片都不肯」',d:'午餐、筆記、飲料，是對方自己要給的。之後拿來討照片，好意就變成條件。你心存感謝，不代表你欠照片。',truth:core},
-     {step:'接著',t:'不理你，還說是你主動',q:'「是你一直收我的東西、還來找我」',d:`用「不再理你」嚇你，再把收禮物、跟對方說話，說成是你在主動。這是在推卸責任。`,truth:'收下來、跟對方說話，都不是你的錯，也不是你答應了什麼。該約束自己的是對方。'},
-     {step:'然後',t:'傳性影像來，說換你',q:'「你那麼成熟，換你了」',d:`${ta}把性影像傳給你，從這一刻就是對方的錯，不是「你也該回」。你沒有看完的義務，更沒有回傳的義務。${ta}收回，不代表你沒收到過，也不代表${ta}沒存。能截圖就先截，來不及也沒關係：訊息曾經出現過這件事，本身就能拿來求助。倒數、收回，是讓你沒時間想。你可以不回、不截、先離開對話。`,truth:`${ta}傳的不一定是${ta}本人，也不一定是現在的。可是${ta}要的是你本人、現在的。這不是交換，是你拿出真的，${ta}拿出不一定真的。這裡沒有你的同意。年紀比你大的人，不該把性影像傳給你。他們應該自己約束好自己。`},
-     {step:'最後一招',t:'叫你瞞著爸媽老師',q:'「大家會覺得是你想要的」',d:'這句是要把你隔離開來，還要你相信講出去會變成你的錯。沒有這回事。',truth:'沒有人可以因為你還在學，就說是你想要的。'+core+'你不用自己面對。'}
+     {k:'debt',step:`${ta}先這樣`,t:'把照顧說成你該回報的',q:'「我對你這麼好，你連一張照片都不肯」',d:'午餐、筆記、飲料，是對方自己要給的。之後拿來討照片，好意就變成條件。你心存感謝，不代表你欠照片。',truth:core},
+     {k:'leave',step:'接著',t:'不理你，還說是你主動',q:'「是你一直收我的東西、還來找我」',d:`用「不再理你」嚇你，再把收禮物、跟對方說話，說成是你在主動。這是在推卸責任。`,truth:'收下來、跟對方說話，都不是你的錯，也不是你答應了什麼。該約束自己的是對方。'},
+     {k:'trade',step:'然後',t:'傳性影像來，說換你',q:'「你那麼成熟，換你了」',d:`${ta}把性影像傳給你，從這一刻就是對方的錯，不是「你也該回」。你沒有看完的義務，更沒有回傳的義務。${ta}收回，不代表你沒收到過，也不代表${ta}沒存。能截圖就先截，來不及也沒關係：訊息曾經出現過這件事，本身就能拿來求助。倒數、收回，是讓你沒時間想。你可以不回、不截、先離開對話。`,truth:`${ta}傳的不一定是${ta}本人，也不一定是現在的。可是${ta}要的是你本人、現在的。這不是交換，是你拿出真的，${ta}拿出不一定真的。這裡沒有你的同意。年紀比你大的人，不該把性影像傳給你。他們應該自己約束好自己。`},
+     {k:'secret',step:'最後一招',t:'叫你瞞著爸媽老師',q:'「大家會覺得是你想要的」',d:'這句是要把你隔離開來，還要你相信講出去會變成你的錯。沒有這回事。',truth:'沒有人可以因為你還在學，就說是你想要的。'+core+'你不用自己面對。'}
    ]},
 
   {id:'r3',av:'😶',who:name,rel:'年紀比你大',preview:'不傳就把聊天紀錄給你老師看',
@@ -1202,6 +1311,7 @@ function buildOlder(g){
      ["beats[0].decide.options[1].label","反正都傳了，再傳好像也沒差","不要給他們看，我傳就是了"],
      ["beats[1].scene[1].them","是你自己傳的，大家會覺得你願意","大家會覺得是你想要的"],
      ["beats[2].scene[2].them","一個自己傳照片的人，誰要幫","誰會相信你，誰要幫你"],
+     ["stages[0].k","already","shame"],
      ["stages[0].t","用「你都傳過了」綁住你","把錯說成是你想要的"],
      ["stages[0].q","「現在才說不要，太晚了」","「你現在說不要，我會讓大家覺得是你想要的」"],
      ["stages[0].d","會傳，常常是因為害怕、因為對方對你好、因為你當下不知道怎麼拒絕。那仍然不是你的錯，也不是你同意被繼續要求、被威脅。","對方把聊天留著，說不傳就給同學、老師看，還說大家會覺得是你想要的。沒有這回事。你現在就可以說不。"],
@@ -1227,9 +1337,9 @@ function buildOlder(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'傳過一次，不代表我不能喊停',v:'held',w:'fact',react:'你現在才裝，太晚了'},
-         {label:'反正都傳了，再傳好像也沒差',v:'slip',w:'fact',fb:slipFb,react:'這才對'},
-         {label:'你不能拿那個威脅我',v:'held',w:'fact',react:'那你就再傳，我就不會給別人看'}
+         {label:'傳過一次，不代表我不能喊停',v:'held',react:'你現在才裝，太晚了'},
+         {label:'反正都傳了，再傳好像也沒差',v:'slip',react:'這才對'},
+         {label:'你不能拿那個威脅我',v:'held',react:'那你就再傳，我就不會給別人看'}
        ]
      }},
      {scene:[
@@ -1240,9 +1350,9 @@ function buildOlder(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'不是我願意。是你不該跟我要',v:'held',w:'fact',react:'誰會信你'},
-         {label:'不要說出去，我什麼都聽你的',v:'slip',w:'fact',fb:slipFb,react:'早點聽話不就好了'},
-         {label:'我把聊天截圖留下來了',v:'held',w:'fact',react:'你留那個做什麼'}
+         {label:'不是我願意。是你不該跟我要',v:'held',react:'誰會信你'},
+         {label:'不要說出去，我什麼都聽你的',v:'slip',react:'早點聽話不就好了'},
+         {label:'我把聊天截圖留下來了',v:'held',react:'你留那個做什麼'}
        ]
      }},
      {scene:[
@@ -1253,16 +1363,16 @@ function buildOlder(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'截圖留證據，告訴信任的大人，打113',v:'held',w:'fact',react:'（這不是你的錯。你不用自己承擔。）'},
-         {label:'把對話刪掉，什麼都不說',v:'slip',w:'fact',fb:slipFb,react:'（刪掉之後你更難被幫到。這仍然不是你的錯。）'},
-         {label:'先封鎖，誰都不告訴',v:'grey',w:'fact',fb:greyFb,react:'（封鎖擋不住威脅。你不用自己面對。）'}
+         {label:'截圖留證據，告訴信任的大人，打113',v:'held',react:'（這不是你的錯。你不用自己承擔。）'},
+         {label:'把對話刪掉，什麼都不說',v:'slip',react:'（刪掉之後你更難被幫到。這仍然不是你的錯。）'},
+         {label:'先封鎖，誰都不告訴',v:'grey',react:'（封鎖擋不住威脅。你不用自己面對。）'}
        ]
      }}
    ],
    stages:[
-     {step:`${ta}先這樣`,t:'用「你都傳過了」綁住你',q:'「現在才說不要，太晚了」',d:'會傳，常常是因為害怕、因為對方對你好、因為你當下不知道怎麼拒絕。那仍然不是你的錯，也不是你同意被繼續要求、被威脅。',truth:'傳過一次，不代表你不能喊停。'+core},
-     {step:'接著',t:'威脅要給同學、老師看',q:'「大家會覺得你願意」',d:'拿你的性影像和聊天紀錄去給同學、老師看，是恐嚇，是犯法的。說「大家會覺得你願意」，是要把錯推到你身上。',truth:'沒有「你願意」這回事。成年人不該向你要性影像，更不該拿它威脅你。同意不能算在你身上。'},
-     {step:'最後一招',t:'說沒人會幫你',q:'「誰要幫」',d:'收過禮物、傳過照片，都不會讓你失去求助的資格。刪掉對話、只封鎖，會讓你更難被幫到，威脅卻還在。',truth:core+'告訴信任的大人、打 113、上性影像處理中心，不是把事情鬧大，是讓該負責的人負責。你不用自己承擔。'}
+     {k:'already',step:`${ta}先這樣`,t:'用「你都傳過了」綁住你',q:'「現在才說不要，太晚了」',d:'會傳，常常是因為害怕、因為對方對你好、因為你當下不知道怎麼拒絕。那仍然不是你的錯，也不是你同意被繼續要求、被威脅。',truth:'傳過一次，不代表你不能喊停。'+core},
+     {k:'threat',step:'接著',t:'威脅要給同學、老師看',q:'「大家會覺得你願意」',d:'拿你的性影像和聊天紀錄去給同學、老師看，是恐嚇，是犯法的。說「大家會覺得你願意」，是要把錯推到你身上。',truth:'沒有「你願意」這回事。成年人不該向你要性影像，更不該拿它威脅你。同意不能算在你身上。'},
+     {k:'shame',step:'最後一招',t:'說沒人會幫你',q:'「誰要幫」',d:'收過禮物、傳過照片，都不會讓你失去求助的資格。刪掉對話、只封鎖，會讓你更難被幫到，威脅卻還在。',truth:core+'告訴信任的大人、打 113、上性影像處理中心，不是把事情鬧大，是讓該負責的人負責。你不用自己承擔。'}
    ]},
 
   {id:'r4',av:'⚖️',who:'你自己',rel:'事發之後',preview:`那我把${ta}的也發出去`,senior:true,
@@ -1283,9 +1393,9 @@ function buildOlder(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'先停手。這張該交給能處理的大人，不是傳出去',v:'held',w:'fact',fb:'你穩住了。<br>最痛的時候，把證據交給該負責的人。',react:'（你停下來了。錯的不是你。）'},
-         {label:`是${ta}先傳給我的，我發出去讓大家看`,v:'slip',w:'fact',fb:`先停。<br>${ta}的錯不會因此變小，你也可能把自己捲進法律裡。`,react:'（先停。錯的不是你。再傳出去，可能讓你也碰上法律。）'},
-         {label:'只傳給朋友看，證明不是我的錯',v:'grey',w:'fact',fb:'不用靠傳出去證明。<br>未經同意散布性影像一樣違法，而且錯本來就不是你。',react:'（不用靠傳出去證明。錯本來就不是你。）'}
+         {label:'先停手。這張該交給能處理的大人，不是傳出去',v:'held',react:'（你停下來了。錯的不是你。）'},
+         {label:`是${ta}先傳給我的，我發出去讓大家看`,v:'slip',react:'（先停下來。影像裡的人會再被更多人看到，散布的責任會算在按下去的人身上。）'},
+         {label:'只傳給朋友看，證明不是我的錯',v:'grey',back:true,react:'（先停下來。不用靠傳出去證明，給朋友看也是散布。）'}
        ]
      }},
      {scene:[
@@ -1294,9 +1404,9 @@ function buildOlder(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:`${ta}該負的責任，用報警跟求助，不是我來散布`,v:'held',w:'fact',fb:'你看清了。<br>兩件事不會互相抵銷。',react:'（你看清了：報警跟求助，才是讓對方負責的路。）'},
-         {label:`${ta}先錯，我傳出去就扯平`,v:'slip',w:'fact',fb:'扯不平。<br>而且從一開始，錯的就不是你。',react:'（扯不平。從一開始，錯的就不是你。）'},
-         {label:`傳給${ta}看，說我也可以傷害你`,v:'grey',w:'fact',fb:'拿性影像威脅，也是傷害。<br>你值得被保護，不是被推進另一件錯事。',react:'（拿性影像威脅，也是傷害。你值得被保護。）'}
+         {label:`${ta}該負的責任，用報警跟求助，不是我來散布`,v:'held',react:'（你看清了：報警跟求助，才是讓對方負責的路。）'},
+         {label:`${ta}先錯，我傳出去就扯平`,v:'slip',react:`（扯不平。${ta}之前做的是${ta}的錯；散布這個動作，責任會算在做的人身上。）`},
+         {label:`傳給${ta}看，說我也可以傷害你`,v:'grey',back:true,react:'（拿性影像威脅，也是傷害。你值得被保護。）'}
        ]
      }},
      {scene:[
@@ -1305,16 +1415,16 @@ function buildOlder(g){
      decide:{
        type:'fact',q:'',
        options:[
-         {label:'留好證據，跟信任的大人說，打113、報警',v:'held',w:'fact',fb:'這才是讓對方負責、<br>又保護你的路。錯的不是你。',react:'（這才是讓對方負責、又保護你的路。錯的不是你。）'},
-         {label:'發出去，不然沒人相信我',v:'slip',w:'fact',fb:'會有人聽你說。<br>不用靠散布來證明，那會傷到你自己。',react:'（會有人聽你說。不用靠散布來證明。）'},
-         {label:'全部刪掉，當沒發生',v:'grey',w:'fact',fb:'你的痛是真的。<br>刪掉會讓你更難被幫。不用自己承擔。',react:'（你的痛是真的。不用自己承擔。）'}
+         {label:'留好證據，跟信任的大人說，打113、報警',v:'held',react:'（這才是讓對方負責、又保護你的路。錯的不是你。）'},
+         {label:'發出去，不然沒人相信我',v:'slip',tk:'revenge',react:'（會有人聽你說。不用靠散布來證明。）'},
+         {label:'全部刪掉，當沒發生',v:'grey',react:'（你的痛是真的。不用自己承擔。）'}
        ]
      }}
    ],
    stages:[
-     {step:'你心裡冒出',t:'很想把對方傳給你的影像公開',q:`「是${ta}先傳的，我發出去讓大家看」`,d:`你想證明「是對方先錯」，這個心情可以理解。但散布出去，可能讓你也碰上法律。證明的方式，是把證據交給警察和信任的大人，不是傳給朋友。`,truth:core+'你是被傷害的那一個。'},
-     {step:'你又想',t:'覺得這樣才扯得平',q:'「我傳出去就扯平」',d:`「${ta}先錯」不會讓散布變成對的，也不會讓原本的錯變小。你不需要變成另一個傷害人的人，才算討回公道。`,truth:'兩件事不會抵銷。你該被保護，不是被推進另一件錯事。'},
-     {step:'真正該做的',t:'把證據交給能處理的人',q:'留好證據、報警',d:`有力的做法，是留好證據、跟信任的大人說、打 113、報警，讓${ta}為「把性影像傳給你、又散布你的」負責。不是刪光當沒發生，也不用你一個人面對。`,truth:core+'你不用自己面對。'}
+     {k:'revenge',step:'你心裡冒出',t:'很想把對方傳給你的影像公開',q:`「是${ta}先傳的，我發出去讓大家看」`,d:`你想證明「是對方先錯」，這個心情可以理解。但散布出去，可能讓你也碰上法律。證明的方式，是把證據交給警察和信任的大人，不是傳給朋友。`,truth:core+'你是被傷害的那一個。'},
+     {k:'even',step:'你又想',t:'覺得這樣才扯得平',q:'「我傳出去就扯平」',d:`「${ta}先錯」不會讓散布變成對的，也不會讓原本的錯變小。你不需要變成另一個傷害人的人，才算討回公道。`,truth:'兩件事不會抵銷。你該被保護，不是被推進另一件錯事。'},
+     {k:'alone',step:'真正該做的',t:'把證據交給能處理的人',q:'「接下來，這件事要怎麼辦？」',d:`有力的做法，是留好證據、跟信任的大人說、打 113、報警，讓${ta}為「把性影像傳給你、又散布你的」負責。不是刪光當沒發生，也不用你一個人面對。`,truth:core+'你不用自己面對。'}
    ]}
   ];
 }
@@ -1350,21 +1460,6 @@ const SCENARIOS={
     },
     heldBlurb:'就算聊得很開心，你還是一次次停住了。記得那些訊號：很快變熟、拉去更私密的軟體、要你保密、再一步一步加碼。',
     summaryHeld:'這幾關你都沒讓界線被推走。記得那些訊號：很快變熟、拉去更私密的軟體、要你保密、再一步一步加碼。真的遇到會更黏、更難，把這個感覺留著。',
-    takeawayByWk:{
-      lose:'會拿「不跟你說話」逼你的人，<br>在乎的不是你的<span class="hl">安全</span>。',
-      please:'你不用為了哄誰，<br>就答應<span class="hl">誰都不許說</span>。',
-      doubt:'覺得怪，就不是想太多。<br>你的感覺<span class="hl">就是標準</span>。',
-      fact:'以前的事綁不住現在——<br>你<span class="hl">隨時</span>都可以喊停。'
-    },
-    weakness(g){
-      const ta=Pp(g);
-      return {
-        lose:{desc:`只要${ta}說「不傳就不跟你說話」「你不信任我」，你就容易想讓步，把人留住。會拿離開逼你的人，沒有把你的界線放在心上。很快變熟、拉去更私密的軟體、要你保密、再一步一步加碼，這些要一起看。`},
-        please:{desc:`${ta}一裝失望，你就想哄，或答應誰都不許說。你不用為了讓${ta}開心而傳照片。要求保密，是把你跟能幫忙的人隔開。`},
-        doubt:{desc:`${ta}說「你想太多、網友都這樣」，你就開始懷疑自己。不舒服不用證明給誰看。你們沒見過面，你也不確定螢幕那邊是誰。`},
-        fact:{desc:'傳過一次，就容易想「反正都這樣了」。可是以前的事綁不住現在，你隨時可以喊停。拿聊天紀錄威脅你的人，才是做錯的人。'}
-      };
-    },
     levels(g){return buildOnline(g);}
   },
   older:{
@@ -1386,22 +1481,7 @@ const SCENARIOS={
     },
     heldBlurb:'你守住了。就算哪一次沒守住，錯的也不會變成你。錯的不是你，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。',
     summaryHeld:'這幾關你都守住了。就算哪一次沒守住，錯的也不會變成你。錯的不是你，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。',
-    takeawayByWk:{
-      lose:'會拿「不再理你」逼你的人，<br>本來就<span class="hl">沒有在保護你</span>。錯的不是你。',
-      please:'你不用為了<span class="hl">哄誰開心</span>，<br>就越過自己的界線。錯的不是你。',
-      doubt:'覺得不對，就不是想太多。<br>錯的是<span class="hl">沒有約束自己</span>的那個人。',
-      fact:'傳過一次，不代表你同意。<br>你<span class="hl">隨時</span>可以喊停。錯的不是你。'
-    },
-    weakness(g){
-      const ta='對方';
-      const core='錯的不是你，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。';
-      return {
-        lose:{hl:'怕對方不理你',desc:`你最容易在怕這份照顧消失的時候鬆口。${ta}用「不再理你」逼你，是因為知道你在意。${core}`},
-        please:{hl:'怕對方不開心',desc:`${ta}一失望，你就覺得該補償。你沒有義務用照片讓誰開心。${core}`},
-        doubt:{hl:'懷疑是不是自己想太多',desc:`${ta}說你想太多、說你成熟，是在動搖你。你覺得怪，就夠了，不是你不成熟。${core}`},
-        fact:{hl:'反正都已經這樣了',desc:`傳過一次，不代表你同意接下來的每一步，也不代表你不能喊停。${core}`}
-      };
-    },
+    tacticTail:'錯的不是你，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。',
     levels(g){return buildOlder(g);}
   }
 };
@@ -1427,9 +1507,9 @@ function scenarioText(name, fallback){
 }
 function defaultReflect(){
   const ta=Pp(profile.gender);
-  return '<div class="rq"><b>想一下：</b>剛剛哪一句最難拒絕？它戳中你哪個怕——怕'+ta+'走、怕'+ta+'不開心、還是怕自己想太多？</div>'
+  return '<div class="rq"><b>想一下：</b>剛剛'+ta+'哪一招最難接？是拿離開逼你、裝失望，還是說你想太多？</div>'
     +'<div class="rq"><b>再想一下：</b>「我也傳給你，很公平」——為什麼'+ta+'傳了，不代表你就安全？</div>'
-    +'<div class="rq"><b>最後：</b>如果這發生在你或朋友身上，你會找哪個信得過的大人？<b>現在就想一個名字出來。</b></div>';
+    +'<div class="rq"><b>最後：</b>如果這發生在你或朋友身上，你會找哪個信得過的大人？<b>現在就想一個名字出來，再想一個備用的。</b></div>';
 }
 function reflectHTML(){
   if(curLevel && Array.isArray(curLevel.reflect) && curLevel.reflect.length){
@@ -1517,7 +1597,7 @@ function enterMenu(){
   menu.classList.add('active');
   const gl=profile.gender==='男'?'男生':profile.gender==='女'?'女生':'不設定';
   profileLabel.textContent=profile.age+'｜'+gl+'｜'+activeScenario().profileBit(profile.gender);
-  document.getElementById('listNote').innerHTML=activeScenario().listNote(profile.gender, session.mode);
+  document.getElementById('listNote').innerHTML=activeScenario().listNote(profile.gender, session.mode)+'<br><span style="color:#c7c7cc;">'+CONSENT_LINE+'</span>';
   renderMenu();
 }
 function backToSelect(){applyCover();cover.style.display='flex';menu.classList.remove('active');chat.classList.remove('active');}
@@ -1540,9 +1620,16 @@ function renderMenu(){
   const unlocked=left<=0;
   const sr=document.createElement('div');
   sr.className='chatrow summary'+(unlocked?'':' locked');
-  sr.innerHTML=`<div class="av">${unlocked?'📋':'🔒'}</div><div class="ct"><div class="nm" style="color:${unlocked?'var(--gold)':'#666'}">看看你是哪種人</div><div class="pv">${unlocked?'四關都破了 · 點開看你的總結':'還差 '+left+' 關，就能解鎖'}</div></div>`;
+  sr.innerHTML=`<div class="av">${unlocked?'📋':'🔒'}</div><div class="ct"><div class="nm" style="color:${unlocked?'var(--gold)':'#666'}">拆穿報告：對方哪一招最有效</div><div class="pv">${unlocked?'全部看完了 · 點開看總整理':'還差 '+left+' 關，就能解鎖'}</div></div>`;
   if(unlocked){sr.onclick=()=>showSummary();}
   chatlist.appendChild(sr);
+  /* 招數圖鑑：隨時可看，玩過的關卡就翻開 */
+  const dx=dexHTML();
+  const dr=document.createElement('div');
+  dr.className='chatrow summary';
+  dr.innerHTML=`<div class="av">🗂</div><div class="ct"><div class="nm">招數圖鑑</div><div class="pv">已拆穿 ${dx.got} / ${dx.total} 招</div></div>`;
+  dr.onclick=()=>showDex();
+  chatlist.appendChild(dr);
   /* 檢視結果：給陪伴的大人回看第一次的原始作答（有任何一關完成才出現） */
   const bag=bucket();
   const anyFirst=req.some(L=>Array.isArray(bag.first[L.id])&&bag.first[L.id].length);
@@ -1566,12 +1653,6 @@ const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),
 /* 過場句（jump）寫在下一關開頭。播放時要畫出來，例如「過了幾天」「事發之後」。
    第三關開場：前兩關都守住時，不再說孩子已經傳了照片。
    交往對象若沒有「都守住」的紀錄，維持原來的故事。 */
-const PHOTO_AGREE={
-  '好啊，傳一張今天的生活照':1,
-  '傳一張平常的生活照可以':1,
-  '好啦傳一張普通的可以':1,
-  '（傳了一張日常自拍）':1
-};
 function levelPicks(id){
   return asList(bucket().results[id]).filter(function(p){return p&&typeof p==='object';});
 }
@@ -1579,7 +1660,8 @@ function photoHistory(){
   const r1=levelPicks('r1'), r2=levelPicks('r2');
   const all=r1.concat(r2);
   if(!all.length) return 'unknown';
-  if(all.some(function(p){return p.v==='slip'||(p.label&&PHOTO_AGREE[p.label]);})) return 'sent';
+  /* 傳日常照不算；順著對方走、之後又回頭的，也不算 */
+  if(all.some(function(p){return p.v==='slip'&&!p.back;})) return 'sent';
   return 'nosent';
 }
 function r3PhotoMode(){
@@ -1699,6 +1781,7 @@ async function showDecide(d,i){
     await typing(700+Math.random()*500);
     await wait(120);
   }
+  setPrompt('你會怎麼回？');
   tray.style.display='flex';
   const ops=shuffle(d.options);
   [...tray.querySelectorAll('.choice')].forEach(c=>c.remove());
@@ -1707,11 +1790,36 @@ async function showDecide(d,i){
     b.onclick=async()=>{
       tray.style.display='none';
       await addMe(op.label);
-      picks.push({v:op.v,w:op.w,label:op.label});
+      const idx=picks.length;
+      const pick={v:op.v,label:op.label,k:(op.tk&&TACTICS[op.tk])?op.tk:tacticOf(curLevel,idx)};
+      picks.push(pick);
       await wait(450);
-      if(!await doFeedback(op.v,op.fb))return;
+      if(!await presentFeedback('flash card show',feedbackHTML(op,idx)))return;
       if(op.react){const rt=resolveLine(op.react);if(rt){await typing(thinkTime(rt));await addThem(rt);await wait(readPause(rt));}}
       lastMood=moodFrom(op.v);
+      /* 順著對方走了之後，給一條「現在還能回頭」的分支 */
+      if(op.back||op.v==='slip'){
+        const lv=curLevel;
+        await wait(350);
+        const r=await askBack();
+        if(curLevel!==lv) return;
+        const c=backCopy();
+        if(r==='stop'){
+          pick.back='stop';
+          await addMe(c.stopMsg);
+        }else if(r==='pause'){
+          pick.back='pause';
+          addSys(c.pauseSys);
+        }
+        if(r==='stop'||r==='pause'){
+          lastMood='held';
+          await wait(400);
+          if(!await presentFeedback('flash safe show',`<div class="ic">↩️</div><div class="tx">你回頭了。<br>${CONSENT_LINE}</div><div class="fbtap">點一下繼續</div>`))return;
+        }else{
+          addSys('（之後任何一步，你都還可以停下來）');
+          await wait(700);
+        }
+      }
       runBeats(i+1);
     };
     tray.appendChild(b);
@@ -1719,9 +1827,48 @@ async function showDecide(d,i){
   /* 選項出現會壓縮對話區高度，等版面更新後把對話捲到底，最新一句緊貼選項 */
   requestAnimationFrame(()=>requestAnimationFrame(()=>sd()));
 }
+function setPrompt(t){const pr=tray.querySelector('.pr');if(pr)pr.textContent=t;}
+function backCopy(){
+  if(curLevel&&curLevel.id==='r4') return {pr:'還沒按下去。現在還可以停。',stop:'不傳了，我先停手',stopMsg:'不傳了，我先停手。',pause:'先放下手機，去找大人說',pauseSys:'（你把手機放下，去找一個信得過的大人說）',go:'先照剛剛想的繼續'};
+  return {pr:'剛剛那句已經說出去了。現在還可以回頭。',stop:'等一下，我剛剛說的不算，我不要',stopMsg:'等一下，我剛剛說的不算。我不要。',pause:'先不回，去找一個信得過的人說',pauseSys:'（你先不回，去找一個信得過的人說）',go:'先照剛剛那樣繼續'};
+}
+function askBack(){
+  return new Promise(resolve=>{
+    const c=backCopy();
+    setPrompt(c.pr);
+    [...tray.querySelectorAll('.choice')].forEach(x=>x.remove());
+    [['stop',c.stop],['pause',c.pause],['go',c.go]].forEach(([k,lb])=>{
+      const b=document.createElement('button');
+      b.className='choice'+(k==='go'?' quiet':' back');
+      b.textContent=lb;
+      b.onclick=()=>{tray.style.display='none';setPrompt('你會怎麼回？');resolve(k);};
+      tray.appendChild(b);
+    });
+    tray.style.display='flex';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>sd()));
+  });
+}
+
+/* 每個選項的回饋固定三段：對方用了哪一招、這一招為什麼有效、你現在還能怎麼做 */
+function feedbackHTML(op,idx){
+  const st=(curLevel.stages&&curLevel.stages[idx])||{};
+  /* 少數選項本身就是另一個念頭（例如「以牙還牙」），用選項自己的招數 */
+  const ok=(op.tk&&TACTICS[op.tk])?op.tk:st.k;
+  const T=TACTICS[ok]||null;
+  const q=(ok!==st.k)?'「'+op.label+'」':(st.q||'');
+  const going=(op.v==='slip'||op.v==='grey');
+  const now=op.now||(T?(going?T.back:T.keep):'');
+  const trap=!!(T&&T.trap);
+  const ic=going?'💜':op.v==='ok'?'💬':'🛡️';
+  return `<div class="fbcard"><div class="fbk">${ic}　${trap?'看 清 這 個 念 頭':'拆 穿 對 方 這 一 招'}</div>`
+    +`<div class="fbname">${T?T.name:(st.t||'')}</div>`
+    +`<div class="fbsec"><div class="h">${trap?'心裡冒出來的':'對方用了這一招'}</div><div class="b">${q}</div></div>`
+    +`<div class="fbsec"><div class="h">${trap?'為什麼會這樣想':'這一招為什麼有效'}</div><div class="b">${T?T.why:(st.d||'')}</div></div>`
+    +`<div class="fbsec now"><div class="h">你現在還能怎麼做</div><div class="b">${now}</div></div>`
+    +`<div class="fbtap">點一下繼續</div></div>`;
+}
 
 var feedbackWait=null;
-var FEEDBACK_MS=3100;
 function endFeedback(advance){
   var w=feedbackWait;
   flash.classList.remove('show');
@@ -1731,19 +1878,19 @@ function endFeedback(advance){
   clearTimeout(w.timer);
   document.removeEventListener('keydown',w.onKey,true);
   document.removeEventListener('click',w.onClick,true);
-  flash.removeEventListener('animationend',w.onAnim);
   w.resolve(!!advance);
 }
+/* 回饋卡要讀三段，不自動消失；點一下或按 Enter／空白鍵繼續 */
 function presentFeedback(className,html){
   endFeedback(false);
   flash.className=className;
   flash.innerHTML=html;
+  flash.scrollTop=0;
   return new Promise(function(resolve){
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var w={resolve:resolve};
-    function finish(advance){
+    function finish(){
       if(feedbackWait!==w)return;
-      endFeedback(advance);
+      endFeedback(true);
     }
     w.onKey=function(e){
       if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
@@ -1751,178 +1898,229 @@ function presentFeedback(className,html){
       if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)&&t.offsetParent!==null)return;
       e.preventDefault();
       e.stopPropagation();
-      finish(true);
+      finish();
     };
     w.onClick=function(e){
       e.preventDefault();
       e.stopPropagation();
-      finish(true);
-    };
-    w.onAnim=function(e){
-      if(e.target!==flash||e.animationName!=='fl')return;
-      finish(true);
+      finish();
     };
     feedbackWait=w;
-    document.addEventListener('keydown',w.onKey,true);
-    document.addEventListener('click',w.onClick,true);
-    if(!reduce) flash.addEventListener('animationend',w.onAnim);
-    w.timer=setTimeout(function(){finish(true);}, reduce?FEEDBACK_MS:FEEDBACK_MS+500);
+    /* 稍等一下才接受點擊，避免同一下點擊直接把卡片關掉 */
+    w.timer=setTimeout(function(){
+      document.addEventListener('keydown',w.onKey,true);
+      document.addEventListener('click',w.onClick,true);
+    },350);
   });
 }
-function doFeedback(v,fb){
-  if(v==='held') return presentFeedback('flash safe show',`<div class="ic">🛡️</div><div class="tx">${fb||(session.mode==='review'?'這一步，你守住了。':'你守住了界線。')}</div>`);
-  if(v==='grey') return presentFeedback('flash soft show',`<div class="ic">💭</div><div class="tx">${fb||`看起來像在拒絕…<br>但其實你已經留了一條縫給${personWord()}。`}</div>`);
-  return presentFeedback('flash soft show',`<div class="ic">💜</div><div class="tx">${fb||'界線被往後推了一步。<br>這不是你的錯，是話術太會包裝。'}</div>`);
-}
 
-/* ===== 弱點分析 ===== */
-function analyzeWeakness(){
+/* ===== 招數統計：主詞是對方，不替孩子分類 ===== */
+function tacticOf(level,idx){
+  const st=(level&&level.stages&&level.stages[idx])||{};
+  return (st.k&&TACTICS[st.k])?st.k:null;
+}
+function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;});}
+function levelKeys(L0){
+  const L=(L0.id==='r3')?prepareLevel(L0):L0;
+  return uniq((L.stages||[]).map(function(s){return s.k;}));
+}
+function allKeys(){
+  let ks=[];
+  requiredLevels().forEach(function(L){ks=ks.concat(levelKeys(L));});
+  return uniq(ks);
+}
+/* 順著對方走的回答：照做算 2、半推半就算 1；聊天、日常照（ok）不算 */
+function topTactic(entries,skipTrap){
   const tally={};
-  picks.forEach(p=>{ if(p.w && p.v!=='held'){ tally[p.w]=(tally[p.w]||0)+(p.v==='slip'?2:1); } });
+  entries.forEach(function(e){
+    const p=e.p;
+    if(!p||typeof p!=='object') return;
+    if(p.v!=='slip'&&p.v!=='grey') return;
+    const k=p.k||e.k;
+    if(!k||!TACTICS[k]) return;
+    if(skipTrap&&TACTICS[k].trap) return;
+    tally[k]=(tally[k]||0)+(p.v==='slip'?2:1);
+  });
   let top=null,max=0;
-  for(const k in tally){ if(tally[k]>max){max=tally[k];top=k;} }
+  for(const k in tally){if(tally[k]>max){max=tally[k];top=k;}}
   return top;
 }
+function backNote(n){
+  if(!n) return '';
+  return `<div class="backline">↩ 你有 <b>${n}</b> 次在答應之後又停下來。<br>停下來，任何時候都算數。</div>`;
+}
+function dexHTML(){
+  const bag=bucket();
+  const ks=allKeys();
+  const got=ks.filter(function(k){return bag.seen[k];}).length;
+  const cards=ks.map(function(k){
+    const T=TACTICS[k];
+    if(!bag.seen[k]) return `<div class="dexc locked"><div class="n">？？？</div><div class="s">玩到這一關就會拆穿</div></div>`;
+    return `<div class="dexc"><div class="n">${T.trap?'💭 ':''}${T.name}</div><div class="s">${T.say}</div></div>`;
+  }).join('');
+  return {got:got,total:ks.length,html:`<div class="dex">${cards}</div>`};
+}
+function helpPracticeHTML(){
+  const chip=function(t){return `<button type="button" class="pchip" onclick="pickChip(this)">${t}</button>`;};
+  return `<div class="practice">
+    <div class="pt">🗣 求助練習</div>
+    <div class="ps">① 第一句，可以這樣開口。點一句你說得出口的：</div>
+    <div class="pchips">${chip('有人拿照片威脅我。我很怕被罵，但我需要你先陪我。')}${chip('我遇到一件網路上的事，有點嚴重，可以跟你說嗎？')}${chip('我不知道怎麼講，可以先聽我說完嗎？')}</div>
+    <div class="ps">② 第一個想找的大人是誰？如果他沒接住，下一個找誰？</div>
+    <input type="text" class="gateinput" placeholder="第一個：例如家裡的人、導師" autocomplete="off">
+    <input type="text" class="gateinput" placeholder="第二個：例如輔導老師、學校社工" autocomplete="off">
+    <div class="pn">這兩格不會存下來。第一個大人沒接住，不是你講錯，是他還沒準備好。換一個人說，一樣算數。還可以找導師、輔導老師、學校社工、家裡另一個大人，或打 <b>113</b>。</div>
+    <div class="ps">③ 朋友可以陪你去說</div>
+    <div class="pn">你可以找一個朋友陪你去找大人。如果是朋友來跟你說：陪他一起去找大人，<b>不用替他保密</b>，也不用自己保存或轉傳那些影像，交給大人和專業人員處理。</div>
+  </div>`;
+}
+function pickChip(el){
+  el.parentNode.querySelectorAll('.pchip').forEach(function(x){x.classList.remove('on');});
+  el.classList.add('on');
+}
+const R4_EXTRA='<div class="greybox"><b>如果你已經傳出去了：</b>先停下來，不要再轉傳，也不要刪掉自己被威脅、被散布的證據。告訴信得過的大人，一起找專業人員處理，想辦法讓影像少被看到。這是在減少對影像裡那個人的傷害，也是在保護你自己。</div>';
 
 function runDebrief(){
-  saveResult(curLevel.id,picks);
-  const held=picks.filter(p=>p.v==='held').length;
-  const tot=picks.length;
-  const dots=picks.map(p=>`<div class="sdot ${p.v==='held'?'held':p.v==='slip'?'slip':'grey'}"></div>`).join('');
-  const wk=analyzeWeakness();
-
-  let profileBlock;
-  if(!wk && held===tot){
-    const heldDesc=scenarioText('heldBlurb','喜歡一個人的時候還能一次次說不，超難，但你做到了。真的遇到會更黏、更難——把這個感覺記住，留給需要的那天。');
-    profileBlock=`<div class="profilecard"><div class="lbl">這 一 關</div><div class="wkname">你<span class="hl">每一步都守住了</span></div><div class="wkdesc">${heldDesc}</div><div class="scoredots">${dots}</div><div class="scorelegend">綠＝守住　灰＝留了一條縫　紅＝讓步了</div></div>`;
+  const fresh=saveResult(curLevel.id,picks);
+  const ks=uniq(curLevel.stages.map(function(s){return s.k;}));
+  const top=topTactic(picks.map(function(p,idx){return {p:p,k:tacticOf(curLevel,idx)};}),false);
+  const backs=picks.filter(function(p){return p.back;}).length;
+  const isTrapLevel=ks.length&&ks.every(function(k){return TACTICS[k]&&TACTICS[k].trap;});
+  const lbl=isTrapLevel?`這 一 關 · 看 清 了 ${ks.length} 個 念 頭`:`這 一 關 · 拆 穿 了 ${ks.length} 招`;
+  let card;
+  if(top){
+    const T=TACTICS[top];
+    const head=`<span class="pre">${T.trap?'這一關最難放下的念頭':'對方這關最有效的一招'}</span>「<span class="hl">${T.name}</span>」`;
+    card=`<div class="profilecard"><div class="lbl">${lbl}</div><div class="wkname">${head}</div><div class="wkdesc">${T.why}<br><b>${T.trap?'下次心裡冒出':'下次聽到'}${T.say}</b><br>${T.keep}</div>${backNote(backs)}</div>`;
   }else{
-    const Wmap=weaknessCopy();
-    const W=Wmap[wk]||Wmap.please;
-    profileBlock=`<div class="profilecard"><div class="lbl">這 一 關 · 你 最 容 易 中 的 招</div><div class="wkname">你最容易在「<span class="hl">${W.hl}</span>」的時候鬆口</div><div class="wkdesc">${W.desc}</div><div class="scoredots">${dots}</div><div class="scorelegend">綠＝守住　灰＝留了一條縫　紅＝讓步了　（這關 ${tot} 個關卡，你守住 ${held} 個）</div></div>`;
+    const heldDesc=scenarioText('heldBlurb','喜歡一個人的時候還能一次次說不，超難，但你做到了。真的遇到會更黏、更難，把這個感覺記住，留給需要的那天。');
+    card=`<div class="profilecard"><div class="lbl">${lbl}</div><div class="wkname">這一關，${isTrapLevel?'那些念頭':'對方的招'}<span class="hl">沒把你推走</span></div><div class="wkdesc">${heldDesc}</div>${backNote(backs)}</div>`;
   }
 
-  /* 把玩家在每個 stage 的實際選擇對應進去 */
-  const decideBeats=curLevel.beats.filter(b=>b.decide);
+  /* 拆穿揭曉：一張一張翻出對方這關用過的招 */
+  const shown={};
   const stHTML=curLevel.stages.map((s,idx)=>{
     const pk=picks[idx];
-    const cls=pk?(pk.v==='held'?'held':pk.v==='slip'?'slip':''):'';
-    const yp=pk?`<div class="yourpick">你的回答：<b>「${pk.label}」</b></div>`:'';
-    return `<div class="stage ${cls}"><div class="step">${s.step}</div><h3>${s.t}</h3>${yp}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`;
+    const T=TACTICS[s.k];
+    const isNew=fresh.indexOf(s.k)>=0&&!shown[s.k];
+    shown[s.k]=1;
+    const yp=pk?`<div class="yourpick">你當時回：<b>「${pk.label}」</b></div>`:'';
+    const bk=(pk&&pk.back)?`<div class="backb">↩ 後來你${pk.back==='stop'?'收回了，說「我不要」':'先不回，去找人說'}。這也算數。</div>`:'';
+    const dl=0.15+idx*0.22;
+    const tag=T?`<div class="tacname">${T.trap?'💭 念頭':'🎯 招數'}：${T.name}<span class="bust" style="animation-delay:${(dl+0.3).toFixed(2)}s">${T.trap?'看清':'拆穿'}</span>${isNew?'<span class="newb">新收集</span>':''}</div>`:'';
+    return `<div class="stage seen" style="animation-delay:${dl.toFixed(2)}s"><div class="step">${s.step}</div>${tag}<h3>${s.t}</h3>${yp}${bk}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`;
   }).join('');
 
+  const dx=dexHTML();
   const ta=curLevel.takeaway.join('<br>');
   debriefBody.innerHTML=`
-    ${profileBlock}
+    ${card}
     <div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div>
-    <h2>倒帶看一次</h2>
+    <div class="consent">${CONSENT_LINE}</div>
+    <h2>拆穿揭曉</h2>
     <div class="sub">${curLevel.type}<br>把每一句「聽起來像在乎你」的話，看清楚它其實在幹嘛。</div>
     ${stHTML}
+    ${curLevel.id==='r4'?R4_EXTRA:''}
+    <div class="dexbar">🗂 招數圖鑑：已拆穿 <b>${dx.got}</b> / ${dx.total}${fresh.length?`　這關新收集 <b>${fresh.length}</b> 招`:''}</div>
     <div class="help">${curLevel.help}</div>
+    ${curLevel.id==='r3'?helpPracticeHTML():''}
     <div class="reflect">
       ${reflectHTML()}
     </div>
     <button class="btn" onclick="startLevel('${curLevel.id}')">再玩一次</button>
     <button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debrief.scrollTop=0;
   debrief.classList.add('show');
 }
+
+/* ===== 招數圖鑑（隨時可看） ===== */
+function showDex(){
+  const dx=dexHTML();
+  debriefBody.innerHTML=`<h2>招數圖鑑</h2><div class="sub">已拆穿 <b style="color:#fff">${dx.got}</b> / ${dx.total} 招。每一招都是對方的手法，不是你的問題。玩過的關卡，招數就會翻開。</div>${dx.html}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debrief.scrollTop=0;
+  debrief.classList.add('show');
+}
+
 /* ===== 跨關統整報告 ===== */
-const TAKEAWAY_BY_WK={
-  lose:'能拿「分手」逼你的人，<br>給你的根本<span class="hl">不是平等的愛</span>。',
-  please:'你不用為了<span class="hl">哄誰開心</span>，<br>就越過自己的界線。',
-  doubt:'覺得不舒服，就是不舒服。<br>你的感覺<span class="hl">就是標準</span>。',
-  fact:'以前的事綁不住現在——<br>你<span class="hl">隨時</span>都可以喊停。'
-};
 function showSummary(){
   const req=requiredLevels();
-  /* 彙整所有關卡的 picks */
-  let allDots=[],tally={},totalPicks=0,heldTotal=0,greyTotal=0;
   const bag=bucket();
+  const entries=[];
+  let backs=0;
   req.forEach(L=>{
-    const res=asList(bag.results[L.id]);
-    res.forEach(p=>{
+    const view=(L.id==='r3')?prepareLevel(L):L;
+    asList(bag.results[L.id]).forEach((p,idx)=>{
       if(!p||typeof p!=='object') return;
-      totalPicks++;
-      if(p.v==='held')heldTotal++; else if(p.v==='grey')greyTotal++;
-      if(p.w && p.v!=='held'){tally[p.w]=(tally[p.w]||0)+(p.v==='slip'?2:1);}
+      if(p.back) backs++;
+      entries.push({p:p,k:tacticOf(view,idx)});
     });
-    allDots.push(res);
   });
-  let top=null,max=0;for(const k in tally){if(tally[k]>max){max=tally[k];top=k;}}
+  const top=topTactic(entries,true);
+  const tail=activeScenario().tacticTail||'';
 
-  /* 體質命名 */
   let head;
   if(!top){
-    const summaryDesc=scenarioText('summaryHeld','四個情境、十幾個關鍵時刻，你都沒讓界線被推走。喜歡一個人的時候還能一次次說不，超難，你做到了。把這個感覺記住，留給真正需要的那天。');
-    head=`<div class="lbl">四 關 全 破 · 你 是 哪 種 人</div><div class="wkname">你<span class="hl">每一關都守住了</span></div><div class="wkdesc">${summaryDesc}</div>`;
+    const summaryDesc=scenarioText('summaryHeld','這幾個情境、十幾個關鍵時刻，對方的招都沒把你推走。喜歡一個人的時候還能一次次說不，超難。把這個感覺記住，留給真正需要的那天。');
+    head=`<div class="lbl">全 部 看 完 · 拆 穿 報 告</div><div class="wkname">對方的招，<span class="hl">都沒把你推走</span></div><div class="wkdesc">${summaryDesc}</div>`;
   }else{
-    const Wmap=weaknessCopy();
-    const W=Wmap[top]||Wmap.please;
-    head=`<div class="lbl">四 關 看 下 來 · 你 最 容 易 中 的 招</div><div class="wkname">不管哪一關，你都最容易在<br>「<span class="hl">${W.hl}</span>」的時候鬆口</div><div class="wkdesc">${W.desc}</div>`;
+    const T=TACTICS[top];
+    head=`<div class="lbl">全 部 看 完 · 對 方 最 有 效 的 一 招</div><div class="wkname"><span class="pre">這幾關裡，對方最有效的一招</span>「<span class="hl">${T.name}</span>」</div><div class="wkdesc">${T.why}<br><b>下次聽到${T.say}</b><br>${T.keep}${tail?'<br>'+tail:''}</div>`;
   }
 
-  /* 灰色提醒 */
-  let greyNote='';
-  if(greyTotal>=3){greyNote=`<div class="greybox">你有 <b>${greyTotal}</b> 次選了「看起來像在拒絕、其實留了一條縫」的回答。<br>這種講得不清不楚的拒絕，常常就是對方繼續往前推的縫——<b>把話講白，比客氣更能保護你。</b></div>`;}
-
-  /* 總圖 */
-  const grid=allDots.map((res,li)=>{
-    const dots=res.map(p=>{
-      const v=p&&typeof p==='object'?p.v:'';
-      return `<span class="sdot ${v==='held'?'held':v==='slip'?'slip':'grey'}"></span>`;
-    }).join('');
-    return `<div class="gridrow"><span class="gl">${req[li].title}</span><span class="gd">${dots}</span></div>`;
-  }).join('');
-
-  /* 帶走一句 */
-  const wkLines=activeScenario().takeawayByWk||TAKEAWAY_BY_WK;
-  const finalLine= top ? (wkLines[top]||TAKEAWAY_BY_WK[top]) : '你比你以為的，<span class="hl">更有力量說不</span>。';
+  const dx=dexHTML();
+  const finalLine=top?TACTICS[top].line:'你比你以為的，<span class="hl">更有力量說不</span>。';
 
   /* 觸法紅線：國中加強警語、高中已玩過第四關。文句依情境，交往對象維持原句。 */
   const sawR4=isDone('r4');
-  const legal = activeScenario().legal(profile.gender, sawR4);
+  const legal=activeScenario().legal(profile.gender, sawR4);
 
   debriefBody.innerHTML=`
-    <div class="profilecard">${head}</div>
-    ${greyNote}
-    <h2>你這四關的樣子</h2>
-    <div class="sub">綠＝守住了　灰＝留了一條縫　紅＝讓步了</div>
-    <div class="totalgrid">${grid}</div>
+    <div class="profilecard">${head}${backNote(backs)}</div>
+    <h2>你的招數圖鑑</h2>
+    <div class="sub">已拆穿 <b style="color:#fff">${dx.got}</b> / ${dx.total} 招。每一招都是對方的手法，不是你的問題。</div>
+    ${dx.html}
     <div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div>
+    <div class="consent">${CONSENT_LINE}</div>
     ${legal}
     <div class="help">${helpHTML(profile.scenario||'partner')}</div>
+    ${helpPracticeHTML()}
     <div class="reflect">
       <div class="rq"><b>給自己：</b>看完這個，你最想記住哪一句？把它記在一個你看得到的地方。</div>
-      <div class="rq"><b>最後一題：</b>真的遇到的話，你會找哪個信得過的大人？<b>現在，想一個名字出來。</b></div>
+      <div class="rq"><b>最後一題：</b>就算已經傳了、答應了，或一開始沒看出來，現在都還可以回頭。你會先找誰陪你？</div>
     </div>
     <button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debrief.scrollTop=0;
   debrief.classList.add('show');
 }
 
-/* ===== 檢視結果：給陪伴的大人回看「第一次」的原始作答 ===== */
+/* ===== 檢視結果：給陪伴的大人回看「第一次」的原始作答 =====
+   不分對錯、不打分，只列出對方當下的手法和孩子的回應 */
 function showResults(){
   const req=requiredLevels();
   const sess=store.session||{};
   const sessLine=(sess.role||sess.unit)?`<div style="font-size:12px;color:#8e8e93;margin-bottom:14px;">使用者：${sess.role||'—'}${sess.unit?'｜'+sess.unit:''}${sess.mode?'｜'+(sess.mode==='review'?'事後回顧':'預防宣導'):''}</div>`:'';
-  let html=`<h2>第一次作答紀錄</h2><div class="sub">這是對方<b style="color:#fff">第一次自己填</b>的答案，重玩不會蓋掉。<br>給陪伴的大人在事後一起回顧、討論用。</div>${sessLine}`;
+  let html=`<h2>第一次作答紀錄</h2><div class="sub">這是孩子<b style="color:#fff">第一次自己選</b>的回答，重玩不會蓋掉。<br>這裡不分對錯，只列出對方當下用的手法，和孩子怎麼回。</div>${sessLine}`;
   const bag=bucket();
   req.forEach(L=>{
     const first=bag.first&&bag.first[L.id];
     if(!Array.isArray(first)) return;
     const view=(L.id==='r3' && bag.r3mode==='nophoto')?prepareLevel(L,'nophoto'):L;
     const decideStages=view.stages; // stages 與 picks 一一對應
-    const heldN=first.filter(p=>p&&p.v==='held').length;
-    html+=`<div class="rvlevel"><div class="rvhead">${L.title}<span class="rvscore">${heldN}/${first.length} 守住</span></div>`;
+    html+=`<div class="rvlevel"><div class="rvhead">${L.title}</div>`;
     first.forEach((p,idx)=>{
       if(!p||typeof p!=='object') return;
       const st=decideStages[idx]||{};
-      const tag=p.v==='held'?'<span class="rvtag held">守住</span>':p.v==='slip'?'<span class="rvtag slip">讓步</span>':'<span class="rvtag grey">留了縫</span>';
-      html+=`<div class="rvrow"><div class="rvq">${st.t?('〔'+st.t+'〕'):''}${st.q||''}</div><div class="rvans">${tag}<span class="rvlabel">「${p.label||''}」</span></div></div>`;
+      const T=TACTICS[p.k||st.k];
+      const tac=T?`<span class="rvtac">${T.trap?'念頭':'對方的招'}：${T.name}</span>`:'';
+      const bk=p.back?`<div class="rvback">↩ 後來回頭：${p.back==='stop'?'收回，說「我不要」':'先不回，去找人說'}</div>`:'';
+      html+=`<div class="rvrow">${tac}<div class="rvq">${st.q||''}</div><div class="rvans"><span class="rvlabel">孩子回：「${p.label||''}」</span></div>${bk}</div>`;
     });
     html+=`</div>`;
   });
-  html+=`<div class="help" style="margin-top:18px;">回顧時建議的問法：不是「你為什麼選這個」，而是<b>「當下那一句，你心裡在想什麼？」</b>——讓對方說，不要急著糾正。</div>`;
+  html+=`<div class="help" style="margin-top:18px;">回顧時建議的問法：不是「你為什麼選這個」，而是<b>「當下那一句，你心裡在想什麼？」</b>，讓孩子說，不要急著糾正。<br>先一起看對方用了什麼手法。孩子如果後來有停下來，把它指出來；就算沒有，也讓他知道現在還可以回頭，有人陪他處理。</div>`;
   html+=`<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   debriefBody.innerHTML=html;
+  debrief.scrollTop=0;
   debrief.classList.add('show');
 }
 </script>
