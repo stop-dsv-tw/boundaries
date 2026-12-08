@@ -125,6 +125,8 @@
   .fbk{font-size:10.5px;letter-spacing:2px;color:var(--gold);font-weight:800;margin-bottom:6px;}
   .fbname{font-size:19px;font-weight:900;line-height:1.4;margin-bottom:8px;color:#fff;}
   .fbsec{border-top:1px solid #262626;padding:8px 0;}
+  .fbq{font-size:14px;color:#d7d7db;line-height:1.55;margin-bottom:8px;}
+  .fbwhy{background:none;border:1px solid #3a3a3c;color:#c7c7cc;border-radius:16px;padding:5px 12px;font-size:12.5px;font-family:inherit;cursor:pointer;margin-bottom:8px;}
   .fbsec .h{font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px;}
   .fbsec .b{font-size:13.5px;line-height:1.6;color:#eaeaea;font-weight:500;}
   .fbsec.now .b{color:var(--safe);}
@@ -388,89 +390,89 @@ const HELP=helpHTML('partner');
    line：統整報告「最該記住的一句」　trap:true 表示是自己心裡冒出的念頭（第四關） */
 const TACTICS={
   flatter:{name:'先誇你，把氣氛弄熟',say:'「你本人一定很好看」「你很成熟」',
-    why:'先讓你放鬆、覺得你們很特別。氣氛越好，後面的要求就越難開口拒絕。',
-    back:'被誇會開心很正常。接下來對方要什麼，你都還是可以說不。',
-    keep:'聊天照聊，要求另外看。對方開始要照片時，再停下來想一想。',
+    why:'先讓你放鬆、覺得你們很特別，後面就難拒絕。',
+    back:'被誇會開心很正常。之後要什麼，你都可以說不。',
+    keep:'聊天照聊，要照片時再停下來想。',
     line:'被誇得很開心，<br>也<span class="hl">不欠</span>對方任何東西。'},
   fast:{name:'很快變熟，拉去私密的地方',say:'「我們都聊這麼熟了」「加我 LINE 吧」',
-    why:'很快說你們很熟，再把對話移到別人看不到的地方。之後要什麼，都比較少人知道。',
-    back:'加了也可以再停。覺得怪，就先不回，跟一個信得過的人說說看。',
-    keep:'熟不熟由你決定。要你換到更私密的軟體，是一個可以停下來的訊號。',
+    why:'先說很熟，再把你拉到別人看不到的地方。',
+    back:'加了也可以停。覺得怪，就先不回、找人說。',
+    keep:'要你換到私密軟體，就是可以停下來的訊號。',
     line:'熟不熟、要不要換地方聊，<br>由<span class="hl">你</span>決定。'},
   trade:{name:'我先傳，換你',say:'「我都傳給你了，換你」',
-    why:'對方先給，你不回就好像欠人。可是對方傳的是不是本人、有沒有存，你都看不到。',
-    back:'對方先傳，你沒有義務回。現在還可以說「我不要」，也可以不回、先離開對話。',
-    keep:'對方傳什麼是對方的事。你可以不看、不回，也可以截圖找人說。',
+    why:'對方先給，你不回就像欠人。但對方傳什麼、有沒有存，你都看不到。',
+    back:'對方先傳，你沒有義務回。現在還可以說「我不要」。',
+    keep:'你可以不看、不回，也可以截圖找人說。',
     line:'對方先傳，<br><span class="hl">不是</span>你也得傳的理由。'},
   love:{name:'把照片綁成喜歡、信任',say:'「你喜歡我的話就傳」「不傳就是不信任我」',
-    why:'把「傳不傳照片」偷換成「愛不愛、信不信」，讓你一拒絕就好像在傷感情。',
-    back:'喜歡和照片是兩件事。剛剛鬆口了，現在一樣可以說「我不要」。',
-    keep:'喜歡、信任都不用靠照片證明。對方再推，可以不回、離開對話。',
+    why:'把「傳不傳」偷換成「愛不愛」，讓拒絕像在傷感情。',
+    back:'剛剛鬆口了，現在一樣可以說「我不要」。',
+    keep:'喜歡不用靠照片證明。再推，就離開對話。',
     line:'喜歡你的人，會在你說不的時候 <span class="hl">停下來</span>，<br>而不是更用力。'},
   doubt:{name:'說你想太多',say:'「你想太多」「大家都這樣」',
-    why:'讓你懷疑自己的感覺。你一猶豫，對方就好往前推。',
-    back:'覺得怪，就不是想太多。現在可以把那個不舒服說出來，或先停下來。',
+    why:'讓你懷疑自己的感覺，你一猶豫，對方就往前推。',
+    back:'覺得怪就不是想太多。現在可以停下來。',
     keep:'你的感覺就是標準，不用證明給誰看。',
     line:'覺得不舒服，就是不舒服。<br>你的感覺<span class="hl">就是標準</span>。'},
   inch:{name:'先說就一點，再一步步加',say:'「就這一張」「只有我能看的」',
-    why:'每一步看起來都只比上一步多一點點，讓人很難找到哪裡該停。',
-    back:'前面給過，不代表後面也要給。任何一步，都可以是你停下來的地方。',
-    keep:'範圍是你定的，不是對方。對方再加碼，你可以直接說不。',
+    why:'每次只多一點點，讓你找不到哪裡該停。',
+    back:'前面給過，不代表後面也要給。',
+    keep:'範圍是你定的。再加碼，就直接說不。',
     line:'答應過一點，<br><span class="hl">不等於</span>同意後面的全部。'},
   guilt:{name:'裝可憐、裝失望',say:'「算了，是我想太多 🙁」',
-    why:'讓你覺得對方的難過是你造成的，忍不住想道歉、想補償。',
-    back:'對方的難過不用你用照片負責。現在可以說：「我收回剛剛的話，我不要。」',
+    why:'讓你覺得對方難過是你害的，想補償。',
+    back:'對方的難過不用你負責。現在可以收回。',
     keep:'拒絕不用道歉。對方的情緒是對方的事。',
     line:'你不用為了<span class="hl">哄誰開心</span>，<br>就越過自己的界線。'},
   leave:{name:'拿離開逼你',say:'「不然我們就分手」「我就不理你了」',
     why:'你越在乎這段關係，「會失去」這句就越重。',
-    back:'會拿離開逼你的人，沒有把你的界線放在心上。現在還可以停，也可以找人說。',
+    back:'拿離開逼你的人，沒在乎你的界線。現在還可以停。',
     keep:'對方要走是對方的選擇。你不用拿照片把人留住。',
     line:'能拿「離開」逼你的人，<br>給你的本來就<span class="hl">不是平等的在乎</span>。'},
   secret:{name:'要你保密',say:'「這是我們之間的事，不要跟別人說」',
-    why:'把你跟能幫忙的人隔開。真的出事時，你就只剩自己一個。',
+    why:'把你跟能幫忙的人隔開，出事時只剩你一個。',
     back:'答應保密也可以反悔。這種祕密，本來就不用守。',
-    keep:'你可以跟信得過的朋友、大人說，這不是背叛。',
+    keep:'跟信得過的人說，不是背叛。',
     line:'要你<span class="hl">誰都別說</span>的事，<br>最需要找人說。'},
   debt:{name:'把好意變成欠債',say:'「我對你這麼好」「這個給你」',
     why:'讓你覺得收了東西就該還，還要用照片還。',
-    back:'收下好意不代表欠照片。現在還可以說不，不用把禮物還掉才算數。',
+    back:'收下好意不代表欠照片。現在還可以說不。',
     keep:'禮物是對方自己要給的，不是交換條件。',
     line:'對你好，<br><span class="hl">不是</span>交換條件。'},
   already:{name:'你都傳過了',say:'「你都傳過了，現在裝什麼」',
     why:'把過去的一次說成以後都要，讓你覺得已經回不了頭。',
-    back:'傳過一次，不代表以後都要傳。現在說「到此為止」，一樣算數。',
+    back:'現在說「到此為止」，一樣算數。',
     keep:'以前的事綁不住現在。你隨時可以喊停。',
     line:'傳過一次，<br><span class="hl">不代表</span>你以後不能說不。'},
   threat:{name:'威脅要散布',say:'「不傳我就發到你班上群組」',
-    why:'用害怕逼你馬上照做，讓你沒時間想、也不敢跟人說。這已經是犯罪。',
-    back:'被嚇到照做，不是你的錯。現在還可以停：截圖留證據、告訴信得過的大人、打 113。',
-    keep:'這是恐嚇。先截圖留證據，再找信得過的大人一起處理。',
+    why:'用害怕逼你馬上照做、不敢說。這已經是犯罪。',
+    back:'被嚇到照做不是你的錯。現在還能截圖、找大人、打 113。',
+    keep:'先截圖留證據，再找信得過的大人。',
     line:'拿影像威脅你的人，<br>才是<span class="hl">犯法</span>的那個。'},
   shame:{name:'說講出去你更丟臉',say:'「講出去丟臉的是你」「沒人會幫你」',
-    why:'讓你以為求助會更慘，好讓你一個人扛著。',
-    back:'刪掉、封鎖、不說，都可以再改。現在去找一個信得過的大人，還來得及。',
-    keep:'求助不是把事情鬧大，是讓該負責的人負責。',
+    why:'讓你以為求助會更慘，好讓你自己扛。',
+    back:'現在去找信得過的大人，還來得及。',
+    keep:'求助不是鬧大，是讓該負責的人負責。',
     line:'你去求助，<br>不是闖禍，是<span class="hl">在救自己</span>。'},
   revenge:{name:'想用一樣的方式報復',say:'「我也有對方的，發出去剛好」',trap:true,
-    why:'被傷得越重，越想讓對方也痛，這很正常。可是把別人的性影像傳出去，影像裡的人會再受傷一次，傳的人也會觸法；給朋友看、拿來威脅，都一樣。',
-    back:'還沒按下去，就還能停。如果已經傳了：先停下來、不要再轉，告訴信得過的大人，一起想辦法讓影像少被看到。',
+    why:'被傷害後想報復很正常。但影像裡的人會再受傷，傳的人也會觸法。',
+    back:'還沒按下去就還能停。已經傳了，就先停、找大人一起處理。',
     keep:'先停三秒。把證據交給大人和警察，才是讓對方負責的路。',
     line:'被傷害之後，<br>也不用把<span class="hl">自己</span>賠進去。'},
   even:{name:'覺得這樣才扯平',say:'「對方先錯，這樣才公平」',trap:true,
-    why:'好像兩件事可以互相抵銷。其實是兩件分開算的事：對方之前做的是對方的錯；散布這個動作，責任會算在按下去的人身上。',
-    back:'現在還可以停。對方該負的責任，交給大人和警察處理。',
-    keep:'兩件事不會互相抵銷，分開處理：對方的錯交給大人和警察。',
+    why:'對方的錯是對方的；散布的責任，算在按下去的人身上。',
+    back:'現在還可以停，把對方交給大人和警察。',
+    keep:'兩件事不會抵銷。對方的錯交給大人和警察。',
     line:'對方的錯，<br><span class="hl">不會</span>讓散布變成對的。'},
   alone:{name:'想自己扛、刪光算了',say:'「就這樣算了」',trap:true,
-    why:'覺得說出來太麻煩、太丟臉。可是刪光會讓你更難被幫到，對方也不用負責。',
-    back:'刪掉了也還可以求助。訊息曾經出現過這件事，本身就能拿來說明。',
-    keep:'留好證據、找信得過的大人、報警。你不用自己面對。',
+    why:'覺得說出來太丟臉。但刪光會讓你更難被幫到。',
+    back:'刪掉了也還可以求助。',
+    keep:'留證據、找大人、報警。你不用自己面對。',
     line:'你<span class="hl">不用</span>自己一個人扛。'}
 };
 /* 聊天、回應稱讚、傳日常照：不是缺口，跟後面的要求是兩件事 */
-const OK_NOW='聊天、開玩笑、回應稱讚都很正常，跟後面的要求是兩件事。之後不想要，隨時可以說不。';
-const OK_PHOTO='傳日常照很正常，不代表你同意後面任何要求。對方之後要更多，是對方在加碼，你一樣可以說不。';
+const OK_NOW='聊天、回應稱讚都正常，跟後面的要求是兩件事。';
+const OK_PHOTO='傳日常照很正常，不等於同意後面的要求。';
 const CONSENT_LINE='聊過、傳過、答應過，都<b>不等於</b>同意後面的要求。任何時候停下來，都算數。';
 
 function P(g){return g==='男'?'女友':g==='女'?'男友':'對象';}
@@ -1815,9 +1817,6 @@ async function showDecide(d,i){
           lastMood='held';
           await wait(400);
           if(!await presentFeedback('flash safe show',`<div class="ic">↩️</div><div class="tx">你回頭了。<br>${CONSENT_LINE}</div><div class="fbtap">點一下繼續</div>`))return;
-        }else{
-          addSys('（之後任何一步，你都還可以停下來）');
-          await wait(700);
         }
       }
       runBeats(i+1);
@@ -1862,9 +1861,9 @@ function feedbackHTML(op,idx){
   const ic=going?'💜':op.v==='ok'?'💬':'🛡️';
   return `<div class="fbcard"><div class="fbk">${ic}　${trap?'看 清 這 個 念 頭':'拆 穿 對 方 這 一 招'}</div>`
     +`<div class="fbname">${T?T.name:(st.t||'')}</div>`
-    +`<div class="fbsec"><div class="h">${trap?'心裡冒出來的':'對方用了這一招'}</div><div class="b">${q}</div></div>`
-    +`<div class="fbsec"><div class="h">${trap?'為什麼會這樣想':'這一招為什麼有效'}</div><div class="b">${T?T.why:(st.d||'')}</div></div>`
-    +`<div class="fbsec now"><div class="h">你現在還能怎麼做</div><div class="b">${now}</div></div>`
+    +`<div class="fbq">${q}</div>`
+    +`<button type="button" class="fbwhy" data-keep="1" onclick="this.nextElementSibling.hidden=false;this.remove();">${trap?'為什麼會這樣想？':'這招為什麼有效？'}</button><div class="fbsec" hidden><div class="b">${T?T.why:(st.d||'')}</div></div>`
+    +`<div class="fbsec now"><div class="h">你現在還能</div><div class="b">${now}</div></div>`
     +`<div class="fbtap">點一下繼續</div></div>`;
 }
 
@@ -1901,6 +1900,7 @@ function presentFeedback(className,html){
       finish();
     };
     w.onClick=function(e){
+      if(e.target&&e.target.closest&&e.target.closest('[data-keep]'))return;
       e.preventDefault();
       e.stopPropagation();
       finish();
