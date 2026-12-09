@@ -377,9 +377,10 @@ function saveResult(id,picksArr){
 }
 
 function helpHTML(scenario){
+  const afterLink='<a href="https://stop-dsv-tw.github.io/see-the-hook/after/" style="display:block;margin-top:10px;color:var(--sky,#64d2ff);font-weight:700;text-decoration:none;">見過面之後，才發現自己被拍了？看「見面之後」 →</a>';
   const tail='照片被未經同意拍攝、被散布、被拿來威脅，<b>受傷的人沒有錯</b>。需要幫忙就打 113、找 iWIN，或上「性影像處理中心」；先截圖留證據，再告訴你信得過的大人。';
-  if(scenario==='online') return '記住：就算是網路上認識、人還沒見過面，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail;
-  if(scenario==='older') return '記住：就算對方年紀比你大、平常對你好，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail+'<b>錯的不是你</b>，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。';
+  if(scenario==='online') return '記住：就算是網路上認識、人還沒見過面，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail+afterLink;
+  if(scenario==='older') return '記住：就算對方年紀比你大、平常對你好，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail+'<b>錯的不是你</b>，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。'+afterLink;
   return '記住：在感情裡，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail;
 }
 const HELP=helpHTML('partner');
