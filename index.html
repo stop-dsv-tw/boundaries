@@ -1713,7 +1713,7 @@ function renderMenu(){
   const dx=dexHTML();
   const dr=document.createElement('div');
   dr.className='chatrow summary';
-  dr.innerHTML=`<div class="av">🗂</div><div class="ct"><div class="nm">招數圖鑑</div><div class="pv">已拆穿 ${dx.got} / ${dx.total} 招</div></div>`;
+  dr.innerHTML=`<div class="av">🗂</div><div class="ct"><div class="nm">招數圖鑑</div><div class="pv">已看穿 ${dx.got} / ${dx.total} 招</div></div>`;
   dr.onclick=()=>showDex();
   chatlist.appendChild(dr);
   /* 檢視結果：給陪伴的大人回看第一次的原始作答（有任何一關完成才出現） */
@@ -1943,11 +1943,11 @@ function feedbackHTML(op,idx){
   const now=op.now||(T?(going?T.back:T.keep):'');
   const trap=!!(T&&T.trap);
   const ic=going?'💜':op.v==='ok'?'💬':'🛡️';
-  return `<div class="fbcard"><div class="fbk">${ic}　${trap?'看 清 這 個 念 頭':'拆 穿 對 方 這 一 招'}</div>`
+  return `<div class="fbcard"><div class="fbk">${ic}　${trap?'看 清 這 個 念 頭':'看 穿 對 方 這 一 招'}</div>`
     +`<div class="fbname">${T?T.name:(st.t||'')}</div>`
     +`<div class="fbq">${q}</div>`
     +`<button type="button" class="fbwhy" data-keep="1" onclick="this.nextElementSibling.hidden=false;this.remove();">${trap?'為什麼會這樣想？':'這招為什麼有效？'}</button><div class="fbsec" hidden><div class="b">${T?T.why:(st.d||'')}</div></div>`
-    +`<div class="fbsec now"><div class="h">你現在還能</div><div class="b">${now}</div></div>`
+    +`<div class="fbsec now"><div class="h">你現在還能怎麼做</div><div class="b">${now}</div></div>`
     +`<div class="fbtap">點一下繼續</div></div>`;
 }
 
@@ -2039,7 +2039,7 @@ function dexHTML(){
   const got=ks.filter(function(k){return bag.seen[k];}).length;
   const cards=ks.map(function(k){
     const T=TACTICS[k];
-    if(!bag.seen[k]) return `<div class="dexc locked"><div class="n">？？？</div><div class="s">玩到這一關就會拆穿</div></div>`;
+    if(!bag.seen[k]) return `<div class="dexc locked"><div class="n">？？？</div><div class="s">玩到這一關就會看穿</div></div>`;
     return `<div class="dexc"><div class="n">${T.trap?'💭 ':''}${T.name}</div><div class="s">${T.say}</div></div>`;
   }).join('');
   return {got:got,total:ks.length,html:`<div class="dex">${cards}</div>`};
@@ -2081,7 +2081,7 @@ function runDebrief(){
     card=`<div class="profilecard"><div class="lbl">${lbl}</div><div class="wkname">這一關，${isTrapLevel?'那些念頭':'對方的招'}<span class="hl">沒把你推走</span></div><div class="wkdesc">${heldDesc}</div>${backNote(backs)}</div>`;
   }
 
-  /* 拆穿揭曉：一張一張翻出對方這關用過的招 */
+  /* 招數揭曉：一張一張翻出對方這關用過的招 */
   const shown={};
   const stHTML=curLevel.stages.map((s,idx)=>{
     const pk=picks[idx];
@@ -2091,7 +2091,7 @@ function runDebrief(){
     const yp=pk?`<div class="yourpick">你當時回：<b>「${pk.label}」</b></div>`:'';
     const bk=(pk&&pk.back)?`<div class="backb">↩ 後來你${pk.back==='stop'?'收回了，說「我不要」':'先不回，去找人說'}。這也算數。</div>`:'';
     const dl=0.15+idx*0.22;
-    const tag=T?`<div class="tacname">${T.trap?'💭 念頭':'🎯 招數'}：${T.name}<span class="bust" style="animation-delay:${(dl+0.3).toFixed(2)}s">${T.trap?'看清':'拆穿'}</span>${isNew?'<span class="newb">新收集</span>':''}</div>`:'';
+    const tag=T?`<div class="tacname">${T.trap?'💭 念頭':'🎯 招數'}：${T.name}<span class="bust" style="animation-delay:${(dl+0.3).toFixed(2)}s">${T.trap?'看清':'看穿'}</span>${isNew?'<span class="newb">新收集</span>':''}</div>`:'';
     return `<div class="stage seen" style="animation-delay:${dl.toFixed(2)}s"><div class="step">${s.step}</div>${tag}<h3>${s.t}</h3>${yp}${bk}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`;
   }).join('');
 
@@ -2101,11 +2101,11 @@ function runDebrief(){
     ${card}
     <div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div>
     <div class="consent">${CONSENT_LINE}</div>
-    <h2>拆穿揭曉</h2>
+    <h2>招數揭曉</h2>
     <div class="sub">${curLevel.type}<br>把每一句「聽起來像在乎你」的話，看清楚它其實在幹嘛。</div>
     ${stHTML}
     ${curLevel.id==='r4'?R4_EXTRA:''}
-    <div class="dexbar">🗂 招數圖鑑：已拆穿 <b>${dx.got}</b> / ${dx.total}${fresh.length?`　這關新收集 <b>${fresh.length}</b> 招`:''}</div>
+    <div class="dexbar">🗂 招數圖鑑：已看穿 <b>${dx.got}</b> / ${dx.total}${fresh.length?`　這關新收集 <b>${fresh.length}</b> 招`:''}</div>
     <div class="help">${curLevel.help}</div>
     ${curLevel.id==='r3'?helpPracticeHTML():''}
     <div class="reflect">
@@ -2120,7 +2120,7 @@ function runDebrief(){
 /* ===== 招數圖鑑（隨時可看） ===== */
 function showDex(){
   const dx=dexHTML();
-  debriefBody.innerHTML=`<h2>招數圖鑑</h2><div class="sub">已拆穿 <b style="color:#fff">${dx.got}</b> / ${dx.total} 招。每一招都是對方的手法，不是你的問題。玩過的關卡，招數就會翻開。</div>${dx.html}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
+  debriefBody.innerHTML=`<h2>招數圖鑑</h2><div class="sub">已看穿 <b style="color:#fff">${dx.got}</b> / ${dx.total} 招。每一招都是對方的手法，不是你的問題。玩過的關卡，招數就會翻開。</div>${dx.html}<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   debrief.scrollTop=0;
   debrief.classList.add('show');
 }
@@ -2161,7 +2161,7 @@ function showSummary(){
   debriefBody.innerHTML=`
     <div class="profilecard">${head}${backNote(backs)}</div>
     <h2>你的招數圖鑑</h2>
-    <div class="sub">已拆穿 <b style="color:#fff">${dx.got}</b> / ${dx.total} 招。每一招都是對方的手法，不是你的問題。</div>
+    <div class="sub">已看穿 <b style="color:#fff">${dx.got}</b> / ${dx.total} 招。每一招都是對方的手法，不是你的問題。</div>
     ${dx.html}
     <div class="takeaway"><div class="lbl">最 該 記 住 的 一 句</div><div class="line">${finalLine}</div></div>
     <div class="consent">${CONSENT_LINE}</div>
