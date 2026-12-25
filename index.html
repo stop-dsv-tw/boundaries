@@ -1826,16 +1826,18 @@ function prepareLevel(level, mode){
   }catch(err){ if(window.console&&console.error) console.error('[photoless] 自檢失敗',err); }
 })();
 
-function startLevel(id){endFeedback(false);curLevel=prepareLevel(activeSet.levels.find(l=>l.id===id));picks=[];lastMood=null;whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
-function quitToMenu(){endFeedback(false);chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
+/* 每次進關或返回就換一個編號；上一關還在等的步驟看到編號不同就停住，不會混進新的一關 */
+let runToken=0;
+function startLevel(id){endFeedback(false);runToken++;curLevel=prepareLevel(activeSet.levels.find(l=>l.id===id));picks=[];lastMood=null;whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
+function quitToMenu(){endFeedback(false);runToken++;chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
 function addThem(t){return new Promise(r=>{const row=document.createElement('div');row.className='row them';row.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(row);sd();r();});}
 function addMe(t){return new Promise(r=>{const row=document.createElement('div');row.className='row me';row.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(row);sd();r();});}
 function addSys(t){const s=document.createElement('div');s.className='sys';s.textContent=t;msgs.appendChild(s);sd();}
 function addJump(t){const s=document.createElement('div');s.className='jump';s.textContent=t;msgs.appendChild(s);sd();}
 function clearTyping(){[...msgs.querySelectorAll('.row.typing')].forEach(r=>r.remove());}
-function typing(ms){return new Promise(r=>{clearTyping();const row=document.createElement('div');row.className='row them typing';row.innerHTML='<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';msgs.appendChild(row);sd();setTimeout(()=>{row.remove();r();},ms);});}
-function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+function typing(ms){const tk=runToken;return new Promise(r=>{clearTyping();const row=document.createElement('div');row.className='row them typing';row.innerHTML='<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';msgs.appendChild(row);sd();setTimeout(()=>{row.remove();if(tk===runToken)r();},ms);});}
+function wait(ms){const tk=runToken;return new Promise(r=>setTimeout(()=>{if(tk===runToken)r();},ms));}
 
 /* 真實節奏：對方打字長度 → 思考＋打字時間，短訊息快、長訊息久，加一點隨機 */
 function thinkTime(t){const n=(''+t).length;return Math.round(Math.min(3000, 550 + n*85) * (0.9+Math.random()*0.25));}
@@ -1867,7 +1869,7 @@ async function playScene(scene){
 }
 
 async function runBeats(i){
-  if(i>=curLevel.beats.length){setTimeout(()=>runDebrief(),700);return;}
+  if(i>=curLevel.beats.length){const tk=runToken;setTimeout(()=>{if(tk===runToken)runDebrief();},700);return;}
   const beat=curLevel.beats[i];
   if(beat.scene) await playScene(beat.scene);
   if(beat.decide) return showDecide(beat.decide,i);
