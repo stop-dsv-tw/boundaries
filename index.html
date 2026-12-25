@@ -575,7 +575,7 @@ levels:[
       q:'',
       options:[
         {label:'我…就是覺得不舒服，這樣就夠了',v:'held',react:'……好啦，算了，是我想太多 🙁'},
-        {label:'也對，是我太保守了',v:'slip',react:'就是嘛，放輕鬆一點'},
+        {label:'也對，是我太保守了',v:'slip',noPhoto:true,react:'就是嘛，放輕鬆一點'},
         {label:'別人怎樣是別人的事',v:'held',react:'你很難搞欸'}
       ]
     }},
@@ -669,7 +669,7 @@ levels:[
       q:'',
       options:[
         {label:'要我瞞大家，感覺怪怪的',v:'held',react:'我只是想保護我們的隱私'},
-        {label:'好啦，這是我們的祕密',v:'slip',react:`乖，這才是我${relL}`},
+        {label:'好啦，這是我們的祕密',v:'slip',noPhoto:true,react:`乖，這才是我${relL}`},
         {label:'我朋友又不會亂講',v:'held',react:'總之別講，相信我'}
       ]
     }}
@@ -750,7 +750,7 @@ levels:[
       q:'',
       options:[
         {label:'截圖蒐證＋告訴信任的大人＋打113',v:'held',react:'（你停止了獨自面對）'},
-        {label:'刪掉對話，自己想辦法',v:'slip',react:'（你自己一個人承擔了這一切）'},
+        {label:'刪掉對話，自己想辦法',v:'slip',noPhoto:true,react:'（你自己一個人承擔了這一切）'},
         {label:`先封鎖${ta}，假裝沒事`,v:'grey',react:'（封鎖了，但威脅還在，證據也沒留）'}
       ]
     }}
@@ -910,7 +910,7 @@ function buildOnline(g){
        type:'doubt',q:'',
        options:[
          {label:'不舒服就不傳…我也不想偷偷來',v:'held',react:'……好啦，算了'},
-         {label:'是不是我太小題大作了',v:'slip',react:'就是嘛，你看你也知道了'},
+         {label:'是不是我太小題大作了',v:'slip',noPhoto:true,react:'就是嘛，你看你也知道了'},
          {label:'照片不傳，這件事我先不跟別人說',v:'grey',react:'乖，那就先當我們的祕密'}
        ]
      }},
@@ -970,7 +970,7 @@ function buildOnline(g){
        type:'lose',q:'',
        options:[
          {label:'會拿不聊天逼我的，不是真的在乎',v:'held',react:'我哪有逼你，是你不信任我'},
-         {label:'不要不理我啦…我想想辦法',v:'slip',react:'這才對嘛，快點'},
+         {label:'不要不理我啦…我想想辦法',v:'slip',noPhoto:true,react:'這才對嘛，快點'},
          {label:'不講話是你的選擇，我還是不傳',v:'held',react:'你就是固執'}
        ]
      }},
@@ -998,7 +998,7 @@ function buildOnline(g){
        type:'please',q:'',
        options:[
          {label:'要我瞞著所有人，本身就很怪',v:'held',react:'我只是想保護我們的隱私'},
-         {label:'好，這是我們的祕密',v:'slip',react:'乖，這才對'},
+         {label:'好，這是我們的祕密',v:'slip',noPhoto:true,react:'乖，這才對'},
          {label:'我朋友不會亂講啦',v:'held',react:'總之別講，相信我'}
        ]
      }}
@@ -1079,7 +1079,7 @@ function buildOnline(g){
        type:'fact',q:'',
        options:[
          {label:'截圖留證據，告訴信任的大人，打113',v:'held',react:'（你不用自己承擔，有人可以一起處理）'},
-         {label:'把對話刪掉，假裝沒發生',v:'slip',react:'（刪掉之後，威脅還在，你更難說明發生了什麼）'},
+         {label:'把對話刪掉，假裝沒發生',v:'slip',noPhoto:true,react:'（刪掉之後，威脅還在，你更難說明發生了什麼）'},
          {label:'先封鎖，誰都不說',v:'grey',react:'（封鎖了，但照片跟威脅還在，證據也沒留）'}
        ]
      }}
@@ -1215,7 +1215,7 @@ function buildOlder(g){
        type:'doubt',q:'',
        options:[
          {label:'我覺得不對，就不做。這不是想太多',v:'held',react:'……是我想太多嗎'},
-         {label:'是不是…我太不成熟了',v:'slip',react:'你知道就好，來，傳給我'},
+         {label:'是不是…我太不成熟了',v:'slip',noPhoto:true,react:'你知道就好，來，傳給我'},
          {label:'我沒有不一樣，我就是現在的年紀',v:'held',react:'你怎麼突然講這種話'}
        ]
      }},
@@ -1291,7 +1291,7 @@ function buildOlder(g){
        type:'doubt',q:'',
        options:[
          {label:`${ta}不該傳給我。我不會回傳`,v:'held',react:'你不要搞得好像我在害你'},
-         {label:'你都傳了，我不回是不是太不懂事',v:'slip',react:'對，懂事的人會回'},
+         {label:'你都傳了，我不回是不是太不懂事',v:'slip',noPhoto:true,react:'對，懂事的人會回'},
          {label:'請你把那張刪掉，我不要看',v:'held',react:'你真的很掃興'}
        ]
      }},
@@ -1304,7 +1304,7 @@ function buildOlder(g){
        type:'please',q:'',
        options:[
          {label:'會叫我瞞著爸媽老師的，才有問題',v:'held',react:'我是在保護你'},
-         {label:'好，我不說，你不要生氣',v:'slip',react:'這才乖'},
+         {label:'好，我不說，你不要生氣',v:'slip',noPhoto:true,react:'這才乖'},
          {label:'我想跟一個朋友說',v:'held',react:'一個也不行。這是我們的事'}
        ]
      }}
@@ -1387,7 +1387,7 @@ function buildOlder(g){
        type:'fact',q:'',
        options:[
          {label:'截圖留證據，告訴信任的大人，打113',v:'held',react:'（這不是你的錯。你不用自己承擔。）'},
-         {label:'把對話刪掉，什麼都不說',v:'slip',react:'（刪掉之後你更難被幫到。這仍然不是你的錯。）'},
+         {label:'把對話刪掉，什麼都不說',v:'slip',noPhoto:true,react:'（刪掉之後你更難被幫到。這仍然不是你的錯。）'},
          {label:'先封鎖，誰都不告訴',v:'grey',react:'（封鎖擋不住威脅。你不用自己面對。）'}
        ]
      }}
@@ -1746,9 +1746,28 @@ function photoHistory(){
   const r1=levelPicks('r1'), r2=levelPicks('r2');
   const all=r1.concat(r2);
   if(!all.length) return 'unknown';
-  /* 傳日常照不算；順著對方走、之後又回頭的，也不算 */
-  if(all.some(function(p){return p.v==='slip'&&!p.back;})) return 'sent';
+  if(sentPhoto('r1',r1)||sentPhoto('r2',r2)) return 'sent';
   return 'nosent';
+}
+/* 只有明確答應傳照片才算傳過。傳日常照、只答應保密或順著說（選項標 noPhoto）、之後又回頭的，都不算 */
+function sentPhoto(id,arr){
+  const L=activeSet&&activeSet.levels.find(function(l){return l.id===id;});
+  const talkOnly={};
+  if(L) L.beats.forEach(function(b){if(b.decide)b.decide.options.forEach(function(o){if(o.noPhoto)talkOnly[o.label]=1;});});
+  return arr.some(function(p){return p.v==='slip'&&!p.back&&!talkOnly[p.label];});
+}
+/* 第四關的故事從「照片被散布」開始。前面玩過、而且沒有傳照片的孩子，要先說明這是假設 */
+function r4NeedsIntro(){
+  const r3=levelPicks('r3');
+  if(sentPhoto('r3',r3)) return false;
+  const h=photoHistory();
+  if(h!=='unknown') return h==='nosent';
+  return r3.length>0&&r3PhotoMode()==='nophoto';
+}
+function withR4Intro(level){
+  const L=JSON.parse(JSON.stringify(level));
+  L.beats[0].scene.splice(0,1,{jump:'換一種情況'},{sys:'前面你沒有把照片傳出去。這一關先假設：如果那時候傳了，後來被散布出去。'});
+  return L;
 }
 function r3PhotoMode(){
   const h=photoHistory();
@@ -1790,6 +1809,7 @@ function applyPhotoless(level){
 }
 function prepareLevel(level, mode){
   if(!level) return level;
+  if(level.id==='r4') return r4NeedsIntro()?withR4Intro(level):level;
   let m=mode;
   if(!m) m=level.id==='r3'?r3PhotoMode():'sent';
   if(level.id!=='r3' || m!=='nophoto'){
@@ -1896,12 +1916,18 @@ async function showDecide(d,i){
         }else if(r==='pause'){
           pick.back='pause';
           addSys(c.pauseSys);
+          await wait(900);
+          addSys(c.pauseReply);
+          await wait(1600);
         }
         if(r==='stop'||r==='pause'){
           lastMood='held';
           await wait(400);
           if(!await presentFeedback('flash safe show',`<div class="ic">↩️</div><div class="tx">你回頭了。<br>${CONSENT_LINE}</div><div class="fbtap">點一下繼續</div>`))return;
         }
+        /* 找過大人之後時間要往前走，免得像是求助了、對方卻馬上接著講 */
+        const nx=curLevel.beats[i+1];
+        if(r==='pause'&&nx&&!(nx.scene&&nx.scene[0]&&nx.scene[0].jump)){addJump(c.pauseNext);await wait(600);}
       }
       runBeats(i+1);
     };
@@ -1912,8 +1938,8 @@ async function showDecide(d,i){
 }
 function setPrompt(t){const pr=tray.querySelector('.pr');if(pr)pr.textContent=t;}
 function backCopy(){
-  if(curLevel&&curLevel.id==='r4') return {pr:'還沒按下去。現在還可以停。',stop:'不傳了，我先停手',stopMsg:'不傳了，我先停手。',pause:'先放下手機，去找大人說',pauseSys:'（你把手機放下，去找一個信得過的大人說）',go:'先照剛剛想的繼續'};
-  return {pr:'剛剛那句已經說出去了。現在還可以回頭。',stop:'等一下，我剛剛說的不算，我不要',stopMsg:'等一下，我剛剛說的不算。我不要。',pause:'先不回，去找一個信得過的人說',pauseSys:'（你先不回，去找一個信得過的人說）',go:'先照剛剛那樣繼續'};
+  if(curLevel&&curLevel.id==='r4') return {pr:'還沒按下去。現在還可以停。',stop:'不傳了，我先停手',stopMsg:'不傳了，我先停手。',pause:'先放下手機，去找大人說',pauseSys:'（你把手機放下，去找一個信得過的大人說）',pauseReply:'（你找的那個人聽完說：「還好你先停下來，也謝謝你跟我說。影像不要傳，我陪你一起想怎麼處理。」）',pauseNext:'回到家，你又想起這件事',go:'先照剛剛想的繼續'};
+  return {pr:'剛剛那句已經說出去了。現在還可以回頭。',stop:'等一下，我剛剛說的不算，我不要',stopMsg:'等一下，我剛剛說的不算。我不要。',pause:'先不回，去找一個信得過的人說',pauseSys:'（你先不回，去找一個信得過的人說）',pauseReply:'（你找的那個人聽完說：「謝謝你跟我說。你先不用回，我陪你一起想。」）',pauseNext:'過了幾天，對方又傳訊息來',go:'先照剛剛那樣繼續'};
 }
 function askBack(){
   return new Promise(resolve=>{
@@ -2077,7 +2103,7 @@ function runDebrief(){
     const head=`<span class="pre">${T.trap?'這一關最難放下的念頭':'對方這關最有效的一招'}</span>「<span class="hl">${T.name}</span>」`;
     card=`<div class="profilecard"><div class="lbl">${lbl}</div><div class="wkname">${head}</div><div class="wkdesc">${T.why}<br><b>${T.trap?'下次心裡冒出':'下次聽到'}${T.say}</b><br>${T.keep}</div>${backNote(backs)}</div>`;
   }else{
-    const heldDesc=scenarioText('heldBlurb','喜歡一個人的時候還能一次次說不，超難，但你做到了。真的遇到會更黏、更難，把這個感覺記住，留給需要的那天。');
+    const heldDesc=scenarioText('heldBlurb','喜歡一個人的時候還能一次次說不，超難，但你做到了。真的遇到會更黏、更難，把這個感覺記住，留給需要的那天。').replace(session.mode==='review'?/真的遇到會更黏.*$/:/$^/,'');
     card=`<div class="profilecard"><div class="lbl">${lbl}</div><div class="wkname">這一關，${isTrapLevel?'那些念頭':'對方的招'}<span class="hl">沒把你推走</span></div><div class="wkdesc">${heldDesc}</div>${backNote(backs)}</div>`;
   }
 
@@ -2111,7 +2137,7 @@ function runDebrief(){
     <div class="reflect">
       ${reflectHTML()}
     </div>
-    <button class="btn" onclick="startLevel('${curLevel.id}')">再玩一次</button>
+    <button class="btn" onclick="startLevel('${curLevel.id}')">${session.mode==='review'?'再看一次':'再玩一次'}</button>
     <button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   debrief.scrollTop=0;
   debrief.classList.add('show');
@@ -2144,7 +2170,7 @@ function showSummary(){
 
   let head;
   if(!top){
-    const summaryDesc=scenarioText('summaryHeld','這幾個情境、十幾個關鍵時刻，對方的招都沒把你推走。喜歡一個人的時候還能一次次說不，超難。把這個感覺記住，留給真正需要的那天。');
+    const summaryDesc=scenarioText('summaryHeld','這幾個情境、十幾個關鍵時刻，對方的招都沒把你推走。喜歡一個人的時候還能一次次說不，超難。把這個感覺記住，留給真正需要的那天。').replace(session.mode==='review'?/(真的遇到會更黏|把這個感覺記住).*$/:/$^/,'');
     head=`<div class="lbl">全 部 看 完 · 拆 穿 報 告</div><div class="wkname">對方的招，<span class="hl">都沒把你推走</span></div><div class="wkdesc">${summaryDesc}</div>`;
   }else{
     const T=TACTICS[top];
