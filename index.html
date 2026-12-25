@@ -1916,9 +1916,7 @@ async function showDecide(d,i){
         }else if(r==='pause'){
           pick.back='pause';
           addSys(c.pauseSys);
-          await wait(900);
-          addSys(c.pauseReply);
-          await wait(1600);
+          if(c.pauseReply){await wait(900);addSys(c.pauseReply);await wait(1600);}
         }
         if(r==='stop'||r==='pause'){
           lastMood='held';
@@ -1927,7 +1925,7 @@ async function showDecide(d,i){
         }
         /* 找過大人之後時間要往前走，免得像是求助了、對方卻馬上接著講 */
         const nx=curLevel.beats[i+1];
-        if(r==='pause'&&nx&&!(nx.scene&&nx.scene[0]&&nx.scene[0].jump)){addJump(c.pauseNext);await wait(600);}
+        if(r==='pause'&&c.pauseNext&&nx&&!(nx.scene&&nx.scene[0]&&nx.scene[0].jump)){addJump(c.pauseNext);await wait(600);}
       }
       runBeats(i+1);
     };
@@ -2103,7 +2101,7 @@ function runDebrief(){
     const head=`<span class="pre">${T.trap?'這一關最難放下的念頭':'對方這關最有效的一招'}</span>「<span class="hl">${T.name}</span>」`;
     card=`<div class="profilecard"><div class="lbl">${lbl}</div><div class="wkname">${head}</div><div class="wkdesc">${T.why}<br><b>${T.trap?'下次心裡冒出':'下次聽到'}${T.say}</b><br>${T.keep}</div>${backNote(backs)}</div>`;
   }else{
-    const heldDesc=scenarioText('heldBlurb','喜歡一個人的時候還能一次次說不，超難，但你做到了。真的遇到會更黏、更難，把這個感覺記住，留給需要的那天。').replace(session.mode==='review'?/真的遇到會更黏.*$/:/$^/,'');
+    const heldDesc=scenarioText('heldBlurb','喜歡一個人的時候還能一次次說不，超難，但你做到了。真的遇到會更黏、更難，把這個感覺記住，留給需要的那天。').replace(session.mode==='review'?/真的遇到(會更黏.*$|時，)/:/$^/,'');
     card=`<div class="profilecard"><div class="lbl">${lbl}</div><div class="wkname">這一關，${isTrapLevel?'那些念頭':'對方的招'}<span class="hl">沒把你推走</span></div><div class="wkdesc">${heldDesc}</div>${backNote(backs)}</div>`;
   }
 
@@ -2170,7 +2168,7 @@ function showSummary(){
 
   let head;
   if(!top){
-    const summaryDesc=scenarioText('summaryHeld','這幾個情境、十幾個關鍵時刻，對方的招都沒把你推走。喜歡一個人的時候還能一次次說不，超難。把這個感覺記住，留給真正需要的那天。').replace(session.mode==='review'?/(真的遇到會更黏|把這個感覺記住).*$/:/$^/,'');
+    const summaryDesc=scenarioText('summaryHeld','這幾個情境、十幾個關鍵時刻，對方的招都沒把你推走。喜歡一個人的時候還能一次次說不，超難。把這個感覺記住，留給真正需要的那天。').replace(session.mode==='review'?/(真的遇到會更黏|把這個感覺記住).*$|真的遇到時，/:/$^/,'');
     head=`<div class="lbl">全 部 看 完 · 拆 穿 報 告</div><div class="wkname">對方的招，<span class="hl">都沒把你推走</span></div><div class="wkdesc">${summaryDesc}</div>`;
   }else{
     const T=TACTICS[top];
