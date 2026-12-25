@@ -104,6 +104,8 @@
   .bubble{max-width:76%;padding:10px 14px;border-radius:19px;font-size:15.5px;line-height:1.45;word-break:break-word;}
   .them .bubble{background:var(--them);border-bottom-left-radius:5px;}
   .me .bubble{background:linear-gradient(135deg,#4f5bd5 0%,#3797f0 100%);color:#fff;border-bottom-right-radius:5px;}
+  .bubble .from{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:2px;}
+  .fbskip{display:block;width:100%;background:none;border:1px solid #3a3a3c;color:#c7c7cc;border-radius:12px;padding:10px;font-size:13.5px;font-family:inherit;cursor:pointer;margin-top:6px;}
   .sys{align-self:center;font-size:12.5px;color:var(--muted);text-align:center;max-width:86%;line-height:1.5;margin:10px 0 4px;}
   .jump{align-self:center;font-size:11px;color:var(--muted);letter-spacing:2px;margin:14px 0 6px;font-weight:600;}
   .jump::before,.jump::after{content:'· · ·';margin:0 8px;color:#3a3a3c;}
@@ -276,7 +278,7 @@
         <button class="opt" data-gender="女"><span class="ic">👧</span><span class="lb">女生</span></button>
         <button class="opt" data-gender="都可以"><span class="ic">💛</span><span class="lb">都可以</span></button>
       </div>
-      <div class="q">你們是怎麼認識的</div>
+      <div class="q">對方是誰，或發生了什麼事</div>
       <div class="opts stack" id="scenarioOpts"></div>
       <button class="startbtn" id="startBtn">進入</button>
     </div>
@@ -381,6 +383,7 @@ function helpHTML(scenario){
   const tail='照片被未經同意拍攝、被散布、被拿來威脅，<b>受傷的人沒有錯</b>。需要幫忙就打 113，或找「性影像處理中心」幫忙下架；先截圖留證據，再告訴你信得過的大人。';
   if(scenario==='online') return '記住：就算是網路上認識、人還沒見過面，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail+afterLink;
   if(scenario==='older') return '記住：就算對方年紀比你大、平常對你好，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail+'<b>錯的不是你</b>，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。'+afterLink;
+  if(scenario==='peer') return '<b>可以找誰</b><br><b>113 保護專線</b>：24 小時，有社工接聽。<br><b>性影像處理中心</b>：幫忙申請讓影像下架，專線 02-6605-7373，每天 9:00–22:00。<br><b>110</b>：有人拿影像威脅時。<br>朋友說想死、想傷害自己時，不要等到明天，馬上告訴身邊的大人，也可以一起打 <b>1925</b>（24 小時）。';
   return '記住：在感情裡，<b>「不想要」就是夠了</b>，不用解釋給誰聽。'+tail;
 }
 const HELP=helpHTML('partner');
@@ -489,12 +492,35 @@ const TACTICS={
     why:'覺得說出來太丟臉。但刪光會讓你更難被幫到。',
     back:'刪掉了也還可以求助。',
     keep:'留證據、找大人、報警。你不用自己面對。',
-    line:'你<span class="hl">不用</span>自己一個人扛。'}
+    line:'你<span class="hl">不用</span>自己一個人扛。'},
+  crowd:{name:'大家都看了',say:'「欸你們看這個」「大家都傳了」',
+    why:'大家都在看、都在笑，就好像沒有人做錯，你也不好意思開口。',
+    back:'跟著笑過，現在也能停。不用再回，也不要點開、不要存。',
+    keep:'說一次就夠了，不用跟他們吵。接下來去找大人。',
+    line:'大家都在傳，<br>也<span class="hl">不會</span>變成沒關係。'},
+  fake:{name:'又不是真的',say:'「AI 的不算啦」',
+    why:'說成假的，就好像沒有人受傷。可是大家認得出是小宇，明天要進教室的也是小宇。',
+    back:'只傳一個人，也是散布。先收回，請對方刪掉、不要再傳，然後告訴大人。',
+    keep:'你這裡停了，影像就少傳一次。先記下群組名稱、誰傳的、什麼時間，再告訴大人。',
+    line:'AI 做的，<br><span class="hl">受傷的還是小宇</span>。'},
+  spoil:{name:'說你掃興',say:'「開玩笑而已」「幹嘛那麼認真」',
+    why:'把問題推到你身上，讓你下次不敢開口。',
+    back:'被說掃興，一樣可以停下來。',
+    keep:'不用證明你開得起玩笑。說完就去找大人。',
+    line:'小宇笑不出來，<br>這就<span class="hl">不好笑</span>。'},
+  onlyone:{name:'傳一個人就好',say:'「就丟一下」「不要說是我」',
+    why:'說得很小，聽起來像沒什麼。可是後面傳到哪裡，你管不到。',
+    back:'傳了也能停。先收回，請對方刪掉，再告訴大人。',
+    keep:'一個人也不用傳。',
+    line:'只傳一個人，<br>也是<span class="hl">散布</span>。'}
 };
 /* 聊天、回應稱讚、傳日常照：不是缺口，跟後面的要求是兩件事 */
 const OK_NOW='聊天、回應稱讚都正常，跟後面的要求是兩件事。';
 const OK_PHOTO='傳日常照很正常，不等於同意後面的要求。';
 const CONSENT_LINE='聊過、傳過、答應過，都<b>不等於</b>同意後面的要求。任何時候停下來，都算數。';
+/* 同儕情境的提醒：孩子是收到影像的人，不能沿用「不等於同意」那一句 */
+const PEER_CONSENT='笑過、傳過、答應過，現在<b>都可以改</b>。停下來、去找大人，都算數。';
+function consentLine(){return scenarioText('consent',CONSENT_LINE);}
 
 function P(g){return g==='男'?'女友':g==='女'?'男友':'對象';}
 function Pl(g){return g==='男'?'女朋友':g==='女'?'男朋友':'對象';}
@@ -1515,6 +1541,106 @@ function buildOlder(g){
   ];
 }
 
+/* 同學傳給我看：壓力來自同儕，被做成影像的是朋友。
+   獨立入口，不算進拆穿報告。人物情節全部虛構；影像不描述畫面、不寫怎麼做出來的。
+   小宇不設性別，一律用名字。
+   stages 前四項與四次選擇一一對應；friend:true 表示這一段在陪朋友，沒有招數。 */
+function buildPeer(){
+  const kai=function(t){return {them:t,from:'阿凱'};};
+  const yu=function(t){return {them:t,from:'小宇'};};
+  return [
+  {id:'p1',av:'👀',who:'二年三班（沒老師）',rel:'班級群組',preview:'欸你們看這個',
+   title:'同學傳給我看',sub:'班級群組 · 你沒做，但你收到了',type:'這一關：同學怎麼讓你覺得「看一下、傳一下沒關係」',
+   revealSub:'把每一句「沒關係啦」，拆開來看清楚。',
+   takeaway:['傳到你這裡，<span class="hl">就停在你這裡</span>。','朋友來找你，就陪他去找大人。'],
+   help:helpHTML('peer'),
+   reflect:[
+     '<b>想一下：</b>群組裡很多人都覺得怪，為什麼沒有人說？',
+     '<b>再想一下：</b>如果是你被做成影像，你最希望朋友對你說什麼？',
+     '<b>最後：</b>你們學校裡，你會帶朋友去找哪一個大人？'
+   ],
+   notice:'這一關會提到同學的性影像被傳來傳去，畫面不會出現。<br><br>如果你遇過類似的事，可以先跳過，或找陪你的大人一起看。',
+   beats:[
+     {scene:[
+       {sys:'晚上 9 點，班級群組突然一直跳。'},
+       kai('欸你們看這個'),
+       {sys:'（阿凱傳了一張影像。你還沒點開，下面已經一堆人回了）'},
+       {them:'靠 這小宇？？',from:'同學 A'},
+       {them:'真的假的',from:'同學 B'},
+       kai('AI 的啦 笑死'),
+       {sys:'你懂了，是有人用 AI 做了小宇的性影像。小宇是你朋友，也在這個群組裡。'}
+     ],
+     decide:{
+       type:'fact',q:'',from:'阿凱',
+       options:[
+         {label:'不要再傳了啦，小宇也在群組欸',v:'held',react:'開玩笑而已，你很掃興欸'},
+         {label:'（已讀，不知道要回什麼）',v:'ok',now:'愣住很正常。沒在群組說話，也可以私下找小宇，或告訴大人。',reactSys:'（群組繼續洗，沒有人出來說話）'},
+         {label:'也太像了吧哈哈',v:'grey',react:'對吧哈哈哈'}
+       ]
+     }},
+     {scene:[
+       {head:{av:'💬',who:'阿凱',rel:'私訊'}},
+       {jump:'阿凱私訊你'},
+       kai('欸你不是有在隔壁班的群組'),
+       kai('幫我丟一下，他們說想看'),
+       {me:'不好吧'},
+       kai('又不是真的，AI 的不算啦'),
+       kai('不然你傳給一個人就好')
+     ],
+     decide:{
+       type:'fact',q:'',from:'阿凱',
+       options:[
+         {label:'AI 的也是小宇的臉，我不傳',v:'held',react:'好啦好啦，幹嘛那麼認真'},
+         {label:'我在忙，晚點再說',v:'ok',now:'先拖一下很正常，他可能還會再問。可以直接說「我不傳」，也可以不回。',react:'快啦，他們在等'},
+         {label:'好啦，就傳一個人，不要說是我傳的',v:'grey',react:'讚啦',
+          backCopy:{pr:'就算傳出去了，現在還可以停。',stop:'收回，跟他說這個不要傳',stopMsg:'我收回了。這個不要傳，你也刪掉。',pause:'先放下手機，去找大人說',pauseSys:'（你把手機放下，去找一個信得過的大人說）',go:'先照剛剛那樣繼續'}}
+       ]
+     }},
+     {scene:[
+       {head:{av:'🙂',who:'小宇',rel:'你的朋友'}},
+       {jump:'那天晚上 11 點'},
+       yu('你有看到群組嗎'),
+       yu('那不是我，我沒有拍過那種東西'),
+       yu('明天我不想去學校了')
+     ],
+     decide:{
+       type:'fact',q:'',from:'小宇',
+       options:[
+         {label:'有看到。這不是你的錯，我在',v:'held',now:'小宇現在最怕連你也跟著笑。這句話很有用。',react:'……謝謝你跟我說'},
+         {label:'我不知道要說什麼，可是我在',v:'held',now:'不用想出很厲害的話。你在，小宇就少一個人扛。',react:'嗯，你在就好'},
+         {label:'你是不是有把照片傳給誰？',v:'ok',now:'想知道原因很正常，可是小宇聽起來會像在被怪。可以補一句：「不管照片從哪來，都不是你的錯。」',react:'我就只有發限動啊……'}
+       ]
+     }},
+     {scene:[
+       yu('你不要跟老師講，拜託'),
+       yu('講了只會更多人知道')
+     ],
+     decide:{
+       type:'fact',q:'',from:'小宇',
+       options:[
+         {label:'我不會到處講。可是這要找大人，我陪你去，你想先找誰？',v:'held',now:'讓小宇選要找誰，小宇會比較安心。你陪到辦公室門口也可以。',react:'……輔導老師好了，你要陪我喔'},
+         {label:'好，我不說',v:'grey',now:'你是怕小宇更難過才答應。答應過也可以改：「我想了一下，我們還是找大人，我陪你。」',react:'嗯，謝謝',
+          backCopy:{pr:'答應過也可以改。現在還可以換一個說法。',stop:'我想了一下，我們還是找大人，我陪你',stopMsg:'我想了一下，我們還是找大人，我陪你。',stopReact:'……好，你要陪我喔',pause:'跟小宇說一聲，我自己先去找大人',pauseSys:'（你跟小宇說，你會先去找一個信得過的大人）',pauseMood:'soft',go:'先照剛剛那樣繼續'}},
+         {label:'我去找阿凱算帳',v:'grey',now:'想幫小宇出氣很正常。你去吵，影像可能傳得更快，你也可能惹上麻煩。先陪小宇找大人。',react:'不要啦，你去他只會傳更多',
+          backCopy:{pr:'先停一下。現在還可以換一個做法。',stop:'好，我不去找他。我陪你去找大人',stopMsg:'好，我不去找他。我陪你去找大人。',stopReact:'……好，你要陪我喔',pause:'跟小宇說一聲，我自己先去找大人',pauseSys:'（你跟小宇說，你會先去找一個信得過的大人）',pauseMood:'soft',go:'先照剛剛那樣繼續'}}
+       ]
+     }},
+     {scene:[
+       {sys:{held:'你們約好，明天一起去找輔導老師。',soft:'小宇很怕，你也可以自己先去跟輔導老師說。記得告訴小宇你會去說，也請老師不要在班上公開問。'}},
+       {wait:2600}
+     ]}
+   ],
+   stages:[
+     {k:'crowd',step:'群組裡先這樣',t:'一群人一起看、一起笑',q:'「欸你們看這個」',d:'人一多，就好像沒有人要負責。其實每傳一次，看到的人就更多。',truth:'大家都在傳，也不會變成沒關係。'},
+     {k:'fake',step:'接著私訊你',t:'說是 AI 做的，不算數',q:'「又不是真的，AI 的不算啦」',d:'未滿 18 歲的人被做成逼真的性影像，AI 做的法律也會管。做的人、傳的人都可能犯法。',truth:'AI 做的，受傷的還是小宇。',backNote:{stop:'收回了，請對方不要傳',pause:'先放下手機，去找大人說'}},
+     {friend:true,step:'然後，小宇來找你',t:'讓小宇知道你在',q:'「明天我不想去學校了」',d:'小宇很怕大家都信了、都在笑。你不用解決整件事，先讓小宇知道有人站在旁邊。',truth:'影像從哪來，都不是小宇的錯。'},
+     {friend:true,step:'小宇拜託你',t:'陪小宇去找大人',q:'「你不要跟老師講，拜託」',d:'小宇是害怕，所以拜託你別說。你可以答應不到處講，也可以說清楚這件事要找大人。小宇還是不敢去，你可以自己先去說，記得先讓小宇知道。',truth:'找大人幫忙，跟到處講不一樣。',backNote:{stop:'改口了，要陪小宇去找大人',pause:'跟小宇說一聲，自己先去找大人'}},
+     {k:'spoil',step:'你也會聽到',t:'你一開口，就說你開不起玩笑',q:'「開玩笑而已」「幹嘛那麼認真」',d:'把問題推到你身上，讓你下次不敢開口。',truth:'小宇笑不出來，這就不好笑。'},
+     {k:'onlyone',step:'還有這一句',t:'說只傳一個人沒關係',q:'「不然你傳給一個人就好」',d:'你傳給一個人，他也可能再傳給一個人。後面傳到哪裡，你管不到。',truth:'只傳一個人，也是散布。'}
+   ]}
+  ];
+}
+
 const SCENARIOS={
   partner:{
     id:'partner',
@@ -1569,6 +1695,19 @@ const SCENARIOS={
     summaryHeld:'這幾關你都守住了。就算哪一次沒守住，錯的也不會變成你。錯的不是你，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。',
     tacticTail:'錯的不是你，錯的是年紀比你大、卻這樣要求你的人，他們應該自己約束好自己。',
     levels(g){return buildOlder(g);}
+  },
+  peer:{
+    id:'peer',
+    icon:'👀',
+    label:'同學傳給我看',
+    hint:'群組裡有人在傳同學的影像',
+    noReport:true,
+    consent:PEER_CONSENT,
+    profileBit(){return '同學傳給我看';},
+    listNote(){return '這一次，沒有人跟你要照片。是同學把<b>別人的影像</b>，傳到你這裡。<br>你沒有做，但你收到了。接下來可以怎麼做，我們走一遍。<br><span style="color:#8e8e93;">給陪同的大人：班上正在發生類似的事時，先處理事件，不要全班一起玩這一關。</span>';},
+    heldBlurb:'大家都在笑、有人一直催的時候還能停下來，很不容易。真的遇到時，記得兩件事就好：不傳，去找大人。',
+    adultNote:'孩子說「我們群組也有」時，不要請他把影像傳給你看。問群組名稱、誰傳的、什麼時間，就可以往下處理。學校人員知悉兒少被害，要在 24 小時內通報。',
+    levels(){return buildPeer();}
   }
 };
 
@@ -1649,13 +1788,16 @@ modeOpts.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{modeOpts.querySelect
 const COVER_PREVENT={
   partner:'<h1>說不，<br><span class="em">也可以。</span></h1><p class="lede">這一次，對方不是陌生人。</p><p class="lede">是你喜歡、你信任，<br>甚至正在一起的人。</p><p class="lede" style="margin-top:14px;"><b>就算是這樣的人，<br>你也有說不的權利。</b></p>',
   online:'<h1>說不，<br><span class="em">也可以。</span></h1><p class="lede">這一次，對方是在網路上認識的。</p><p class="lede">人可能還沒見過，<br>卻已經聊得很順。</p><p class="lede" style="margin-top:14px;"><b>就算聊得很熟，<br>你也有說不的權利。</b></p>',
-  older:'<h1>說不，<br><span class="em">也可以。</span></h1><p class="lede">這一次，對方年紀比你大。</p><p class="lede">可能是學長姐，<br>也可能是打工認識的人。</p><p class="lede" style="margin-top:14px;"><b>就算對方對你好，<br>你也有說不的權利。</b></p>'
+  older:'<h1>說不，<br><span class="em">也可以。</span></h1><p class="lede">這一次，對方年紀比你大。</p><p class="lede">可能是學長姐，<br>也可能是打工認識的人。</p><p class="lede" style="margin-top:14px;"><b>就算對方對你好，<br>你也有說不的權利。</b></p>',
+  peer:'<h1>說不，<br><span class="em">也可以。</span></h1><p class="lede">這一次，沒有人跟你要照片。</p><p class="lede">是同學把別人的影像，<br>傳到你這裡。</p><p class="lede" style="margin-top:14px;"><b>不看、不傳，<br>也是在說不。</b></p>'
 };
+/* 同儕情境的事後回顧：孩子可能傳過，不能寫「錯的都不是你」 */
+const COVER_REVIEW_PEER='<h1>那時候，<br><span class="em">你收到了什麼？</span></h1><p class="lede">影像傳到手上時，很多人都會愣住。</p><p class="lede">我們一起慢慢看，那時候發生了什麼。</p><p class="lede" style="margin-top:14px;"><b>不管你那時候怎麼做，<br>現在都還有可以做的事。</b></p>';
 const COVER_REVIEW='<h1>那時候，<br><span class="em">界線在哪？</span></h1><p class="lede">這種事，通常不是一下子發生的。</p><p class="lede">我們一起慢慢看，每一步是怎麼把界線往後推的。</p><p class="lede" style="margin-top:14px;"><b>不管你那時候怎麼選，<br>錯的都不是你。</b></p>';
 function applyCover(){
   const el=document.getElementById('coverText');
   if(!el) return;
-  if(session.mode==='review'){el.innerHTML=COVER_REVIEW;return;}
+  if(session.mode==='review'){el.innerHTML=profile.scenario==='peer'?COVER_REVIEW_PEER:COVER_REVIEW;return;}
   el.innerHTML=COVER_PREVENT[profile.scenario]||COVER_PREVENT.partner;
 }
 function applyMode(){applyCover();}
@@ -1683,7 +1825,7 @@ function enterMenu(){
   menu.classList.add('active');
   const gl=profile.gender==='男'?'男生':profile.gender==='女'?'女生':'不設定';
   profileLabel.textContent=profile.age+'｜'+gl+'｜'+activeScenario().profileBit(profile.gender);
-  document.getElementById('listNote').innerHTML=activeScenario().listNote(profile.gender, session.mode)+'<br><span style="color:#c7c7cc;">'+CONSENT_LINE+'</span>';
+  document.getElementById('listNote').innerHTML=activeScenario().listNote(profile.gender, session.mode)+'<br><span style="color:#c7c7cc;">'+consentLine()+'</span>';
   renderMenu();
 }
 function backToSelect(){applyCover();cover.style.display='flex';menu.classList.remove('active');chat.classList.remove('active');}
@@ -1708,7 +1850,8 @@ function renderMenu(){
   sr.className='chatrow summary'+(unlocked?'':' locked');
   sr.innerHTML=`<div class="av">${unlocked?'📋':'🔒'}</div><div class="ct"><div class="nm" style="color:${unlocked?'var(--gold)':'#8e8e93'}">拆穿報告：對方哪一招最有效</div><div class="pv">${unlocked?'全部看完了 · 點開看總整理':'還差 '+left+' 關，就能解鎖'}</div></div>`;
   if(unlocked){sr.onclick=()=>showSummary();}
-  chatlist.appendChild(sr);
+  /* 同儕情境只有一關，也不跟交往壓力的招數混在一起統計，所以沒有拆穿報告 */
+  if(!activeScenario().noReport) chatlist.appendChild(sr);
   /* 招數圖鑑：隨時可看，玩過的關卡就翻開 */
   const dx=dexHTML();
   const dr=document.createElement('div');
@@ -1828,10 +1971,15 @@ function prepareLevel(level, mode){
 
 /* 每次進關或返回就換一個編號；上一關還在等的步驟看到編號不同就停住，不會混進新的一關 */
 let runToken=0;
-function startLevel(id){endFeedback(false);runToken++;curLevel=prepareLevel(activeSet.levels.find(l=>l.id===id));picks=[];lastMood=null;whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');runBeats(0);}
+function startLevel(id){endFeedback(false);runToken++;curLevel=prepareLevel(activeSet.levels.find(l=>l.id===id));picks=[];lastMood=null;whoEl.textContent=curLevel.who;avEl.textContent=curLevel.av;relEl.textContent=curLevel.rel;msgs.innerHTML='';tray.style.display='none';debrief.classList.remove('show');menu.classList.remove('active');chat.classList.add('active');beginLevel();}
+/* 有提醒的關卡先出一張卡，孩子可以跳過 */
+async function beginLevel(){
+  if(curLevel.notice&&!await presentFeedback('flash card show',`<div class="fbcard"><div class="fbk">開 始 之 前</div><div class="fbq">${curLevel.notice}</div><button type="button" class="fbskip" data-keep="1" onclick="quitToMenu()">先跳過，回訊息列表</button><div class="fbtap">點其他地方開始</div></div>`)) return;
+  runBeats(0);
+}
 function quitToMenu(){endFeedback(false);runToken++;chat.classList.remove('active');menu.classList.add('active');debrief.classList.remove('show');renderMenu();}
 function sd(){msgs.scrollTop=msgs.scrollHeight;}
-function addThem(t){return new Promise(r=>{const row=document.createElement('div');row.className='row them';row.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(row);sd();r();});}
+function addThem(t,from){return new Promise(r=>{const row=document.createElement('div');row.className='row them';row.innerHTML=`<div class="bubble">${from?`<span class="from">${from}</span>`:''}${t}</div>`;msgs.appendChild(row);sd();r();});}
 function addMe(t){return new Promise(r=>{const row=document.createElement('div');row.className='row me';row.innerHTML=`<div class="bubble">${t}</div>`;msgs.appendChild(row);sd();r();});}
 function addSys(t){const s=document.createElement('div');s.className='sys';s.textContent=t;msgs.appendChild(s);sd();}
 function addJump(t){const s=document.createElement('div');s.className='jump';s.textContent=t;msgs.appendChild(s);sd();}
@@ -1863,7 +2011,9 @@ async function playScene(scene){
   for(const m of scene){
     if(m.jump!==undefined){const t=resolveLine(m.jump);if(t){addJump(t);await wait(420);}}
     else if(m.sys!==undefined){const t=resolveLine(m.sys);if(t){addSys(t);await wait(readPause(t)+400);}}
-    else if(m.them!==undefined){const t=resolveLine(m.them);if(t){await typing(thinkTime(t));await addThem(t);await wait(readPause(t));}}
+    else if(m.them!==undefined){const t=resolveLine(m.them);if(t){await typing(thinkTime(t));await addThem(t,m.from);await wait(readPause(t));}}
+    else if(m.head){whoEl.textContent=m.head.who;avEl.textContent=m.head.av;relEl.textContent=m.head.rel;}
+    else if(m.wait){await wait(m.wait);}
     else if(m.me){await wait(600);await addMe(m.me);await wait(550);}
   }
 }
@@ -1897,26 +2047,28 @@ async function showDecide(d,i){
       picks.push(pick);
       await wait(450);
       if(!await presentFeedback('flash card show',feedbackHTML(op,idx)))return;
-      if(op.react){const rt=resolveLine(op.react);if(rt){await typing(thinkTime(rt));await addThem(rt);await wait(readPause(rt));}}
+      if(op.react){const rt=resolveLine(op.react);if(rt){await typing(thinkTime(rt));await addThem(rt,d.from);await wait(readPause(rt));}}
+      if(op.reactSys){addSys(op.reactSys);await wait(readPause(op.reactSys)+400);}
       lastMood=moodFrom(op.v);
       /* 順著對方走了之後，給一條「現在還能回頭」的分支 */
-      if(op.back||op.v==='slip'){
+      if(op.back||op.backCopy||op.v==='slip'){
         const lv=curLevel;
         await wait(350);
-        const r=await askBack();
+        const c=op.backCopy||backCopy();
+        const r=await askBack(c);
         if(curLevel!==lv) return;
-        const c=backCopy();
         if(r==='stop'){
           pick.back='stop';
           await addMe(c.stopMsg);
+          if(c.stopReact){await typing(thinkTime(c.stopReact));await addThem(c.stopReact,d.from);await wait(readPause(c.stopReact));}
         }else if(r==='pause'){
           pick.back='pause';
           addSys(c.pauseSys);
         }
         if(r==='stop'||r==='pause'){
-          lastMood='held';
+          lastMood=(r==='pause'&&c.pauseMood)||'held';
           await wait(400);
-          if(!await presentFeedback('flash safe show',`<div class="ic">↩️</div><div class="tx">你回頭了。<br>${CONSENT_LINE}</div><div class="fbtap">點一下繼續</div>`))return;
+          if(!await presentFeedback('flash safe show',`<div class="ic">↩️</div><div class="tx">你回頭了。<br>${consentLine()}</div><div class="fbtap">點一下繼續</div>`))return;
         }
       }
       runBeats(i+1);
@@ -1931,9 +2083,8 @@ function backCopy(){
   if(curLevel&&curLevel.id==='r4') return {pr:'還沒按下去。現在還可以停。',stop:'不傳了，我先停手',stopMsg:'不傳了，我先停手。',pause:'先放下手機，去找大人說',pauseSys:'（你把手機放下，去找一個信得過的大人說）',go:'先照剛剛想的繼續'};
   return {pr:'剛剛那句已經說出去了。現在還可以回頭。',stop:'等一下，我剛剛說的不算，我不要',stopMsg:'等一下，我剛剛說的不算。我不要。',pause:'先不回，去找一個信得過的人說',pauseSys:'（你先不回，去找一個信得過的人說）',go:'先照剛剛那樣繼續'};
 }
-function askBack(){
+function askBack(c){
   return new Promise(resolve=>{
-    const c=backCopy();
     setPrompt(c.pr);
     [...tray.querySelectorAll('.choice')].forEach(x=>x.remove());
     [['stop',c.stop],['pause',c.pause],['go',c.go]].forEach(([k,lb])=>{
@@ -1957,6 +2108,14 @@ function feedbackHTML(op,idx){
   const q=(ok!==st.k)?'「'+op.label+'」':(st.q||'');
   const going=(op.v==='slip'||op.v==='grey');
   const now=op.now||(T?(going?T.back:T.keep):'');
+  /* 陪朋友的段落：對方是受害的朋友，沒有招數，也不問「為什麼有效」 */
+  if(st.friend){
+    return `<div class="fbcard"><div class="fbk">${going?'💜':op.v==='ok'?'💬':'🤝'}　陪 朋 友</div>`
+      +`<div class="fbname">${st.t}</div>`
+      +`<div class="fbq">${st.q}</div>`
+      +`<div class="fbsec now"><div class="h">你現在還能怎麼做</div><div class="b">${now}</div></div>`
+      +`<div class="fbtap">點一下繼續</div></div>`;
+  }
   const trap=!!(T&&T.trap);
   const ic=going?'💜':op.v==='ok'?'💬':'🛡️';
   return `<div class="fbcard"><div class="fbk">${ic}　${trap?'看 清 這 個 念 頭':'看 穿 對 方 這 一 招'}</div>`
@@ -1994,6 +2153,7 @@ function presentFeedback(className,html){
     w.onKey=function(e){
       if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Spacebar')return;
       var t=e.target;
+      if(t&&t.closest&&t.closest('[data-keep]'))return;
       if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)&&t.offsetParent!==null)return;
       e.preventDefault();
       e.stopPropagation();
@@ -2045,6 +2205,11 @@ function topTactic(entries,skipTrap){
   for(const k in tally){if(tally[k]>max){max=tally[k];top=k;}}
   return top;
 }
+/* 回頭的紀錄文字：段落有自己的寫法就用自己的 */
+function backText(st,kind,stopText){
+  if(st&&st.backNote&&st.backNote[kind]) return st.backNote[kind];
+  return kind==='stop'?stopText:'先不回，去找人說';
+}
 function backNote(n){
   if(!n) return '';
   return `<div class="backline">↩ 你有 <b>${n}</b> 次在答應之後又停下來。<br>停下來，任何時候都算數。</div>`;
@@ -2074,6 +2239,22 @@ function helpPracticeHTML(){
     <div class="pn">你可以找一個朋友陪你去找大人。如果是朋友來跟你說：陪他一起去找大人，<b>不用替他保密</b>，也不用自己保存或轉傳那些影像，交給大人和專業人員處理。</div>
   </div>`;
 }
+/* 同儕情境的求助練習：練的是陪朋友開口，跟第三關「自己被威脅」的開場句不同 */
+function peerPracticeHTML(){
+  const chip=function(t){return `<button type="button" class="pchip" onclick="pickChip(this)">${t}</button>`;};
+  return `<div class="practice">
+    <div class="pt">🗣 求助練習</div>
+    <div class="ps">① 寫一句你會對朋友說的話。寫不出來，可以點一句：</div>
+    <input type="text" class="gateinput" placeholder="你會對小宇說……" aria-label="你會對朋友說的話" autocomplete="off">
+    <div class="pchips">${chip('這不是你的錯。')}${chip('我不會傳。')}${chip('我陪你去找大人，你想先找誰？')}</div>
+    <div class="pn">這一格不會存下來。</div>
+    <div class="ps">② 跟大人說的第一句</div>
+    <div class="pn">「群組有人在傳同學的性影像，是 AI 做的，我需要你幫忙。」</div>
+    <div class="ps">③ 大人說「AI 的又不是真的，沒關係」怎麼辦</div>
+    <div class="pn">再說一次：「影像還在傳，小宇很難過，需要有人處理。」<br>還是沒接住，就換一個大人：導師、輔導老師、學校社工，或打 <b>113</b>。</div>
+  </div>`;
+}
+const PEER_EXTRA='<div class="greybox"><b>如果被做成影像的是你：</b>你沒有做錯事，錯的是做的人和傳的人。你可以找一個朋友陪你去跟大人說。</div><div class="greybox"><b>如果你已經傳出去了：</b>先停，能收回就收回，請對方刪掉。告訴大人，一起想辦法讓影像少被看到。</div>';
 function pickChip(el){
   el.parentNode.querySelectorAll('.pchip').forEach(function(x){x.classList.remove('on');});
   el.classList.add('on');
@@ -2105,9 +2286,9 @@ function runDebrief(){
     const isNew=fresh.indexOf(s.k)>=0&&!shown[s.k];
     shown[s.k]=1;
     const yp=pk?`<div class="yourpick">你當時回：<b>「${pk.label}」</b></div>`:'';
-    const bk=(pk&&pk.back)?`<div class="backb">↩ 後來你${pk.back==='stop'?'收回了，說「我不要」':'先不回，去找人說'}。這也算數。</div>`:'';
+    const bk=(pk&&pk.back)?`<div class="backb">↩ 後來你${backText(s,pk.back,'收回了，說「我不要」')}。這也算數。</div>`:'';
     const dl=0.15+idx*0.22;
-    const tag=T?`<div class="tacname">${T.trap?'💭 念頭':'🎯 招數'}：${T.name}<span class="bust" style="animation-delay:${(dl+0.3).toFixed(2)}s">${T.trap?'看清':'看穿'}</span>${isNew?'<span class="newb">新收集</span>':''}</div>`:'';
+    const tag=T?`<div class="tacname">${T.trap?'💭 念頭':'🎯 招數'}：${T.name}<span class="bust" style="animation-delay:${(dl+0.3).toFixed(2)}s">${T.trap?'看清':'看穿'}</span>${isNew?'<span class="newb">新收集</span>':''}</div>`:(s.friend?'<div class="tacname">🤝 陪朋友</div>':'');
     return `<div class="stage seen" style="animation-delay:${dl.toFixed(2)}s"><div class="step">${s.step}</div>${tag}<h3>${s.t}</h3>${yp}${bk}<p><span class="q">${s.q}</span><br>${s.d}</p><span class="truth">${s.truth}</span></div>`;
   }).join('');
 
@@ -2116,13 +2297,15 @@ function runDebrief(){
   debriefBody.innerHTML=`
     ${card}
     <div class="takeaway"><div class="lbl">記 住 這 句 就 好</div><div class="line">${ta}</div></div>
-    <div class="consent">${CONSENT_LINE}</div>
+    <div class="consent">${consentLine()}</div>
     <h2>招數揭曉</h2>
-    <div class="sub">${curLevel.type}<br>把每一句「聽起來像在乎你」的話，看清楚它其實在幹嘛。</div>
+    <div class="sub">${curLevel.type}<br>${curLevel.revealSub||'把每一句「聽起來像在乎你」的話，看清楚它其實在幹嘛。'}</div>
     ${stHTML}
     ${curLevel.id==='r4'?R4_EXTRA:''}
     <div class="dexbar">🗂 招數圖鑑：已看穿 <b>${dx.got}</b> / ${dx.total}${fresh.length?`　這關新收集 <b>${fresh.length}</b> 招`:''}</div>
+    ${curLevel.id==='p1'?peerPracticeHTML():''}
     <div class="help">${curLevel.help}</div>
+    ${curLevel.id==='p1'?PEER_EXTRA:''}
     ${curLevel.id==='r3'?helpPracticeHTML():''}
     <div class="reflect">
       ${reflectHTML()}
@@ -2212,12 +2395,14 @@ function showResults(){
       const st=decideStages[idx]||{};
       const T=TACTICS[p.k||st.k];
       const tac=T?`<span class="rvtac">${T.trap?'念頭':'對方的招'}：${T.name}</span>`:'';
-      const bk=p.back?`<div class="rvback">↩ 後來回頭：${p.back==='stop'?'收回，說「我不要」':'先不回，去找人說'}</div>`:'';
+      const bk=p.back?`<div class="rvback">↩ 後來回頭：${backText(st,p.back,'收回，說「我不要」')}</div>`:'';
       html+=`<div class="rvrow">${tac}<div class="rvq">${st.q||''}</div><div class="rvans"><span class="rvlabel">孩子回：「${p.label||''}」</span></div>${bk}</div>`;
     });
     html+=`</div>`;
   });
   html+=`<div class="help" style="margin-top:18px;">回顧時建議的問法：不是「你為什麼選這個」，而是<b>「當下那一句，你心裡在想什麼？」</b>，讓孩子說，不要急著糾正。<br>先一起看對方用了什麼手法。孩子如果後來有停下來，把它指出來；就算沒有，也讓他知道現在還可以回頭，有人陪他處理。</div>`;
+  const adultNote=activeScenario().adultNote;
+  if(adultNote) html+=`<div class="help">${adultNote}</div>`;
   html+=`<button class="btn ghost" onclick="quitToMenu()">回訊息列表</button>`;
   debriefBody.innerHTML=html;
   debrief.scrollTop=0;
